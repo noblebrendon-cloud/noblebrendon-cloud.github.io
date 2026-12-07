@@ -1,0 +1,30 @@
+{
+  "schema": "book_to_series.campaign.v1",
+  "campaign_id": null,
+  "control_room_id": null,
+  "method_version": "1.0",
+  "revision": 1,
+  "title": null,
+  "owner": null,
+  "purpose": null,
+  "audience": null,
+  "window": {
+    "start": null,
+    "end": null,
+    "timezone": null
+  },
+  "production_scope": null,
+  "editions": [],
+  "public_reader_url": null,
+  "movements": [],
+  "units": [],
+  "claims": [],
+  "items": [],
+  "destinations": [],
+  "decisions": [],
+  "release_receipts": [],
+  "observations": [],
+  "changes": [],
+  "open_questions": [],
+  "next_action": null
+}

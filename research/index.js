@@ -108,7 +108,7 @@
       ink.addColorStop(x,'hsla('+(197+36*t+6*cos(10*x))+',98%,'+(72-13*t+7*sin(14*x))+ '%,'+a+')');
     }
     ctx.beginPath();
-    for(let px=0;px<=w;px+=3) ctx.lineTo(px, h*wave(px/w,t));
+    for(let px=0;px<=w;px+=3) ctx.lineTo(px, h*(.234 + .82*wave(px/w,t)));
     ctx.strokeStyle=ink;
     ctx.stroke();
   }

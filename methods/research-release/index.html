@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Release | Brendon R. Coleman</title>
+  <meta name="author" content="Brendon R. Coleman" />
+  <meta name="description" content="A practical method for releasing research with an AI agent. Track decisions, preserve a verified ZIP and check the files readers get from GitHub, Zenodo and your site." />
+  <link rel="canonical" href="https://brendonrcoleman.com/methods/research-release/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Research Release | Brendon R. Coleman" />
+  <meta property="og:description" content="A practical method for releasing research with an AI agent. Track decisions, preserve a verified ZIP and check the files readers get from GitHub, Zenodo and your site." />
+  <meta property="og:url" content="https://brendonrcoleman.com/methods/research-release/" />
+  <meta property="og:site_name" content="Brendon R. Coleman" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Research Release" />
+  <meta name="twitter:description" content="A practical method for releasing research with an AI agent. Track decisions, preserve a verified ZIP and check the files readers get from GitHub, Zenodo and your site." />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    .rr { --paper:#d9dce3; --ink:#f5f6f8; --blue:#93c5fd; --quiet:#adb5c3; }
+    .rr .section-kicker { color:var(--blue); font-weight:650; margin:0; }
+    .rr .hero { padding:clamp(8px,3vw,24px) 0 32px; }
+    .rr .hero-content { gap:14px; }
+    .rr .hero-title { margin:0; letter-spacing:-.04em; font-size:clamp(2.3rem,7vw,3.55rem); text-wrap:balance; }
+    .rr .hero-subtitle { color:var(--paper); font-size:clamp(1.12rem,2vw,1.29rem); line-height:1.5; margin:0; }
+    .rr .essay-meta { color:var(--quiet); column-gap:16px; }
+    .rr .cta-row { margin-top:9px; }
+    .rr .btn { font-size:.94rem; min-height:44px; text-align:center; line-height:1.45; }
+    .rr .btn-primary { background:#235dd1; }
+    .rr .btn-primary:hover { background:#1d4ed8; }
+    .rr .btn-secondary { border-color:#515b70; }
+    .rr .btn-secondary:hover { background:#192339; border-color:var(--blue); }
+    .rr :focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+    .rr-copy { max-width:69ch; margin:0 auto; font-size:1.04rem; line-height:1.7; }
+    .rr-copy p, .rr-copy dd { color:var(--paper); }
+    .rr-copy a { color:var(--blue); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
+    .rr-copy a:hover { color:#fff; }
+    .rr-copy h2 { margin:2.25rem 0 .9rem; font-size:clamp(1.45rem,4vw,1.85rem); line-height:1.25; letter-spacing:-.025em; text-wrap:balance; }
+    .rr-copy h3 { font-size:1.08rem; margin:0 0 .2rem; line-height:1.45; }
+    .rr-copy .rr-small, .rr-copy .rr-facts { color:var(--quiet); font-size:.92rem; line-height:1.6; }
+    .rr-check { margin:2rem 0; background:linear-gradient(148deg,#142035,var(--bg-surface) 68%); border:1px solid #344460; border-radius:var(--radius-md); padding:clamp(17px,4vw,28px); }
+    .rr-check h2 { margin:.4rem 0 .35rem; }
+    .rr-check h2 a { color:var(--ink); text-decoration:none; }
+    .rr-check h2 a:hover { text-decoration:underline; }
+    .rr-facts { font-variant-numeric:tabular-nums; }
+    .rr-digest { background:var(--bg-core); border:1px solid var(--border); padding:12px 16px; border-radius:var(--radius-sm); margin:1rem 0; }
+    .rr-digest span { font-size:.8rem; display:block; color:var(--quiet); }
+    .rr-copy code { font-family:ui-monospace,Consolas,monospace; font-size:.87rem; overflow-wrap:anywhere; }
+    .rr-digest code { color:var(--ink); display:block; margin-top:.25rem; }
+    #rr-status { margin:.8rem 0; font-size:.96rem; overflow-wrap:anywhere; }
+    #rr-status[data-state="match"] { color:#8fe2bb; }
+    #rr-status[data-state="warn"] { color:#ffd39f; }
+    .rr-check button:disabled { cursor:progress; opacity:.8; }
+    .rr-check p:last-child, .rr-note p:last-child { margin-bottom:0; }
+    .rr-steps { list-style:decimal-leading-zero; padding-left:2.25rem; }
+    .rr-steps li { padding-left:.65rem; margin:1.35rem 0; }
+    .rr-steps li::marker { color:var(--blue); font-size:.94rem; font-weight:bold; font-variant-numeric:tabular-nums; }
+    .rr-note { border-left:3px solid #80b4fd; padding:.2rem 0 .2rem 1.2rem; margin:2rem 0; }
+    .rr-links { margin:1rem 0 1.5rem; }
+    .rr-links div { display:grid; grid-template-columns:11.25rem 1fr; gap:14px; padding:1rem 0; border-bottom:1px solid var(--border); }
+    .rr-links dt { font-weight:600; }
+    .rr-links dd { margin:0; font-size:.97rem; }
+    .rr-copy pre { white-space:pre-wrap; background:var(--bg-surface); border:1px solid var(--border); padding:1rem 1.2rem; border-radius:var(--radius-sm); line-height:1.6; }
+    .rr-related { margin:2rem 0; font-size:.95rem; }
+    @media (max-width:600px) {
+      .rr .cta-row a { width:100%; }
+      .rr-links div { display:block; }
+      .rr-links dt { margin-bottom:.35rem; }
+      .rr-steps { padding-left:1.85rem; }
+      .rr-copy { font-size:1rem; }
+    }
+    @media print {
+      .site-header, .site-footer, #rr-interactive, .rr .cta-row, .rr-related { display:none; }
+      .rr *, body { color:#111!important; background:white!important; }
+      .rr-check, .rr-note, .rr-steps li, .rr-links div { break-inside:avoid; }
+    }
+  </style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Research Release",
+  "description": "A practical method for releasing research with an AI agent. Track decisions, preserve a verified ZIP and check the files readers get from GitHub, Zenodo and your site.",
+  "author": {
+    "@type": "Person",
+    "name": "Brendon R. Coleman",
+    "url": "https://brendonrcoleman.com/"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "version": "1.0",
+  "mainEntityOfPage": "https://brendonrcoleman.com/methods/research-release/",
+  "url": "https://brendonrcoleman.com/methods/research-release/",
+  "articleSection": "Open Methods",
+  "inLanguage": "en-US",
+  "hasPart": [
+    {
+      "@type": "DigitalDocument",
+      "name": "Research Release handbook v1.0",
+      "encodingFormat": "application/pdf",
+      "url": "https://brendonrcoleman.com/downloads/research-release/v1.0/Research_Release_Handbook_v1_0.pdf"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Blank release record",
+      "encodingFormat": "application/json",
+      "url": "https://brendonrcoleman.com/downloads/research-release/v1.0/release-record.json"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Worked record for Content-Addressable Meaning v0.1.0",
+      "encodingFormat": "application/json",
+      "url": "https://brendonrcoleman.com/downloads/research-release/v1.0/worked-release.json"
+    }
+  ],
+  "citation": {
+    "@type": "SoftwareSourceCode",
+    "name": "Content-Addressable Meaning",
+    "version": "0.1.0",
+    "url": "https://doi.org/10.5281/zenodo.25315015"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Open Methods",
+    "url": "https://brendonrcoleman.com/methods/"
+  },
+  "copyrightYear": 2026
+}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YY69T9F3G3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YY69T9F3G3');
+  </script>
+  <script defer src="/assets/js/metricool.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand"><a href="/">Brendon R. Coleman</a><span class="tag">open method &middot; v1.0</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a><a href="/articles/">Articles</a><a href="/public-architecture/">Research</a><a href="/methods/" aria-current="page">Methods</a><a href="/books/">Books</a><a href="/about/">About</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="rr" aria-labelledby="page-title">
+        <header class="hero">
+          <div class="hero-content">
+            <a class="section-kicker" href="/methods/">Open Methods &middot; Version 1.0</a>
+            <h1 class="hero-title" id="page-title">Research Release</h1>
+            <p class="hero-subtitle">How to publish research with an AI agent and show that the file a reader downloads is the one you approved.</p>
+            <div class="essay-meta"><span>Brendon R. Coleman</span><time datetime="2026-12-17">December 17, 2026</time></div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/downloads/research-release/v1.0/Research_Release_Handbook_v1_0.pdf">Read the handbook (PDF)</a>
+              <a class="btn btn-secondary" href="/downloads/research-release/v1.0/release-record.json" download>Blank release record (JSON)</a>
+            </div>
+          </div>
+        </header>
+        <div class="rr-copy">
+          <p>My experiment asked whether two sentences could carry the same meaning after the wording changed. Publishing it gave me a more literal question. If you followed the citation six months later, would you get the exact file I approved?</p>
+          <p>The agent downloaded the ZIP from Zenodo and compared it with the copy we had prepared for publication. Every byte matched. That last step is the one I want to be able to repeat.</p>
+          <section class="rr-check" aria-labelledby="check-title" id="example">
+            <span class="section-kicker">Worked example &middot; Research software</span>
+            <h2 id="check-title"><a href="/public-architecture/content-addressable-meaning/">Content-Addressable Meaning</a></h2>
+            <p class="rr-facts">v0.1.0 &nbsp;·&nbsp; 17 files &nbsp;·&nbsp; 37,653 bytes</p>
+            <p>Try one part of the check. Your browser will fetch this website’s <a id="rr-zip" href="/public-architecture/content-addressable-meaning/v0.1.0/Content-Addressable-Meaning-v0.1.0.zip" download>release ZIP</a> and calculate its SHA-256, a fingerprint of the file’s bytes. Compare the value below with the one in the <a href="https://github.com/noblebrendon-cloud/content-addressable-meaning/releases/tag/v0.1.0">GitHub release notes</a>.</p>
+            <div class="rr-digest">
+              <span>Recorded SHA-256</span>
+              <code id="rr-expected">584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126</code>
+            </div>
+            <div id="rr-interactive" hidden>
+              <button class="btn btn-secondary" type="button" id="rr-check-button">Check this site’s ZIP</button>
+              <p role="status" aria-live="polite" aria-atomic="true" id="rr-status"></p>
+            </div>
+            <p class="rr-small">This checks the website copy against the value printed here. A matching file still leaves the research claim open to review.</p>
+          </section>
+          <h2 id="responsibility">Who did what?</h2>
+          <p>I supplied the research question, selected the three destinations, chose to retain all rights and handled sign-in. The agent helped implement the prototype, ran the tests, packaged the files, prepared the citation and carried out the publication I authorized.</p>
+          <p>GitHub and the research page were already live when Zenodo needed my attention. When I handed control back, the agent checked the existing records before creating a deposit. It could pick up at the missing step because each destination had its own record.</p>
+          <h2 id="procedure">How to repeat the release</h2>
+          <ol class="rr-steps">
+            <li><h3>Write down the decision.</h3><p>Identify the source revision, author, version, rights, visibility and destinations. State what the agent can publish and what it must leave alone. Keep the approval with that version.</p></li>
+            <li><h3>Check what already exists.</h3><p>Look for the tag, published releases, drafts, previous versions and website entry. Check whether a GitHub release will automatically create a Zenodo deposit. Choose one route into the archive.</p></li>
+            <li><h3>Prepare one named ZIP.</h3><p>Review the files for private material and rights restrictions. Include instructions, test evidence and known limits. Test a clean extraction. Record the filename, byte count and SHA-256 outside the ZIP. Keep that exact file.</p></li>
+            <li><h3>Publish the approved copy.</h3><p>Attach it to the tagged GitHub release and deposit the same file in Zenodo. Check the archive preview for the right author, version, access and license. Put the version DOI on the research page once it resolves. Keep the DOI covering all versions in a separate field.</p></li>
+            <li><h3>Check the reader’s copy.</h3><p>Follow the public links. Download each named ZIP and compare it with the original. If a service only shows a checksum, record that narrower check. Save the result, the unresolved questions and the first thing to inspect next time.</p></li>
+          </ol>
+          <aside class="rr-note" aria-labelledby="resume"><h3 id="resume">If the connection drops after you click Publish</h3>
+            <p>Search the account by title, version and DOI before submitting again. A matching public record lets you continue with verification. A matching draft lets you resume editing. If two files share a version but have different hashes, keep both copies and investigate before changing either.</p>
+          </aside>
+          <h2 id="evidence">What a reader can verify</h2>
+          <dl class="rr-links">
+            <div><dt><a href="https://github.com/noblebrendon-cloud/content-addressable-meaning/releases/tag/v0.1.0">GitHub release</a></dt><dd>Check the tag, attached ZIP and recorded digest. GitHub’s automatic source archives are separate files.</dd></div>
+            <div><dt><a href="https://doi.org/10.5281/zenodo.25315015">Zenodo version DOI</a></dt><dd>Cite this exact software release with <a href="https://doi.org/10.5281/zenodo.25315015">10.5281/zenodo.25315015</a>. The <a href="https://doi.org/10.5281/zenodo.25315014">all-versions DOI</a> follows the project as it changes.</dd></div>
+            <div><dt><a href="/public-architecture/content-addressable-meaning/">Research page</a></dt><dd>Compare the original requirement with a paraphrase, a changed deadline, a contradiction and an unsupported exception.</dd></div>
+            <div><dt><a href="/downloads/research-release/v1.0/worked-release.json" download>Worked record (JSON)</a></dt><dd>See the human decisions, agent actions and evidence recorded for each destination. Start your own project with the <a href="/downloads/research-release/v1.0/release-record.json" download>blank record</a>.</dd></div>
+          </dl>
+          <p>The <a href="https://github.com/noblebrendon-cloud/content-addressable-meaning/actions/runs/49970986696">62 software tests</a> exercised a controlled grammar with simulated model output. A separate rehearsal rebuilt the ZIP byte for byte and ran 27 packaging checks, including a one-byte change. These checks answer different questions. Neither establishes how well a model understands unfamiliar language.</p>
+          <h2 id="starting-instruction">An instruction to start with</h2>
+          <p>Use this when you want the agent to prepare a release for review. Leave passwords, private conversations and account details out of the record.</p>
+          <pre><code>Prepare a research release from the supplied files. Check for existing releases and drafts first. Record the source revision, proposed version, rights and destinations. List the tests you ran and their limits. Create one named ZIP, verify a clean extraction and record its SHA-256. Separate my decisions from your actions. Return the release record and unresolved questions. Stop before publication.</code></pre>
+          <h2 id="citation">Cite the method</h2>
+          <p class="rr-citation">Coleman, Brendon R. (2026). <cite>Research Release</cite> (Version 1.0). Open Methods. <a href="https://brendonrcoleman.com/methods/research-release/">https://brendonrcoleman.com/methods/research-release/</a></p>
+          <p class="rr-small">This first edition documents one agent-assisted release. It has no separate DOI or independent validation. The software DOI above belongs to <cite>Content-Addressable Meaning</cite>. ChatGPT assisted with implementation, publication and documentation. © 2026 Brendon R. Coleman. All rights reserved.</p>
+          <p class="rr-related"><a href="/methods/">All Open Methods</a> · <a href="/methods/ebav/">Evidence-Bound Adversarial Verification</a></p>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-nav"><a href="/">Home</a><a href="/articles/">Articles</a><a href="/public-architecture/">Research</a><a href="/methods/">Methods</a><a href="/books/">Books</a><a href="/about/">About</a></div>
+      <div class="footer-meta">&copy; <span id="y"></span> Brendon R. Coleman</div>
+    </footer>
+  </div>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script>
+    (() => {
+      const control = document.getElementById('rr-interactive');
+      if (!window.crypto?.subtle || !window.fetch || !window.AbortController) return;
+      const button = document.getElementById('rr-check-button');
+      const status = document.getElementById('rr-status');
+      const expected = document.getElementById('rr-expected').textContent.trim();
+      const link = document.getElementById('rr-zip');
+      control.hidden = false;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.dataset.state = 'pending';
+        status.textContent = 'Downloading the example and calculating its SHA-256…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(link.href, {cache:'no-store', mode:'same-origin', credentials:'omit', signal:controller.signal});
+          if (!response.ok) throw new Error('Download failed');
+          const bytes = await response.arrayBuffer();
+          const digest = await crypto.subtle.digest('SHA-256', bytes);
+          const actual = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+          const match = actual === expected && bytes.byteLength === 37653;
+          status.dataset.state = match ? 'match' : 'warn';
+          status.textContent = match
+            ? 'Match. All 37,653 bytes produced the recorded SHA-256.'
+            : 'Mismatch. Pause before using this copy. Received ' + bytes.byteLength.toLocaleString('en-US') + ' bytes with SHA-256 ' + actual + '.';
+        } catch {
+          status.dataset.state = 'warn';
+          status.textContent = 'Check incomplete. Try again or download the ZIP and compare its SHA-256 with the GitHub release notes.';
+        } finally {
+          clearTimeout(timer);
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

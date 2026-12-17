@@ -1,0 +1,69 @@
+{
+  "method": {
+    "name": "Research Release",
+    "version": "1.0",
+    "url": "https://brendonrcoleman.com/methods/research-release/"
+  },
+  "work": {
+    "title": null,
+    "version": null,
+    "creator": null,
+    "first_published": null,
+    "source_revision": null,
+    "scope": null
+  },
+  "decision": {
+    "human_authorization": null,
+    "rights": null,
+    "visibility": null,
+    "exclusions": []
+  },
+  "archive": {
+    "filename": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "contributions": {
+    "human": [],
+    "agent": [],
+    "service_observations": []
+  },
+  "reproduction": {
+    "command": null,
+    "environment": null,
+    "results": [],
+    "limits": []
+  },
+  "destinations": {
+    "github": {
+      "state": "unverified",
+      "release_url": null,
+      "tag": null,
+      "tagged_commit": null,
+      "ci_url": null,
+      "asset_url": null,
+      "observed_sha256": null,
+      "evidence": null
+    },
+    "zenodo": {
+      "state": "unverified",
+      "record_url": null,
+      "version_doi": null,
+      "concept_doi": null,
+      "observed_sha256": null,
+      "evidence": null
+    },
+    "website": {
+      "state": "unverified",
+      "page_url": null,
+      "archive_url": null,
+      "observed_sha256": null,
+      "evidence": null
+    }
+  },
+  "handoff": {
+    "checked_on": null,
+    "unresolved": [],
+    "next_read": null
+  }
+}

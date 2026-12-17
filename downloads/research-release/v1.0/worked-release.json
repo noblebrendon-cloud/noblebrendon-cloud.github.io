@@ -1,0 +1,93 @@
+{
+  "method": {
+    "name": "Research Release",
+    "version": "1.0",
+    "url": "https://brendonrcoleman.com/methods/research-release/"
+  },
+  "work": {
+    "title": "Content-Addressable Meaning",
+    "version": "0.1.0",
+    "creator": "Brendon R. Coleman",
+    "first_published": "2026-12-16",
+    "source_revision": "3cd86be6b431e9649050fdeb2db3cf1edfc8d382",
+    "scope": "Offline research software. The version identifies the software in this example."
+  },
+  "decision": {
+    "human_authorization": "The author requested publication on GitHub, Zenodo and his research website.",
+    "rights": "All rights reserved",
+    "visibility": "Public",
+    "exclusions": [
+      "Production integration",
+      "Live campaign data",
+      "Private credentials"
+    ]
+  },
+  "archive": {
+    "filename": "Content-Addressable-Meaning-v0.1.0.zip",
+    "bytes": 37653,
+    "sha256": "584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126"
+  },
+  "contributions": {
+    "human": [
+      "Posed the research question",
+      "Chose research placement, public destinations and rights",
+      "Completed authentication"
+    ],
+    "agent": [
+      "Assisted with implementation, tests and documentation",
+      "Prepared the ZIP, published the authorized work and checked the downloads",
+      "Linked the confirmed DOI to the release and research page"
+    ],
+    "service_observations": [
+      "GitHub Actions passed on both Python versions",
+      "Zenodo displayed a published record with separate version and concept DOIs",
+      "Netlify served the research page and its download"
+    ]
+  },
+  "reproduction": {
+    "command": "python -B verify_release.py",
+    "environment": "Extracted release directory on Linux with Python 3.12 and 3.13",
+    "results": [
+      "62 software tests passed",
+      "11 original files verified",
+      "Two demonstration outputs reproduced",
+      "Eight archived receipts replayed"
+    ],
+    "limits": [
+      "The experiment used synthetic inputs and simulated model output.",
+      "File checks alone do not establish scientific validity or authorship."
+    ]
+  },
+  "destinations": {
+    "github": {
+      "state": "verified",
+      "release_url": "https://github.com/noblebrendon-cloud/content-addressable-meaning/releases/tag/v0.1.0",
+      "tag": "v0.1.0",
+      "tagged_commit": "3cd86be6b431e9649050fdeb2db3cf1edfc8d382",
+      "ci_url": "https://github.com/noblebrendon-cloud/content-addressable-meaning/actions/runs/49970986696",
+      "asset_url": "https://github.com/noblebrendon-cloud/content-addressable-meaning/releases/download/v0.1.0/Content-Addressable-Meaning-v0.1.0.zip",
+      "observed_sha256": "584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126",
+      "evidence": "The named asset digest displayed by GitHub matched. The automatic source archives were excluded."
+    },
+    "zenodo": {
+      "state": "verified",
+      "record_url": "https://zenodo.org/records/25315015",
+      "version_doi": "10.5281/zenodo.25315015",
+      "concept_doi": "10.5281/zenodo.25315014",
+      "observed_sha256": "584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126",
+      "evidence": "The downloaded ZIP matched byte for byte. Both DOI links resolved to the record at publication."
+    },
+    "website": {
+      "state": "verified",
+      "page_url": "https://brendonrcoleman.com/public-architecture/content-addressable-meaning/",
+      "archive_url": "https://brendonrcoleman.com/public-architecture/content-addressable-meaning/v0.1.0/Content-Addressable-Meaning-v0.1.0.zip",
+      "observed_sha256": "584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126",
+      "evidence": "The live website download matched the original ZIP. The page linked to the GitHub release and Zenodo."
+    }
+  },
+  "handoff": {
+    "checked_on": "2026-12-16",
+    "unresolved": [],
+    "next_read": "For a new version, inspect the latest GitHub tag, Zenodo versions and drafts, and the public research page before writing."
+  }
+}

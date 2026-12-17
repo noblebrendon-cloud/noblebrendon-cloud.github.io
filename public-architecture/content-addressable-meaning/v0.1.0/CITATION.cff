@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+title: "Content-Addressable Meaning"
+version: "0.1.0"
+date-released: "2026-12-16"
+message: "Please cite this version and the accompanying research page. Copyright 2026 Brendon R. Coleman. All rights reserved."
+authors:
+  - family-names: Coleman
+    given-names: Brendon R.
+url: "https://brendonrcoleman.com/public-architecture/content-addressable-meaning/"
+license-url: "https://brendonrcoleman.com/public-architecture/content-addressable-meaning/v0.1.0/RIGHTS.txt"
+abstract: >-
+  Can two differently worded requirements share a deterministic identifier
+  while retaining their individual sources? This offline Python prototype
+  maps controlled sentences to structured claims and checks synthetic
+  model observations against the parsed source. It hashes the policy and
+  normalized claim set, preserving separate source and receipt digests.
+  The release includes 62 tests, 1,296 generated expressions of 432 claims,
+  eight example receipts and an offline verification script. The experiment
+  uses a fixed grammar and simulated observations. It does not measure
+  natural-language understanding or the accuracy of a live model.
+keywords:
+  - controlled natural language
+  - deterministic serialization
+  - provenance
+  - semantic normalization
+  - reproducibility

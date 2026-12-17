@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content-Addressable Meaning | Brendon R. Coleman</title>
+  <meta name="author" content="Brendon R. Coleman">
+  <meta name="description" content="An offline experiment in semantic normalization. Compare four changes to one requirement and inspect the underlying code, hashes and test results.">
+  <link rel="canonical" href="https://brendonrcoleman.com/public-architecture/content-addressable-meaning/">
+  <meta property="og:title" content="Content-Addressable Meaning">
+  <meta property="og:description" content="Can a verification backlog recognize the same requirement twice? An experiment with 432 structured claims and 1,296 expressions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://brendonrcoleman.com/public-architecture/content-addressable-meaning/">
+  <meta property="og:site_name" content="Brendon R. Coleman">
+  <meta name="twitter:card" content="summary">
+  <meta name="citation_title" content="Content-Addressable Meaning">
+  <meta name="citation_author" content="Coleman, Brendon R.">
+  <meta name="citation_publication_date" content="2026/12/16">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Content-Addressable Meaning","version":"0.1.0","author":{"@type":"Person","name":"Brendon R. Coleman","url":"https://brendonrcoleman.com/about/"},"url":"https://brendonrcoleman.com/public-architecture/content-addressable-meaning/","datePublished":"2026-12-16","description":"An offline Python experiment in controlled semantic normalization, source preservation and deterministic backlog comparison.","programmingLanguage":"Python","copyrightHolder":{"@type":"Person","name":"Brendon R. Coleman"},"copyrightYear":2026,"usageInfo":"https://brendonrcoleman.com/public-architecture/content-addressable-meaning/v0.1.0/RIGHTS.txt","encoding":{"@type":"MediaObject","encodingFormat":"application/zip","contentUrl":"https://brendonrcoleman.com/public-architecture/content-addressable-meaning/v0.1.0/Content-Addressable-Meaning-v0.1.0.zip","sha256":"584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126"}}</script>
+  <style>
+    :root { color-scheme:dark; --bg:#101820; --panel:#182631; --ink:#edf3f7; --mid:#bbccd6; --accent:#8ad2dc; --line:#38515f; --sans:Arial,Helvetica,sans-serif; }
+    * { box-sizing:border-box }
+    body { margin:0; font:1.12rem/1.65 Georgia,"Times New Roman",serif; color:var(--ink); background:var(--bg); }
+    nav,main,footer { margin:auto; width:min(54rem,90%); }
+    nav,footer,.label,.meta,.buttons,.links,.stat,summary,.detail,figcaption { font-family:var(--sans); }
+    nav,footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.7rem; padding:1.3rem 0; font-size:.93rem; }
+    nav { border-bottom:1px solid var(--line); }
+    nav a:first-child { color:var(--ink); font-weight:700; }
+    footer { border-top:1px solid var(--line); color:var(--mid); padding:1.6rem 0 3rem; }
+    a { color:var(--accent); text-underline-offset:.24em; }
+    a:hover { color:white; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #f4d38f; outline-offset:5px; }
+    header { padding:clamp(2.7rem,7vw,5.5rem) 0 1rem; }
+    h1,h2 { line-height:1.12; text-wrap:balance; }
+    h1 { margin:.9rem 0 1.3rem; font-size:clamp(2.25rem,7vw,4.55rem); letter-spacing:-.035em; overflow-wrap:anywhere; }
+    h2 { margin:0 0 1.2rem; font-size:clamp(1.65rem,4vw,2.2rem); }
+    p { max-width:69ch; }
+    .deck { font-size:clamp(1.18rem,2.5vw,1.42rem); line-height:1.5; max-width:57ch; }
+    .label { color:var(--accent); font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .meta,.detail,figcaption { font-size:.93rem; line-height:1.6; color:var(--mid); }
+    .buttons,.links { display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap; margin:1.75rem 0; font-size:.97rem; }
+    .button { background:var(--accent); color:#10222a; padding:.7rem 1.05rem; font-weight:700; text-decoration:none; border-radius:3px; }
+    .button:hover { background:#bcf1f5; color:#10222a; }
+    section { border-top:1px solid var(--line); padding:2.25rem 0; }
+    figure { margin:1.65rem 0; }
+    .baseline { border-left:3px solid var(--accent); background:var(--panel); padding:1.1rem 1.4rem; }
+    blockquote { margin:.4rem 0; font-size:1.2rem; line-height:1.5; }
+    details { border-bottom:1px solid var(--line); }
+    summary { padding:1.05rem 0; cursor:pointer; font-weight:bold; font-size:1rem; }
+    summary::marker { color:var(--accent); }
+    summary span { display:inline-block; color:var(--accent); margin-left:.6rem; font-size:.75rem; letter-spacing:.045em; }
+    details[data-case=opposite] summary span { color:#ffa99c; }
+    details[data-case=changed_phase] summary span, details[data-case=unsupported_exception] summary span { color:#f6d69b; }
+    .case { padding:0 0 .7rem 1.3rem; }
+    .case p { margin:.8rem 0; }
+    code { font-size:.88em; overflow-wrap:anywhere; font-family:Consolas,"Liberation Mono",monospace; }
+    figcaption { margin-top:1rem; }
+    .stat { display:grid; grid-template-columns:repeat(3,1fr); margin:1.5rem 0; border-block:1px solid var(--line); padding:1.3rem 0; gap:1rem; color:var(--mid); font-size:.88rem; }
+    .stat b { display:block; font:2.2rem/1.25 Georgia,serif; color:var(--ink); }
+    .file { border-left:3px solid var(--accent); background:var(--panel); padding:1rem 1.4rem; }
+    .file p { margin:.4rem 0; }
+    .links { gap:.8rem 1.6rem; }
+    @media(max-width:34rem){
+      body { font-size:1.04rem; } .buttons,.links { gap:1rem; }
+      .stat { gap:.5rem; font-size:.8rem; } .stat b { font-size:1.7rem; }
+      summary span { display:block; margin:.25rem 0 0 1rem; }
+      .case { padding-left:.7rem; } .file,.baseline { padding:1rem; }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YY69T9F3G3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YY69T9F3G3');
+</script>
+  <script defer src="/assets/js/metricool.js"></script>
+</head>
+<body>
+  <nav aria-label="Primary">
+    <a href="/">Brendon R. Coleman</a>
+    <a href="/public-architecture/">Public Architecture Research</a>
+  </nav>
+  <main>
+    <header>
+      <div class="label">Public Architecture · Research software</div>
+      <h1>Content-Addressable Meaning</h1>
+      <p class="deck">I can read a sentence I’ve never seen before and recognize a thought I’ve already considered. Can a verification backlog do that and still show me exactly what changed?</p>
+      <p class="meta">Brendon R. Coleman · <time datetime="2026-12-16">December 16, 2026</time> · Version 0.1.0</p>
+      <div class="buttons">
+        <a class="button" href="v0.1.0/Content-Addressable-Meaning-v0.1.0.zip" download>Download v0.1.0 · ZIP</a>
+        <a href="#experiment">Compare the evidence</a>
+        <a href="#citation">Cite this work</a>
+      </div>
+    </header>
+    <section id="experiment">
+      <h2>One requirement, four changes</h2>
+      <p>Imagine reviewing a backlog of instructions. An edit from “preserve” to “retain” might leave the obligation intact. Moving one word from “before” to “after” can change what someone has to do. Sending both edits through the same review process wastes time in one case and risks missing a consequential change in the other.</p>
+      <figure>
+        <div class="baseline">
+          <div class="label">Original requirement · BL-001</div>
+          <blockquote>For BL-001, the operator must preserve the source report before review.</blockquote>
+          <div class="detail">Source <code>11adb223bb988ce2…</code> · Semantic digest <code>54c91e3c680ac7bd…</code></div>
+        </div>
+        <details data-case="paraphrase" open>
+          <summary>Change the wording<span>MATCH</span></summary>
+          <div class="case">
+            <blockquote>Prior to review, for BL-001, the human operator is required to retain the original report.</blockquote>
+            <p>The operator, obligation, action, report and timing agree under the declared rules. The original source hashes differ.</p>
+            <p class="detail">Source <code>79d16ea8c8dfbcc2…</code> · Semantic digest <code>54c91e3c680ac7bd…</code></p>
+          </div>
+        </details>
+        <details data-case="changed_phase">
+          <summary>Move the deadline<span>CHANGED_MEANING</span></summary>
+          <div class="case">
+            <blockquote>For BL-001, the operator must preserve the source report after review.</blockquote>
+            <p>The operator must now preserve the report after review. The timing field changes.</p>
+            <p class="detail">Source <code>a96e25dc8f396135…</code> · Semantic digest <code>88ee6db6b5123969…</code></p>
+          </div>
+        </details>
+        <details data-case="opposite">
+          <summary>Reverse the obligation<span>CONTRADICTION</span></summary>
+          <div class="case">
+            <blockquote>For BL-001, the operator must not preserve the source report before review.</blockquote>
+            <p>The same action in the same circumstances is now forbidden. Both sentences are understandable on their own, but they conflict when compared.</p>
+            <p class="detail">Source <code>e150bdf1109482a7…</code> · Semantic digest <code>d2f5dd0a8480fdb3…</code></p>
+          </div>
+        </details>
+        <details data-case="unsupported_exception">
+          <summary>Add an exception<span>HOLD</span></summary>
+          <div class="case">
+            <blockquote>For BL-001, the operator must preserve the source report before review.<br>Except when a supervisor disagrees.</blockquote>
+            <p>The grammar cannot represent the exception. The program holds the entire record for review.</p>
+            <p class="detail">Source <code>dc200655ff848063…</code> · No semantic digest issued</p>
+          </div>
+        </details>
+        <figcaption>Expand each comparison to inspect the wording and recorded result. Digest prefixes show 16 of 64 hexadecimal characters. The <a href="v0.1.0/demo_receipts.json">eight original receipts</a> include the full digests, source bytes and simulated model outputs.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>What gets remembered?</h2>
+      <p>My starting point was the way Signal Agent hashes structured records. Sorting the keys of a JSON object makes their order irrelevant. Change the words inside a field and the digest changes too. I wanted a way to preserve that evidence while checking the requirement separately.</p>
+      <p>The prototype pulls six things from each supported sentence. Which backlog item? Who acts? Is the action required, permitted or forbidden? What action, on what object, and when? It checks this reading against a simulated model response. If the two disagree, it withholds the semantic digest.</p>
+      <p>For a supported claim, the program hashes the structured answer together with the rules used to interpret it. A separate record preserves each original sentence and the evidence for the comparison. Someone reviewing a match can return to both sources and challenge the interpretation.</p>
+      <div class="stat" aria-label="Experimental results">
+        <div><b>1,296</b>Generated expressions</div>
+        <div><b>432</b>Distinct claims</div>
+        <div><b>62/62</b>Tests passed</div>
+      </div>
+      <p>Each claim had three generated expressions. All three produced the same semantic digest, and all 432 groups remained distinct. The test suite also checked altered receipts, replay, conflicting instructions and missing evidence.</p>
+    </section>
+    <section>
+      <h2>Where the experiment stops</h2>
+      <p>The vocabulary defines “preserve” and “retain” as equivalent here. A different policy could distinguish them. The same rules supplied the vocabulary for the generated examples, so the results measure consistency inside that vocabulary. No live AI model interpreted the sentences.</p>
+      <p>For me, the most important case is the supervisor’s exception. A system that dropped that sentence could return a perfect match for an instruction that had changed. The hold leaves that judgment with a reviewer.</p>
+      <p>A receipt can also be replaced along with its checksum. Verifying the original requires a digest held independently. Replay tracking in this prototype lasts for one process. A match grants no approval and changes no backlog record.</p>
+      <p>The next experiment would ask independent readers to label unfamiliar paraphrases, contradictions and exceptions before testing the system against their judgments. The error I most want to measure is how often a changed obligation passes as an old one.</p>
+    </section>
+    <section id="citation">
+      <h2>Evidence and citation</h2>
+      <p>Coleman, Brendon R. (2026). <cite>Content-Addressable Meaning</cite> (Version 0.1.0) [Research software]. <a href="https://brendonrcoleman.com/public-architecture/content-addressable-meaning/">Public Architecture Research</a>.</p>
+      <div class="file">
+        <p><a href="v0.1.0/Content-Addressable-Meaning-v0.1.0.zip" download>Download the research software</a> · 37,653 bytes</p>
+        <p class="detail">Release ZIP · SHA-256</p>
+        <code>584996e3c3d3b535c3d5d734189773202e982e4ec7def70045badb6983ea9126</code>
+      </div>
+      <div class="links">
+        <a href="v0.1.0/test_results.txt">Test log</a>
+        <a href="v0.1.0/demo_receipts.json">Receipts</a>
+        <a href="v0.1.0/SHA256SUMS.txt">Checksums</a>
+        <a href="v0.1.0/CITATION.cff" download>Citation file</a>
+        <a href="v0.1.0/RIGHTS.txt">Rights</a>
+      </div>
+      <p class="detail">The archive includes the original prototype, synthetic examples, tests and an offline verifier. The verifier reproduced the Python 3.13.5 demo output on Python 3.12.16 on Linux. The software runs separately from Signal Agent. ChatGPT assisted with implementation, test construction and documentation.</p>
+      <p class="detail">Related work · <a href="/provenance-gate/">Provenance Gate</a> · <a href="/articles/probabilistic-intelligence-deterministic-authority/">Probabilistic Intelligence, Deterministic Authority</a></p>
+    </section>
+  </main>
+  <footer><span>© 2026 Brendon R. Coleman. All rights reserved.</span><a href="/public-architecture/">Back to research ↑</a></footer>
+</body>
+</html>

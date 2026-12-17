@@ -1,0 +1,13 @@
+Content-Addressable Meaning
+Version 0.1.0
+
+Copyright (c) 2026 Brendon R. Coleman. All rights reserved.
+
+This notice applies to the software, documentation, and research materials
+in this release to the extent of the author's rights. Public availability
+does not grant an open-source license or permission to redistribute, modify,
+or incorporate the material into another project. Rights available under
+applicable law or the terms of the hosting platform remain unaffected.
+
+For permission inquiries, contact Brendon R. Coleman through
+https://brendonrcoleman.com/about/

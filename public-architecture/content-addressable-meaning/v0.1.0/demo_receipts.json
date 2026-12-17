@@ -1,0 +1,746 @@
+{
+  "baseline_sorted_json": {
+    "original": "fec7f1c294cdc6f7fb641c93e883042237b72957e4a086ff9a356fa8091243d2",
+    "paraphrased": "8918196dc59ccf86b9ab6d1b402c059d15012ea6b8058bcde0ed4d7f0ea6a0b6",
+    "reordered": "fec7f1c294cdc6f7fb641c93e883042237b72957e4a086ff9a356fa8091243d2"
+  },
+  "cases": {
+    "baseline": {
+      "comparison": "BASELINE",
+      "hold_reason": null,
+      "receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "receipt_status": "VALIDATED_EVIDENCE",
+      "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+      "source_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+    },
+    "changed_phase": {
+      "comparison": "CHANGED_MEANING",
+      "hold_reason": null,
+      "receipt_sha256": "02020bdba5d05cebd8f05815330c30359f094c5e84e2201438353c89987a993e",
+      "receipt_status": "VALIDATED_EVIDENCE",
+      "semantic_sha256": "88ee6db6b5123969668a8faa8a01196b5b52f0e2f39d7b8f70917eb288b0f1a8",
+      "source_sha256": "a96e25dc8f3961357b163ec1fa85c30c51eb8a8a2cd0bcae3fe6f078d541e430"
+    },
+    "internal_contradiction": {
+      "comparison": "HOLD",
+      "hold_reason": "source contains contradictory claims",
+      "receipt_sha256": "6519105feb7380ad5535c20400dc94629d9b6b0848ed986406036c414f21c5c7",
+      "receipt_status": "HOLD",
+      "semantic_sha256": null,
+      "source_sha256": "56e328c237c2f3a58b560c47c0f836408a5c3d34fd83cc7f53ab547412b60c7a"
+    },
+    "model_drift": {
+      "comparison": "HOLD",
+      "hold_reason": "model claims do not exactly cover independently validated source",
+      "receipt_sha256": "0581ac5df2b81b16052720bf693c0c44e9d78d227c304a59ce8c7c6b0b6d7fc2",
+      "receipt_status": "HOLD",
+      "semantic_sha256": null,
+      "source_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+    },
+    "model_variation": {
+      "comparison": "MATCH",
+      "hold_reason": null,
+      "receipt_sha256": "a70c574b497d8c42912e8b51a0ade622e9900b650778259b92c2b7315e08879f",
+      "receipt_status": "VALIDATED_EVIDENCE",
+      "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+      "source_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+    },
+    "opposite": {
+      "comparison": "CONTRADICTION",
+      "hold_reason": null,
+      "receipt_sha256": "0cc7188747a2cecc3c17f0599275db74fafae6323670d80b50a55763bab36300",
+      "receipt_status": "VALIDATED_EVIDENCE",
+      "semantic_sha256": "d2f5dd0a8480fdb3da119807fc35fe10eee64f965dd23b9b54aa4670fcb1e687",
+      "source_sha256": "e150bdf1109482a71843ca32740415ee2a784308e232fd1c6edf9307723ac695"
+    },
+    "paraphrase": {
+      "comparison": "MATCH",
+      "hold_reason": null,
+      "receipt_sha256": "f6631fd8a8513e9c2f588082dd1fef7806e92945c16dd7e5cfd3cbe5b5b6c55c",
+      "receipt_status": "VALIDATED_EVIDENCE",
+      "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+      "source_sha256": "79d16ea8c8dfbcc2fd0ababf6747ed199ae6c9a43b9003c16be6840a06e35977"
+    },
+    "unsupported_exception": {
+      "comparison": "HOLD",
+      "hold_reason": "unrecognized or ambiguous source sentence at line 2",
+      "receipt_sha256": "7003155379230584302aea57b3563245bce3ec3704961380e7a34e02fccca1dd",
+      "receipt_status": "HOLD",
+      "semantic_sha256": null,
+      "source_sha256": "dc200655ff848063dbf04bf5c09f8505e9354744f8c89be6d766fc95bd27d3d6"
+    }
+  },
+  "comparisons": {
+    "changed_phase": {
+      "added": [
+        {
+          "action": "preserve",
+          "actor": "operator",
+          "item": "BL-001",
+          "modality": "required",
+          "phase": "after_review",
+          "target": "source_report"
+        }
+      ],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "02020bdba5d05cebd8f05815330c30359f094c5e84e2201438353c89987a993e",
+      "conflicts": [],
+      "reason": null,
+      "removed": [
+        {
+          "action": "preserve",
+          "actor": "operator",
+          "item": "BL-001",
+          "modality": "required",
+          "phase": "before_review",
+          "target": "source_report"
+        }
+      ],
+      "status": "CHANGED_MEANING"
+    },
+    "internal_contradiction": {
+      "added": [],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "6519105feb7380ad5535c20400dc94629d9b6b0848ed986406036c414f21c5c7",
+      "conflicts": [],
+      "reason": "baseline or candidate held",
+      "removed": [],
+      "status": "HOLD"
+    },
+    "model_drift": {
+      "added": [],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "0581ac5df2b81b16052720bf693c0c44e9d78d227c304a59ce8c7c6b0b6d7fc2",
+      "conflicts": [],
+      "reason": "baseline or candidate held",
+      "removed": [],
+      "status": "HOLD"
+    },
+    "model_variation": {
+      "added": [],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "a70c574b497d8c42912e8b51a0ade622e9900b650778259b92c2b7315e08879f",
+      "conflicts": [],
+      "reason": null,
+      "removed": [],
+      "status": "MATCH"
+    },
+    "opposite": {
+      "added": [
+        {
+          "action": "preserve",
+          "actor": "operator",
+          "item": "BL-001",
+          "modality": "prohibited",
+          "phase": "before_review",
+          "target": "source_report"
+        }
+      ],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "0cc7188747a2cecc3c17f0599275db74fafae6323670d80b50a55763bab36300",
+      "conflicts": [
+        {
+          "first": {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "prohibited",
+            "phase": "before_review",
+            "target": "source_report"
+          },
+          "second": {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "required",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        }
+      ],
+      "reason": null,
+      "removed": [
+        {
+          "action": "preserve",
+          "actor": "operator",
+          "item": "BL-001",
+          "modality": "required",
+          "phase": "before_review",
+          "target": "source_report"
+        }
+      ],
+      "status": "CONTRADICTION"
+    },
+    "paraphrase": {
+      "added": [],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "f6631fd8a8513e9c2f588082dd1fef7806e92945c16dd7e5cfd3cbe5b5b6c55c",
+      "conflicts": [],
+      "reason": null,
+      "removed": [],
+      "status": "MATCH"
+    },
+    "unsupported_exception": {
+      "added": [],
+      "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+      "baseline_receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4",
+      "candidate_receipt_sha256": "7003155379230584302aea57b3563245bce3ec3704961380e7a34e02fccca1dd",
+      "conflicts": [],
+      "reason": "baseline or candidate held",
+      "removed": [],
+      "status": "HOLD"
+    }
+  },
+  "note": "Synthetic observations only. Demo pins are computed locally, not independently trusted production anchors.",
+  "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+  "receipts": {
+    "baseline": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "required",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": {
+          "claims": [
+            {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            }
+          ],
+          "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+          "schema": "semantic-backlog-meaning.v1"
+        },
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogIjExYWRiMjIzYmI5ODhjZTJiNTc3ZjY2NDk2NjhjMDIxYTk2MGI2ZjYyYjBmMjc0MWRmZDdjODg4ZTAxNzVkYTUiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicmVxdWlyZWQiLCAiYWN0aW9uIjogInByZXNlcnZlIiwgInRhcmdldCI6ICJzb3VyY2VfcmVwb3J0IiwgInBoYXNlIjogImJlZm9yZV9yZXZpZXcifV19",
+          "raw_sha256": "f29f50ef0212d4478bd48b370b600419efa00f932425113d2bc2497c9792d835",
+          "run_id": "synthetic-run-1"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": null,
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYmVmb3JlIHJldmlldy4K",
+          "raw_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5",
+          "revision": "r1",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 72,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+          }
+        ],
+        "status": "VALIDATED_EVIDENCE"
+      },
+      "receipt_sha256": "d4690d3aa5699a72c133b1baa1ce0b3bd2d8e49d82c66c8e2d56905f6ad02de4"
+    },
+    "changed_phase": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "required",
+            "phase": "after_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": {
+          "claims": [
+            {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "after_review",
+              "target": "source_report"
+            }
+          ],
+          "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+          "schema": "semantic-backlog-meaning.v1"
+        },
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogImE5NmUyNWRjOGYzOTYxMzU3YjE2M2VjMWZhODVjMzBjNTFlYjhhOGEyY2QwYmNhZTNmZTZmMDc4ZDU0MWU0MzAiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicmVxdWlyZWQiLCAiYWN0aW9uIjogInByZXNlcnZlIiwgInRhcmdldCI6ICJzb3VyY2VfcmVwb3J0IiwgInBoYXNlIjogImFmdGVyX3JldmlldyJ9XX0=",
+          "raw_sha256": "e78c2fbf11858f2370a46502816c5f73f6166b469bbe9aff70961bdc1060b3e3",
+          "run_id": "synthetic-run-3"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": null,
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": "88ee6db6b5123969668a8faa8a01196b5b52f0e2f39d7b8f70917eb288b0f1a8",
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYWZ0ZXIgcmV2aWV3Lgo=",
+          "raw_sha256": "a96e25dc8f3961357b163ec1fa85c30c51eb8a8a2cd0bcae3fe6f078d541e430",
+          "revision": "r3",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 71,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "after_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "a96e25dc8f3961357b163ec1fa85c30c51eb8a8a2cd0bcae3fe6f078d541e430"
+          }
+        ],
+        "status": "VALIDATED_EVIDENCE"
+      },
+      "receipt_sha256": "02020bdba5d05cebd8f05815330c30359f094c5e84e2201438353c89987a993e"
+    },
+    "internal_contradiction": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": null,
+        "conflicts": [
+          {
+            "first": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "prohibited",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "second": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            }
+          }
+        ],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": null,
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogIjU2ZTMyOGMyMzdjMmYzYTU4YjU2MGM0N2MwZjgzNjQwOGE1YzNkMzRmZDgzY2M3ZjUzYWI1NDc0MTJiNjBjN2EiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicmVxdWlyZWQiLCAiYWN0aW9uIjogInByZXNlcnZlIiwgInRhcmdldCI6ICJzb3VyY2VfcmVwb3J0IiwgInBoYXNlIjogImJlZm9yZV9yZXZpZXcifSwgeyJpdGVtIjogIkJMLTAwMSIsICJhY3RvciI6ICJvcGVyYXRvciIsICJtb2RhbGl0eSI6ICJwcm9oaWJpdGVkIiwgImFjdGlvbiI6ICJwcmVzZXJ2ZSIsICJ0YXJnZXQiOiAic291cmNlX3JlcG9ydCIsICJwaGFzZSI6ICJiZWZvcmVfcmV2aWV3In1dfQ==",
+          "raw_sha256": "057830c16592ff98d36d594397b2b3b7bf2d6d5e4b69caf2a75252f3d5ada8b3",
+          "run_id": "synthetic-run-5"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": "source contains contradictory claims",
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": null,
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYmVmb3JlIHJldmlldy4KRm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3Qgbm90IHByZXNlcnZlIHRoZSBzb3VyY2UgcmVwb3J0IGJlZm9yZSByZXZpZXcuCg==",
+          "raw_sha256": "56e328c237c2f3a58b560c47c0f836408a5c3d34fd83cc7f53ab547412b60c7a",
+          "revision": "r5",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 72,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+          },
+          {
+            "byte_end": 148,
+            "byte_start": 72,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "prohibited",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 2,
+            "line_sha256": "e150bdf1109482a71843ca32740415ee2a784308e232fd1c6edf9307723ac695"
+          }
+        ],
+        "status": "HOLD"
+      },
+      "receipt_sha256": "6519105feb7380ad5535c20400dc94629d9b6b0848ed986406036c414f21c5c7"
+    },
+    "model_drift": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "permitted",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": null,
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogIjExYWRiMjIzYmI5ODhjZTJiNTc3ZjY2NDk2NjhjMDIxYTk2MGI2ZjYyYjBmMjc0MWRmZDdjODg4ZTAxNzVkYTUiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicGVybWl0dGVkIiwgImFjdGlvbiI6ICJwcmVzZXJ2ZSIsICJ0YXJnZXQiOiAic291cmNlX3JlcG9ydCIsICJwaGFzZSI6ICJiZWZvcmVfcmV2aWV3In1dfQ==",
+          "raw_sha256": "1188e42af60e8fc3ad64197f98f5566d5ba0488fe262170ccf3643f72e95f404",
+          "run_id": "synthetic-run-7"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": "model claims do not exactly cover independently validated source",
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": null,
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYmVmb3JlIHJldmlldy4K",
+          "raw_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5",
+          "revision": "r1",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 72,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+          }
+        ],
+        "status": "HOLD"
+      },
+      "receipt_sha256": "0581ac5df2b81b16052720bf693c0c44e9d78d227c304a59ce8c7c6b0b6d7fc2"
+    },
+    "model_variation": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "required",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": {
+          "claims": [
+            {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            }
+          ],
+          "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+          "schema": "semantic-backlog-meaning.v1"
+        },
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-b",
+          "model_version": "v2",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "ewogICJjbGFpbXMiOiBbCiAgICB7CiAgICAgICJwaGFzZSI6ICJwcmlvciB0byByZXZpZXciLAogICAgICAidGFyZ2V0IjogInRoZSBvcmlnaW5hbCByZXBvcnQiLAogICAgICAiYWN0aW9uIjogInJldGFpbiIsCiAgICAgICJtb2RhbGl0eSI6ICJpcyByZXF1aXJlZCB0byIsCiAgICAgICJhY3RvciI6ICJ0aGUgaHVtYW4gb3BlcmF0b3IiLAogICAgICAiaXRlbSI6ICJibC0wMDEiCiAgICB9CiAgXSwKICAic291cmNlX3NoYTI1NiI6ICIxMWFkYjIyM2JiOTg4Y2UyYjU3N2Y2NjQ5NjY4YzAyMWE5NjBiNmY2MmIwZjI3NDFkZmQ3Yzg4OGUwMTc1ZGE1IiwKICAic2NoZW1hIjogInNlbWFudGljLWJhY2tsb2ctbW9kZWwtb2JzZXJ2YXRpb24udjEiCn0=",
+          "raw_sha256": "bb831cf7298f5b2025fde911920f1089d865ddda7884c09117a2879cefaa456b",
+          "run_id": "synthetic-run-8"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": null,
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYmVmb3JlIHJldmlldy4K",
+          "raw_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5",
+          "revision": "r1",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 72,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "11adb223bb988ce2b577f6649668c021a960b6f62b0f2741dfd7c888e0175da5"
+          }
+        ],
+        "status": "VALIDATED_EVIDENCE"
+      },
+      "receipt_sha256": "a70c574b497d8c42912e8b51a0ade622e9900b650778259b92c2b7315e08879f"
+    },
+    "opposite": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "prohibited",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": {
+          "claims": [
+            {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "prohibited",
+              "phase": "before_review",
+              "target": "source_report"
+            }
+          ],
+          "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+          "schema": "semantic-backlog-meaning.v1"
+        },
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogImUxNTBiZGYxMTA5NDgyYTcxODQzY2EzMjc0MDQxNWVlMmE3ODQzMDhlMjMyZmQxYzZlZGY5MzA3NzIzYWM2OTUiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicHJvaGliaXRlZCIsICJhY3Rpb24iOiAicHJlc2VydmUiLCAidGFyZ2V0IjogInNvdXJjZV9yZXBvcnQiLCAicGhhc2UiOiAiYmVmb3JlX3JldmlldyJ9XX0=",
+          "raw_sha256": "7d1c685d65590d5fc4e5455640344ba2bdd0dea9e67bfc1f5b5fc92ac88fa7b8",
+          "run_id": "synthetic-run-4"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": null,
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": "d2f5dd0a8480fdb3da119807fc35fe10eee64f965dd23b9b54aa4670fcb1e687",
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3Qgbm90IHByZXNlcnZlIHRoZSBzb3VyY2UgcmVwb3J0IGJlZm9yZSByZXZpZXcuCg==",
+          "raw_sha256": "e150bdf1109482a71843ca32740415ee2a784308e232fd1c6edf9307723ac695",
+          "revision": "r4",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 76,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "prohibited",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "e150bdf1109482a71843ca32740415ee2a784308e232fd1c6edf9307723ac695"
+          }
+        ],
+        "status": "VALIDATED_EVIDENCE"
+      },
+      "receipt_sha256": "0cc7188747a2cecc3c17f0599275db74fafae6323670d80b50a55763bab36300"
+    },
+    "paraphrase": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": [
+          {
+            "action": "preserve",
+            "actor": "operator",
+            "item": "BL-001",
+            "modality": "required",
+            "phase": "before_review",
+            "target": "source_report"
+          }
+        ],
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": {
+          "claims": [
+            {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            }
+          ],
+          "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+          "schema": "semantic-backlog-meaning.v1"
+        },
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-b",
+          "model_version": "v2",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "ewogICJjbGFpbXMiOiBbCiAgICB7CiAgICAgICJwaGFzZSI6ICJwcmlvciB0byByZXZpZXciLAogICAgICAidGFyZ2V0IjogInRoZSBvcmlnaW5hbCByZXBvcnQiLAogICAgICAiYWN0aW9uIjogInJldGFpbiIsCiAgICAgICJtb2RhbGl0eSI6ICJpcyByZXF1aXJlZCB0byIsCiAgICAgICJhY3RvciI6ICJ0aGUgaHVtYW4gb3BlcmF0b3IiLAogICAgICAiaXRlbSI6ICJibC0wMDEiCiAgICB9CiAgXSwKICAic291cmNlX3NoYTI1NiI6ICI3OWQxNmVhOGM4ZGZiY2MyZmQwYWJhYmY2NzQ3ZWQxOTlhZTZjOWE0M2I5MDAzYzE2YmU2ODQwYTA2ZTM1OTc3IiwKICAic2NoZW1hIjogInNlbWFudGljLWJhY2tsb2ctbW9kZWwtb2JzZXJ2YXRpb24udjEiCn0=",
+          "raw_sha256": "3b036302fb969f8a686066ff19ff277caf05bb3078b606d36f24d888239a0037",
+          "run_id": "synthetic-run-2"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": null,
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": "54c91e3c680ac7bdf84b2453cb6524970d14e8aa388a132406e1d84ba633f8e6",
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "UHJpb3IgdG8gcmV2aWV3LCBmb3IgQkwtMDAxLCB0aGUgaHVtYW4gb3BlcmF0b3IgaXMgcmVxdWlyZWQgdG8gcmV0YWluIHRoZSBvcmlnaW5hbCByZXBvcnQuDQo=",
+          "raw_sha256": "79d16ea8c8dfbcc2fd0ababf6747ed199ae6c9a43b9003c16be6840a06e35977",
+          "revision": "r2",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [
+          {
+            "byte_end": 92,
+            "byte_start": 0,
+            "claim": {
+              "action": "preserve",
+              "actor": "operator",
+              "item": "BL-001",
+              "modality": "required",
+              "phase": "before_review",
+              "target": "source_report"
+            },
+            "line": 1,
+            "line_sha256": "79d16ea8c8dfbcc2fd0ababf6747ed199ae6c9a43b9003c16be6840a06e35977"
+          }
+        ],
+        "status": "VALIDATED_EVIDENCE"
+      },
+      "receipt_sha256": "f6631fd8a8513e9c2f588082dd1fef7806e92945c16dd7e5cfd3cbe5b5b6c55c"
+    },
+    "unsupported_exception": {
+      "body": {
+        "authority": "NONE: synthetic research evidence only; no approval, execution or canonical mutation.",
+        "candidate_claims": null,
+        "conflicts": [],
+        "implementation_sha256": "84598111ca4f6bcc599903676e5240d1f50d29672f530d4773974e1a1a9ee3d2",
+        "implementation_version": "0.1.0",
+        "meaning": null,
+        "model": {
+          "kind": "synthetic",
+          "model_id": "mock-a",
+          "model_version": "v1",
+          "prompt_sha256": "31e151f433bcfe6f82d16dece0926309313f4eda9e8d8cd6f303dda3c49278fc",
+          "raw_b64": "eyJzY2hlbWEiOiAic2VtYW50aWMtYmFja2xvZy1tb2RlbC1vYnNlcnZhdGlvbi52MSIsICJzb3VyY2Vfc2hhMjU2IjogImRjMjAwNjU1ZmY4NDgwNjNkYmYwNGJmNWMwOWY4NTA1ZTkzNTQ3NDRmOGM4OWJlNmQ3NjZmYzk1YmQyN2QzZDYiLCAiY2xhaW1zIjogW3siaXRlbSI6ICJCTC0wMDEiLCAiYWN0b3IiOiAib3BlcmF0b3IiLCAibW9kYWxpdHkiOiAicmVxdWlyZWQiLCAiYWN0aW9uIjogInByZXNlcnZlIiwgInRhcmdldCI6ICJzb3VyY2VfcmVwb3J0IiwgInBoYXNlIjogImJlZm9yZV9yZXZpZXcifV19",
+          "raw_sha256": "4474723bd4fb133f571078f9b65a830dba4f6c80afbed8e9268b73b6593cc550",
+          "run_id": "synthetic-run-6"
+        },
+        "policy_sha256": "e01ade54985c8866918298e0e18e90a80bb66d3ffa0a124bddf5e2304cbb2f7a",
+        "policy_version": "controlled-backlog-language.v1",
+        "reason": "unrecognized or ambiguous source sentence at line 2",
+        "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+        "schema": "semantic-backlog-receipt.v1",
+        "semantic_sha256": null,
+        "source": {
+          "backlog_id": "BL-001",
+          "raw_b64": "Rm9yIEJMLTAwMSwgdGhlIG9wZXJhdG9yIG11c3QgcHJlc2VydmUgdGhlIHNvdXJjZSByZXBvcnQgYmVmb3JlIHJldmlldy4KRXhjZXB0IHdoZW4gYSBzdXBlcnZpc29yIGRpc2FncmVlcy4K",
+          "raw_sha256": "dc200655ff848063dbf04bf5c09f8505e9354744f8c89be6d766fc95bd27d3d6",
+          "revision": "r6",
+          "source_id": "synthetic-backlog-source"
+        },
+        "source_evidence": [],
+        "status": "HOLD"
+      },
+      "receipt_sha256": "7003155379230584302aea57b3563245bce3ec3704961380e7a34e02fccca1dd"
+    }
+  },
+  "reference_commit": "c58cfb16242ef9ea5ddfcd32f8b70bc189584548",
+  "replay": [
+    "OBSERVED_EVIDENCE",
+    "REPLAY_NOOP"
+  ]
+}

@@ -11,7 +11,7 @@
     const methodsLink = document.createElement('a');
     methodsLink.href = '/methods/';
     methodsLink.textContent = 'Methods';
-    const researchLink = primaryNav.querySelector('a[href="/public-architecture/"]');
+    const researchLink = primaryNav.querySelector('a[href="/research/"]');
     insertAfter(researchLink, methodsLink);
   }
 
@@ -21,7 +21,7 @@
     methodsPill.href = '/methods/';
     methodsPill.className = 'route-pill';
     methodsPill.textContent = 'Open Methods';
-    const researchPill = routePills.querySelector('a[href="/public-architecture/"]');
+    const researchPill = routePills.querySelector('a[href="/research/"]');
     insertAfter(researchPill, methodsPill);
   }
 

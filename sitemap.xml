@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://brendonrcoleman.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://brendonrcoleman.com/about/</loc>
@@ -179,5 +179,39 @@
   <url>
     <loc>https://brendonrcoleman.com/public-architecture/content-addressable-meaning/</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/research/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/provenance-gate/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/counterpoint-cadence/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/governed-intelligence/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/governed-intelligence/paper-01/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/laviathon/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/whitepapers/deterministic-publishing/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/whitepapers/runtime-governance/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/whitepapers/service-protocols/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/essays/the-architecture-of-ordered-authority/</loc>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/essays/peace-cannot-be-built-on-a-one-sided-story/</loc>
   </url>
 </urlset>

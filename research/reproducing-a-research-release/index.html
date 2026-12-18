@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Does It Mean to Reproduce a Research Release? | Brendon R. Coleman</title>
+  <meta name="description" content="Twelve builds contained the same files. Only eight reproduced the published ZIP. A PDF that grew by 25,128 bytes shows why the comparison matters.">
+  <link rel="canonical" href="https://brendonrcoleman.com/research/reproducing-a-research-release/">
+  <meta name="author" content="Brendon R. Coleman">
+  <meta name="citation_title" content="What Does It Mean to Reproduce a Research Release?">
+  <meta name="citation_author" content="Coleman, Brendon R.">
+  <meta name="citation_publication_date" content="2026/12/18">
+  <meta name="citation_doi" content="10.5281/zenodo.25368544">
+  <meta name="citation_pdf_url" content="https://brendonrcoleman.com/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Does It Mean to Reproduce a Research Release?">
+  <meta property="og:description" content="Twelve builds contained the same files. Only eight reproduced the published ZIP. A PDF that grew by 25,128 bytes shows why the comparison matters.">
+  <meta property="og:url" content="https://brendonrcoleman.com/research/reproducing-a-research-release/">
+  <meta property="og:site_name" content="Brendon R. Coleman">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "What Does It Mean to Reproduce a Research Release?",
+  "headline": "What Does It Mean to Reproduce a Research Release?",
+  "description": "Twelve builds contained the same files. Only eight reproduced the published ZIP. A PDF that grew by 25,128 bytes shows why the comparison matters.",
+  "url": "https://brendonrcoleman.com/research/reproducing-a-research-release/",
+  "mainEntityOfPage": "https://brendonrcoleman.com/research/reproducing-a-research-release/",
+  "datePublished": "2026-12-18",
+  "version": "1.0",
+  "creativeWorkStatus": "Working paper",
+  "author": {
+    "@type": "Person",
+    "name": "Brendon R. Coleman",
+    "url": "https://brendonrcoleman.com/about/"
+  },
+  "sameAs": [
+    "https://zenodo.org/records/25368544",
+    "https://github.com/noblebrendon-cloud/research-release-case-study/releases/tag/v1.0"
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25368544",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "copyrightYear": 2026,
+  "citation": "https://doi.org/10.5281/zenodo.25366675",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://brendonrcoleman.com/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.pdf",
+      "sha256": "7bef709ab8158babc86beacc23a22c2deddc2337ff9c7831a36bfdcc0129e3d0"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/zip",
+      "contentUrl": "https://brendonrcoleman.com/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.zip",
+      "sha256": "0f138f9656d99284dc71099855c8d44c64e4a7d73f87af4898ccd8155149bcfd"
+    }
+  ]
+}</script>
+  <style>
+    .skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .study {--link:#9ecaff;--copy:#d4d8e0;overflow-wrap:anywhere}
+    .study .hero {padding:clamp(8px,3vw,23px) 0 30px}
+    .study .hero-title {font-size:clamp(2.1rem,6.55vw,3.45rem);letter-spacing:-.042em;line-height:1.08;text-wrap:balance;margin:0}
+    .study .hero-subtitle {color:var(--copy);font-size:clamp(1.1rem,2vw,1.27rem);line-height:1.5;max-width:57ch;margin:0}
+    .study .essay-meta {gap:6px 16px;color:#b8bfca;flex-wrap:wrap;margin:0}
+    .study .cta-row {margin:3px 0 0;gap:12px}
+    .study .btn {min-height:44px;line-height:1.45;text-align:center;font-size:.95rem}
+    .study .btn-primary {background:#215dca;color:white}
+    .study .btn-primary:hover {background:#1d4ed8}
+    .study .btn-secondary {border-color:#54627b}
+    .study a:not(.btn) {color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+    .study a:not(.btn):hover {color:#fff}
+    .study .overline {font-size:.94rem;color:#b8bfca;font-weight:600}
+    .study :focus-visible {outline:3px solid var(--link);outline-offset:4px}
+    .text {max-width:67ch;margin:auto;font-size:1.05rem;line-height:1.68}
+    .text p {color:var(--copy)}
+    .text h2 {font-size:clamp(1.44rem,4vw,1.8rem);line-height:1.25;letter-spacing:-.02em;margin:1.6em 0 .55em;text-wrap:balance}
+    .text .small {font-size:.92rem;color:#b8bfca}
+    .counts {margin:1.4rem 0 1.5rem;border-block:1px solid #374151;font-size:.97rem}
+    .counts div {display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
+    .counts div+div {border-top:1px solid #252936}
+    .counts dt {color:var(--copy)} .counts dd {white-space:nowrap;margin:0;color:#aed2ff;font-weight:700;font-variant-numeric:tabular-nums}
+    #evidence {background:linear-gradient(145deg,#142035,var(--bg-surface) 70%);border:1px solid #344460;border-radius:12px;padding:clamp(16px,4vw,26px);margin:2rem 0;scroll-margin-top:20px}
+    #evidence h2 {margin:0 0 .7rem} .text code {font-size:.86rem;overflow-wrap:anywhere}
+    .check {margin:1.2em 0} .check code {color:#e0e7ef;display:block;margin-top:.35em;font-family:ui-monospace,Consolas,monospace;line-height:1.45}
+    #result {font-size:.92rem;margin:.75em 0 0} #result:empty {margin:0} #result[data-match="yes"] {color:#91e7c7} #result[data-match="no"] {color:#ffce8e}
+    #verify[hidden] {display:none} #verify:disabled {cursor:progress}
+    @media(max-width:540px) {.study .btn {width:100%} .text {font-size:1rem} .counts div {gap:12px}}
+    @media print {.site-header,.site-footer,.cta-row,#verify,.skip {display:none!important} body,.study *,#evidence {background:white!important;color:black!important} #evidence {break-inside:avoid} }
+  </style>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YY69T9F3G3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YY69T9F3G3');
+</script>
+  <script defer src="/assets/js/metricool.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#paper">Skip to paper</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand"><a href="/">Brendon R. Coleman</a></div>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/essays/">Essays</a>
+        <a href="/articles/">Articles</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/methods/">Methods</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main id="paper">
+      <article class="study" aria-labelledby="title">
+        <header class="hero">
+          <div class="hero-content">
+            <div class="overline"><a href="/research/#view-papers">Papers &amp; notes</a> &nbsp;·&nbsp; Working paper v1.0</div>
+            <h1 class="hero-title" id="title">What Does It Mean to Reproduce a Research Release?</h1>
+            <p class="hero-subtitle">I asked an agent to rebuild a ZIP to see which changes a reader could detect. Then the PDF I was writing about the experiment changed, too.</p>
+            <div class="essay-meta"><span>Brendon R. Coleman</span><time datetime="2026-12-18">December 18, 2026</time><a href="https://doi.org/10.5281/zenodo.25368544">DOI 10.5281/zenodo.25368544</a></div>
+            <div class="cta-row">
+              <a class="btn btn-primary" id="pdf" href="/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.pdf">Read the paper (PDF)</a>
+              <a class="btn btn-secondary" id="zip" href="/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.zip" download>Download paper and evidence (ZIP)</a>
+            </div>
+          </div>
+        </header>
+        <div class="text">
+          <h2>When two builds agree, what have we proved?</h2>
+          <p>I used <a href="/methods/research-release/">Research Release</a> to publish the workflow itself. A ChatGPT agent then rebuilt its archive in two Python environments on the same Linux host. Each pair of builds agreed, and all 12 contained the same 16 files.</p>
+          <p>Comparing each ZIP with the published download told a different story. Moving the date stored inside the archive by one day changed 32 bytes. The format records a date twice for each of the 16 files.</p>
+          <dl class="counts" aria-label="Exact matches to the published ZIP in four builds per condition">
+            <div><dt>Original dates</dt><dd>4 of 4 matched</dd></div>
+            <div><dt>Input files dated one day later</dt><dd>4 of 4 matched</dd></div>
+            <div><dt>ZIP dated one day later</dt><dd>0 of 4 matched</dd></div>
+          </dl>
+          <h2>The paper became a second example</h2>
+          <p>After a trip through ChatGPT Library, my three-page draft grew from 153,709 to 178,837 bytes. The entire export was still there. An extra PDF revision added 25,128 bytes, including a Content Credentials manifest.</p>
+          <p>Two rendering engines each produced identical pages before and after the transfer. The text and links matched too. Yet one reader returned blank title and author fields for the retrieved file.</p>
+          <p>The same change occurred with the final four-page edition. The ZIP includes both copies of that edition, the comparison scripts and the measured results. The earlier drafts remain private.</p>
+          <section id="evidence" aria-labelledby="check">
+            <h2 id="check">Check this site’s files</h2>
+            <p>Compare the PDF and ZIP with the SHA-256 values recorded at publication. The check runs in your browser. It downloads both files from this site and reads no files from your device.</p>
+            <div class="check"><a href="/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.pdf" download>Download the PDF</a> · 177,132 bytes<code id="pdf-digest">7bef709ab8158babc86beacc23a22c2deddc2337ff9c7831a36bfdcc0129e3d0</code></div>
+            <div class="check"><a href="/downloads/research-release-case-study/v1.0/Research-Release-Case-Study-v1.0.zip" download>Download the ZIP</a> · 289,166 bytes<code id="zip-digest">0f138f9656d99284dc71099855c8d44c64e4a7d73f87af4898ccd8155149bcfd</code></div>
+            <button type="button" id="verify" class="btn btn-secondary" hidden>Check both files</button>
+            <p id="result" role="status" aria-live="polite"></p>
+          </section>
+          <h2>Repeat the comparison</h2>
+          <p>Extract the ZIP, open the folder and run <code>python3 -I -B verify.py</code> with Python 3.12 or 3.13. This checks the manifest and the recorded results. The <a href="https://github.com/noblebrendon-cloud/research-release-case-study/tree/v1.0/pdf">PDF instructions</a> and <a href="https://github.com/noblebrendon-cloud/research-release-case-study/tree/v1.0/zip">ZIP instructions</a> explain how to rerun each experiment.</p>
+          <p>These observations cover one release and one storage path. They do not show which step added the manifest or verify its signature. The paper has not undergone peer review.</p>
+          <h2 id="citation">Cite the paper</h2>
+          <p>Coleman, B. R. (2026). <cite>What Does It Mean to Reproduce a Research Release?</cite> (Version 1.0) [Working paper]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25368544">https://doi.org/10.5281/zenodo.25368544</a></p>
+          <p><a href="https://github.com/noblebrendon-cloud/research-release-case-study/releases/tag/v1.0">GitHub v1.0</a> · <a href="https://github.com/noblebrendon-cloud/research-release-case-study/blob/v1.0/CITATION.bib">BibTeX</a> · <a href="https://doi.org/10.5281/zenodo.25368543">All paper versions</a> · <a href="https://doi.org/10.5281/zenodo.25366675">Workflow studied</a></p>
+          <p class="small">Brendon R. Coleman directed the study and authorized publication. ChatGPT assisted with implementation, testing, writing and release.</p>
+          <p class="small">© 2026 Brendon R. Coleman. <a href="https://github.com/noblebrendon-cloud/research-release-case-study/blob/v1.0/RIGHTS.txt">All rights reserved.</a></p>
+        </div>
+      </article>
+    </main>
+    <script>
+    (() => {
+      const button = document.getElementById('verify');
+      if (!window.crypto?.subtle || !window.fetch || !window.AbortController) return;
+      const status = document.getElementById('result');
+      button.hidden = false;
+      const check = async (key, size, signal) => {
+        const link = document.getElementById(key);
+        const response = await fetch(link.href, {mode:'same-origin', credentials:'omit', cache:'no-store', signal});
+        if (!response.ok) throw Error('File unavailable');
+        const bytes = await response.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+        return bytes.byteLength === size && hex === document.getElementById(key+'-digest').textContent.trim();
+      };
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        delete status.dataset.match;
+        status.textContent = 'Downloading the PDF and ZIP and checking their SHA-256 values…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const [pdf, zip] = await Promise.all([check('pdf',177132,controller.signal),check('zip',289166,controller.signal)]);
+          status.dataset.match = pdf && zip ? 'yes' : 'no';
+          status.textContent = pdf && zip ? 'Both files match the recorded sizes and SHA-256 values.' :
+            'The ' + (!pdf && !zip ? 'PDF and ZIP differ' : !pdf ? 'PDF differs' : 'ZIP differs') + ' from the published release. Check the Zenodo record before using the files.';
+        } catch {
+          status.dataset.match = 'no';
+          status.textContent = 'The check could not finish. Try the Zenodo or GitHub links below.';
+        } finally {
+          clearTimeout(timer);
+          button.disabled = false;
+        }
+      });
+    })();
+    </script>
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a><a href="/articles/">Articles</a><a href="/essays/">Essays</a>
+        <a href="/methods/">Open Methods</a><a href="/whitepapers/">Whitepapers</a><a href="#top">Back to top ↑</a>
+      </nav>
+      <span class="footer-meta">© Brendon R. Coleman</span>
+    </footer>
+  </div>
+</body>
+</html>

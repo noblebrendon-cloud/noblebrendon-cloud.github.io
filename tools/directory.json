@@ -194,6 +194,20 @@
       ]
     },
     {
+      "id": "semantic-hashing",
+      "group": "research",
+      "title": "Content-Addressable Meaning for Backlog Requirements",
+      "kind": "Working paper",
+      "url": "/research/content-addressable-meaning/",
+      "description": "When does a rewrite change an obligation? A semantic hashing experiment tests 36,288 sentences against 432 claims.",
+      "related": [
+        [
+          "Paper and evidence",
+          "/research/content-addressable-meaning/#evidence"
+        ]
+      ]
+    },
+    {
       "id": "intelligence",
       "group": "research",
       "title": "The Governed Intelligence Papers",

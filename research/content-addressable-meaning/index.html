@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content-Addressable Meaning for Backlog Requirements | Brendon R. Coleman</title>
+  <meta name="description" content="A working paper on comparing rewritten requirements. A controlled grammar mapped 36,288 sentences to 432 claims while preserving each source.">
+  <link rel="canonical" href="https://brendonrcoleman.com/research/content-addressable-meaning/">
+  <link rel="alternate" type="application/pdf" title="Working paper (PDF)" href="/downloads/content-addressable-meaning/2026-12-18/Content_Addressable_Meaning_Working_Paper.pdf">
+  <meta name="author" content="Brendon R. Coleman">
+  <meta name="citation_title" content="Content-Addressable Meaning for Backlog Requirements">
+  <meta name="citation_author" content="Coleman, Brendon R.">
+  <meta name="citation_publication_date" content="2026/12/18">
+  <meta name="citation_pdf_url" content="https://brendonrcoleman.com/downloads/content-addressable-meaning/2026-12-18/Content_Addressable_Meaning_Working_Paper.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Content-Addressable Meaning for Backlog Requirements">
+  <meta property="og:description" content="A working paper on comparing rewritten requirements. A controlled grammar mapped 36,288 sentences to 432 claims while preserving each source.">
+  <meta property="og:url" content="https://brendonrcoleman.com/research/content-addressable-meaning/">
+  <meta property="og:site_name" content="Brendon R. Coleman">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Content-Addressable Meaning for Backlog Requirements",
+  "headline": "Content-Addressable Meaning for Backlog Requirements",
+  "description": "A working paper on comparing rewritten requirements. A controlled grammar mapped 36,288 sentences to 432 claims while preserving each source.",
+  "url": "https://brendonrcoleman.com/research/content-addressable-meaning/",
+  "mainEntityOfPage": "https://brendonrcoleman.com/research/content-addressable-meaning/",
+  "datePublished": "2026-12-18",
+  "creativeWorkStatus": "Working paper, review draft",
+  "author": {
+    "@type": "Person",
+    "name": "Brendon R. Coleman",
+    "url": "https://brendonrcoleman.com/about/"
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "copyrightYear": 2026,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Brendon R. Coleman"
+  },
+  "numberOfPages": 7,
+  "keywords": [
+    "semantic hashing",
+    "controlled natural language",
+    "requirements engineering",
+    "provenance"
+  ],
+  "citation": {
+    "@type": "SoftwareSourceCode",
+    "name": "Content-Addressable Meaning",
+    "version": "0.1.0",
+    "url": "https://brendonrcoleman.com/public-architecture/content-addressable-meaning/",
+    "identifier": "https://doi.org/10.5281/zenodo.25315015"
+  },
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://brendonrcoleman.com/downloads/content-addressable-meaning/2026-12-18/Content_Addressable_Meaning_Working_Paper.pdf",
+      "encodingFormat": "application/pdf",
+      "contentSize": "279067 bytes",
+      "sha256": "5d7ebd723d77e387097804ece3002f8363c2e3c6d7a0b77645dc3e812a265dcc"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://brendonrcoleman.com/downloads/content-addressable-meaning/2026-12-18/Semantic_Hashing_Reproduction.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "245892 bytes",
+      "sha256": "689559d37dcb64aebad8b7cd4ff95f6372143472d78a9560e26819dcabcb7549"
+    }
+  ]
+}</script>
+  <style>
+    .skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .study {--link:#9ecaff;--copy:#d4d8e0;overflow-wrap:anywhere}
+    .study .hero {padding:clamp(8px,3vw,23px) 0 30px}
+    .study .hero-title {font-size:clamp(2.1rem,6.55vw,3.45rem);letter-spacing:-.042em;line-height:1.08;text-wrap:balance;margin:0}
+    .study .hero-subtitle {color:var(--copy);font-size:clamp(1.1rem,2vw,1.27rem);line-height:1.5;max-width:57ch;margin:0}
+    .study .essay-meta {gap:6px 16px;color:#b8bfca;flex-wrap:wrap;margin:0}
+    .study .cta-row {margin:3px 0 0;gap:12px}
+    .study .btn {min-height:44px;line-height:1.45;text-align:center;font-size:.95rem}
+    .study .btn-primary {background:#215dca;color:white}
+    .study .btn-primary:hover {background:#1d4ed8}
+    .study .btn-secondary {border-color:#54627b}
+    .study a:not(.btn) {color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+    .study a:not(.btn):hover {color:#fff}
+    .study .overline {font-size:.94rem;color:#b8bfca;font-weight:600}
+    .study :focus-visible {outline:3px solid var(--link);outline-offset:4px}
+    .text {max-width:67ch;margin:auto;font-size:1.05rem;line-height:1.68}
+    .text p {color:var(--copy)}
+    .text h2 {font-size:clamp(1.44rem,4vw,1.8rem);line-height:1.25;letter-spacing:-.02em;margin:1.6em 0 .55em;text-wrap:balance}
+    .text .small {font-size:.92rem;color:#b8bfca}
+    .counts {margin:1.4rem 0 1.5rem;border-block:1px solid #374151;font-size:.97rem}
+    .counts div {display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
+    .counts div+div {border-top:1px solid #252936}
+    .counts dt {color:var(--copy)} .counts dd {white-space:nowrap;margin:0;color:#aed2ff;font-weight:700;font-variant-numeric:tabular-nums}
+    #evidence {background:linear-gradient(145deg,#142035,var(--bg-surface) 70%);border:1px solid #344460;border-radius:12px;padding:clamp(16px,4vw,26px);margin:2rem 0;scroll-margin-top:20px}
+    #evidence h2 {margin:0 0 .7rem} .text code {font-size:.86rem;overflow-wrap:anywhere}
+    .check {margin:1.2em 0} .check code {color:#e0e7ef;display:block;margin-top:.35em;font-family:ui-monospace,Consolas,monospace;line-height:1.45}
+    #result {font-size:.92rem;margin:.75em 0 0} #result:empty {margin:0} #result[data-match="yes"] {color:#91e7c7} #result[data-match="no"] {color:#ffce8e}
+    #verify[hidden] {display:none} #verify:disabled {cursor:progress}
+    @media(max-width:540px) {.study .btn {width:100%} .text {font-size:1rem} .counts div {gap:12px}}
+    @media print {.site-header,.site-footer,.cta-row,#verify,.skip {display:none!important} body,.study *,#evidence {background:white!important;color:black!important} #evidence {break-inside:avoid} }
+    .study .hero-title {font-size:clamp(1.92rem,6.6vw,3.32rem)}
+    .study .hero-subtitle {max-width:60ch}
+    .comparison {margin:1.25rem 0 1.65rem}
+    .comparison blockquote {margin:0;padding:6px 0 6px 17px;border-left:2px solid #5289da;color:#e7ecf5}
+    .comparison blockquote+blockquote {margin-top:14px}
+    .comparison mark {background:#17355a;color:#c7e3ff;border-radius:3px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    .comparison fieldset {min-width:0;margin:1.45rem 0 .9rem;padding:0;border:none}
+    .comparison legend {padding:0;font-weight:600;font-size:1rem}
+    .comparison label {display:inline-flex;align-items:center;gap:.55rem;margin-right:1.5rem;min-height:44px;cursor:pointer}
+    .comparison input {width:1.08rem;height:1.08rem;margin:0;accent-color:#75b7ff}
+    .comparison .reading {margin:0;padding:1rem 1.15rem;background:#131b26;border-radius:8px}
+    .comparison strong {display:block;color:#b3d7ff;font-size:1.08rem;margin-bottom:3px}
+    .comparison .reading+.reading {margin-top:.7rem}
+    .text pre {background:#15181e;border:1px solid #363c48;padding:.65em .95em;border-radius:7px;white-space:pre-wrap;line-height:1.3}
+    .text pre code {font-size:.9rem}
+    .study .btn-primary:focus-visible {background:#215dca}
+    .study .text a {overflow-wrap:anywhere}
+    .study .comparison [hidden] {display:none}
+    .study .text .comparison {scroll-margin-top:18px}
+    .study .hero-title {word-break:normal;hyphens:manual}
+    @media(max-width:480px){.study .hero-title{font-size:clamp(1.74rem,8.2vw,2.12rem)}.nav {gap:10px 16px}.comparison label{margin-right:.9rem;font-size:.95rem}}
+    @media print {.comparison fieldset{display:none}.study .comparison .reading[hidden]{display:block}.comparison .reading{break-inside:avoid}}
+  </style>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YY69T9F3G3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YY69T9F3G3');
+</script>
+  <script defer src="/assets/js/metricool.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#paper">Skip to paper</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand"><a href="/">Brendon R. Coleman</a></div>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/essays/">Essays</a>
+        <a href="/articles/">Articles</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/methods/">Methods</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main id="paper">
+      <article class="study" aria-labelledby="title">
+        <header class="hero">
+          <div class="hero-content">
+            <div class="overline"><a href="/research/#view-papers">Papers &amp; notes</a> &nbsp;·&nbsp; Working paper</div>
+            <h1 class="hero-title" id="title">Content-Addressable Meaning for Backlog Requirements</h1>
+            <p class="hero-subtitle">Can a program tell when a rewrite changes an obligation and still show me exactly what each version said?</p>
+            <div class="essay-meta"><span>Brendon R. Coleman</span><time datetime="2026-12-18">December 18, 2026</time><span>Review draft · 7 pages</span></div>
+            <div class="cta-row">
+              <a class="btn btn-primary" id="pdf" href="/downloads/content-addressable-meaning/2026-12-18/Content_Addressable_Meaning_Working_Paper.pdf">Read the paper (PDF)</a>
+              <a class="btn btn-secondary" id="zip" href="/downloads/content-addressable-meaning/2026-12-18/Semantic_Hashing_Reproduction.zip" download>Download paper and evidence (ZIP)</a>
+            </div>
+          </div>
+        </header>
+        <div class="text">
+          <h2>Do these instructions refer to the same file?</h2>
+          <p>Imagine that a reviewer has corrected a report. The team now uses the corrected copy as its source and keeps the original for audit. Which one should the operator preserve?</p>
+          <div class="comparison">
+            <blockquote>For BL-001, the operator must preserve <mark>the source report</mark> before review.</blockquote>
+            <blockquote>Prior to review, for BL-001, the human operator is required to retain <mark>the original report</mark>.</blockquote>
+            <fieldset hidden>
+              <legend>What do the two names mean on your team?</legend>
+              <label><input type="radio" name="policy" value="same" checked>Same file</label>
+              <label><input type="radio" name="policy" value="different">Different files</label>
+            </fieldset>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="reading" id="same"><strong>Same file · 432 claims in the experiment</strong>The prototype treats the two names as interchangeable. All 6,048 pairs differing only in the report name matched.</p>
+              <p class="reading" id="different"><strong>Different files · 576 claims under a hypothetical rule</strong>Separating the names would split each of 144 groups in two. That adds 144 to the original 432. The software still returned 432 identifiers.</p>
+            </div>
+          </div>
+          <p>The rule for interpreting the words determines which instructions count as equivalent. The hash gives the resulting claim a stable identifier. Separate records let a reviewer recover both sentences and challenge the rule.</p>
+          <h2>What the tests showed</h2>
+          <p>The <a href="/public-architecture/content-addressable-meaning/#experiment">original experiment</a> used three wordings for each of 432 claims. I extended it to every combination of the listed phrases and sentence templates for one backlog item. Those 36,288 sentences include the original 1,296.</p>
+          <p>Every sentence had a distinct hash when stored as text in sorted-key JSON. After normalization, the program produced the same 432 claim identifiers. I then compared 2,592 pairs of claims that differed in exactly one field.</p>
+          <dl class="counts" aria-label="Outcomes for 2,592 comparisons with one changed field">
+            <div><dt>Changed meaning, such as “before” to “after”</dt><dd>2,304</dd></div>
+            <div><dt>Contradictions, such as “must” to “must not”</dt><dd>288</dd></div>
+            <div><dt>Matches</dt><dd>0</dd></div>
+          </dl>
+          <p>In separate tests the program withheld a claim identifier for all 432 unsupported exceptions and all 432 disagreements between a source and a simulated model response.</p>
+          <p>The examples and expected answers share a vocabulary. These tests measure consistency under those rules. How often the system would misread requirements written by people remains an open question.</p>
+          <section id="evidence" aria-labelledby="check">
+            <h2 id="check">Check this site’s files</h2>
+            <p>The ZIP contains the exact PDF below, the original software, the follow-up code and the results. Your browser can download both files and check their sizes and SHA-256 values against this page.</p>
+            <div class="check"><a href="/downloads/content-addressable-meaning/2026-12-18/Content_Addressable_Meaning_Working_Paper.pdf" download>Download the PDF</a> · 279,067 bytes<code id="pdf-digest">5d7ebd723d77e387097804ece3002f8363c2e3c6d7a0b77645dc3e812a265dcc</code></div>
+            <div class="check"><a href="/downloads/content-addressable-meaning/2026-12-18/Semantic_Hashing_Reproduction.zip" download>Download the ZIP</a> · 245,892 bytes<code id="zip-digest">689559d37dcb64aebad8b7cd4ff95f6372143472d78a9560e26819dcabcb7549</code></div>
+            <button type="button" id="verify" class="btn btn-secondary" hidden>Check both files</button>
+            <p id="result" role="status" aria-live="polite"></p>
+          </section>
+          <h2>Repeat the experiment offline</h2>
+          <p>Extract the ZIP and open the folder containing <code>reproduce.py</code>. With Python 3.12 or 3.13, run the following command.</p>
+          <pre><code>python3 -I -B reproduce.py</code></pre>
+          <p>The script checks the files, runs the 62 original tests, replays eight receipts and compares the follow-up results with the archived data. All model responses are simulated.</p>
+          <p class="small">Why preserve the exact PDF? A separate reading copy gained 25,128 bytes of Content Credentials data while all seven pages still looked identical. My <a href="/research/reproducing-a-research-release/">research release case study</a> describes the same effect in an earlier paper.</p>
+          <h2 id="citation">Cite the paper</h2>
+          <p>Coleman, B. R. (2026, December 18). <cite>Content-Addressable Meaning for Backlog Requirements</cite> [Working paper, review draft]. <a href="https://brendonrcoleman.com/research/content-addressable-meaning/">https://brendonrcoleman.com/research/content-addressable-meaning/</a></p>
+          <p class="small">The paper has not undergone peer review. The DOI belongs to the <a href="/public-architecture/content-addressable-meaning/#citation">research software</a>, version 0.1.0 (<a href="https://doi.org/10.5281/zenodo.25315015">10.5281/zenodo.25315015</a>).</p>
+          <p class="small">Brendon R. Coleman proposed the question and directed the work. ChatGPT assisted with implementation, test design, execution, analysis and drafting.</p>
+          <p class="small">© 2026 Brendon R. Coleman. All rights reserved.</p>
+        </div>
+      </article>
+    </main>
+    <script>
+    (() => {
+      const controls = document.querySelector('.comparison fieldset');
+      function showRule() {
+        const selected = controls.querySelector('input:checked').value;
+        document.querySelectorAll('.comparison .reading').forEach(p => p.hidden = p.id !== selected);
+      }
+      controls.addEventListener('change', showRule);
+      window.addEventListener('pageshow', showRule);
+      controls.hidden = false;
+      showRule();
+    })();
+    </script>
+    <script>
+    (() => {
+      const button = document.getElementById('verify');
+      if (!window.crypto?.subtle || !window.fetch || !window.AbortController) return;
+      const status = document.getElementById('result');
+      button.hidden = false;
+      const check = async (key, size, signal) => {
+        const link = document.getElementById(key);
+        const response = await fetch(link.href, {mode:'same-origin', credentials:'omit', cache:'no-store', signal});
+        if (!response.ok) throw Error('File unavailable');
+        const bytes = await response.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+        return bytes.byteLength === size && hex === document.getElementById(key+'-digest').textContent.trim();
+      };
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        delete status.dataset.match;
+        status.textContent = 'Downloading the PDF and ZIP and checking their SHA-256 values…';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const [pdf, zip] = await Promise.all([check('pdf',279067,controller.signal),check('zip',245892,controller.signal)]);
+          status.dataset.match = pdf && zip ? 'yes' : 'no';
+          status.textContent = pdf && zip ? 'Both files match the recorded sizes and SHA-256 values.' :
+            'The ' + (!pdf && !zip ? 'PDF and ZIP differ' : !pdf ? 'PDF differs' : 'ZIP differs') + ' from the sizes or checksums on this page. Please check the download before using it.';
+        } catch {
+          status.dataset.match = 'no';
+          status.textContent = 'The check could not finish. Try again or compare the downloaded files with the values above.';
+        } finally {
+          clearTimeout(timer);
+          button.disabled = false;
+        }
+      });
+    })();
+    </script>
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a><a href="/articles/">Articles</a><a href="/essays/">Essays</a>
+        <a href="/methods/">Open Methods</a><a href="/whitepapers/">Whitepapers</a><a href="#top">Back to top ↑</a>
+      </nav>
+      <span class="footer-meta">© Brendon R. Coleman</span>
+    </footer>
+  </div>
+</body>
+</html>

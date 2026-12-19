@@ -1,0 +1,517 @@
+{
+  "groups": [
+    [
+      "faith",
+      "Faith & ministry"
+    ],
+    [
+      "writing",
+      "Books, poetry & music"
+    ],
+    [
+      "civic",
+      "Civic work"
+    ],
+    [
+      "research",
+      "Research"
+    ],
+    [
+      "software",
+      "Software"
+    ],
+    [
+      "methods",
+      "Methods"
+    ],
+    [
+      "services",
+      "Services & apparel"
+    ]
+  ],
+  "featured": [
+    "stand",
+    "clarity",
+    "influence"
+  ],
+  "quick": [
+    "stand",
+    "clarity",
+    "speak",
+    "influence",
+    "wtpu",
+    "signal"
+  ],
+  "entries": [
+    {
+      "id": "stand",
+      "group": "faith",
+      "title": "Stand with Brendon",
+      "kind": "Unstoppable Project",
+      "url": "https://vote.brendonrcoleman.com/",
+      "description": "Why I entered the Unstoppable Project, where to vote and how to sign up for reminders."
+    },
+    {
+      "id": "clarity",
+      "group": "faith",
+      "title": "Clarity Under Pressure",
+      "kind": "YouTube ministry",
+      "url": "https://www.youtube.com/channel/UCrehCMAD41ikdndb5FJcmag",
+      "description": "Short films and reflections on trusting Christ when you’ve reached the end of your own strength."
+    },
+    {
+      "id": "speak",
+      "group": "faith",
+      "title": "Invite me to speak",
+      "kind": "Speaking & interviews",
+      "url": "/speaking/",
+      "description": "Invite me to teach, preach or join a conversation. Tell me who’s gathering and what they’re walking through."
+    },
+    {
+      "id": "way",
+      "group": "faith",
+      "title": "The Way",
+      "kind": "Gospel introduction",
+      "url": "/the-way/",
+      "description": "What did Jesus invite us into? Start with reconciliation, discipleship and the hope of resurrection."
+    },
+    {
+      "id": "letters",
+      "group": "faith",
+      "title": "Letters of Light",
+      "kind": "Letters",
+      "url": "/letters/",
+      "description": "Reflections on gratitude, release and what Jesus asks us to notice about the birds.",
+      "related": [
+        [
+          "Letters of Light Live",
+          "/speaking/letters-of-light-live/"
+        ]
+      ]
+    },
+    {
+      "id": "jik",
+      "group": "faith",
+      "title": "Jesus Is King",
+      "kind": "App in development",
+      "url": "/methods/ebav/#6-retrospective-field-case-jesus-is-king-october-november-2026",
+      "description": "Read the case study on testing a global witness application before opening it to public submissions."
+    },
+    {
+      "id": "influence",
+      "group": "writing",
+      "title": "The Architecture of Influence",
+      "kind": "Paperback & PDF",
+      "url": "/books/the-architecture-of-influence/",
+      "description": "My book on what happens to a message when attention, trust and identity are under pressure.",
+      "related": [
+        [
+          "All books",
+          "/books/"
+        ]
+      ]
+    },
+    {
+      "id": "album",
+      "group": "writing",
+      "title": "Holler the Praise",
+      "kind": "Devotional album",
+      "url": "/music/holler-the-praise/",
+      "description": "Ten songs drawn from Appalachian folk, blues and gospel. Follow the story from the first track to the last.",
+      "related": [
+        [
+          "Music",
+          "/music/"
+        ]
+      ]
+    },
+    {
+      "id": "poetry",
+      "group": "writing",
+      "title": "Published poetry",
+      "kind": "Poems",
+      "url": "/poetry/",
+      "description": "Read “The Ground I Stand On,” “Burlap” and “Modern Day American Slaves” alongside their publication histories."
+    },
+    {
+      "id": "essays",
+      "group": "writing",
+      "title": "Essays",
+      "kind": "Personal writing",
+      "url": "/essays/",
+      "description": "Reflections on Scripture, motives, leadership and the cost of being willing to reconsider."
+    },
+    {
+      "id": "articles",
+      "group": "writing",
+      "title": "Articles",
+      "kind": "Reporting & analysis",
+      "url": "/articles/",
+      "description": "Investigations into the stories that shape public opinion, from local surveillance to online movements."
+    },
+    {
+      "id": "agency",
+      "group": "writing",
+      "title": "Agency Under Mediation",
+      "kind": "Ten-part series",
+      "url": "/articles/agency-under-mediation/",
+      "description": "When does helping someone become deciding for them? Follow that question through work, church, care and AI."
+    },
+    {
+      "id": "wtpu",
+      "group": "civic",
+      "title": "We the People United",
+      "kind": "Wells County, Indiana",
+      "url": "/flock/",
+      "description": "Follow the Flock camera debate through the ordinance, meeting minutes and questions residents brought to county officials.",
+      "related": [
+        [
+          "Beyond Flock",
+          "/essays/architecture-of-public-trust-beyond-flock/"
+        ]
+      ]
+    },
+    {
+      "id": "csg",
+      "group": "research",
+      "title": "Clarity Systems Group LLC",
+      "kind": "Public State Projection",
+      "url": "/public-architecture/",
+      "description": "What can a finished release tell you about the work behind it? Compare the public record with examples from development."
+    },
+    {
+      "id": "cam",
+      "group": "research",
+      "title": "Content-Addressable Meaning",
+      "kind": "Experiment",
+      "url": "/public-architecture/content-addressable-meaning/",
+      "description": "Compare four edits to a requirement. Which preserve the instruction, and which change what someone must do?",
+      "related": [
+        [
+          "Experiment files",
+          "https://github.com/noblebrendon-cloud/content-addressable-meaning"
+        ]
+      ]
+    },
+    {
+      "id": "intelligence",
+      "group": "research",
+      "title": "The Governed Intelligence Papers",
+      "kind": "Paper series",
+      "url": "/governed-intelligence/",
+      "description": "Trace who has authority and responsibility when a person, an institution and an AI system act together."
+    },
+    {
+      "id": "reproduce",
+      "group": "research",
+      "title": "What Does It Mean to Reproduce a Research Release?",
+      "kind": "Working paper",
+      "url": "/research/reproducing-a-research-release/",
+      "description": "All twelve builds contained the same files. Why did only eight match the published archive?",
+      "related": [
+        [
+          "Case study files",
+          "https://github.com/noblebrendon-cloud/research-release-case-study"
+        ]
+      ]
+    },
+    {
+      "id": "papers",
+      "group": "research",
+      "title": "Technical whitepapers",
+      "kind": "Field notes",
+      "url": "/whitepapers/",
+      "description": "Notes on repeatable website publishing, limits on running software and checklists for field service."
+    },
+    {
+      "id": "research",
+      "group": "research",
+      "title": "Research library",
+      "kind": "All research",
+      "url": "/research/",
+      "description": "Find papers, demonstrations, source files and permanent publication records together."
+    },
+    {
+      "id": "signal",
+      "group": "software",
+      "title": "Signal Agent",
+      "kind": "Design & source code",
+      "url": "/articles/beyond-the-publish-button/",
+      "description": "Follow a campaign from the original material to a human decision, a published post and evidence of what ran.",
+      "related": [
+        [
+          "Signal Agent on GitHub",
+          "https://github.com/noblebrendon-cloud/signal_agent"
+        ]
+      ]
+    },
+    {
+      "id": "lab",
+      "group": "software",
+      "title": "Procedural Geometry",
+      "kind": "Interactive lab",
+      "url": "https://procedural-geometry-lab.mrcoleman1993.chatgpt.site/",
+      "description": "Explore how words can direct an animation, then try the interactive demonstration."
+    },
+    {
+      "id": "gate",
+      "group": "software",
+      "title": "Provenance Gate",
+      "kind": "Quotation checker",
+      "url": "/provenance-gate/",
+      "description": "Check a quotation against the original passage and see what still needs a reviewer’s judgment.",
+      "related": [
+        [
+          "Source code",
+          "https://github.com/noblebrendon-cloud/provenance-gate"
+        ]
+      ]
+    },
+    {
+      "id": "laviathon",
+      "group": "software",
+      "title": "Laviathon",
+      "kind": "Interactive demo",
+      "url": "/laviathon/",
+      "description": "See how a program checks the scope and authority of a request before taking any action.",
+      "related": [
+        [
+          "Source code",
+          "https://github.com/noblebrendon-cloud/laviathon"
+        ]
+      ]
+    },
+    {
+      "id": "studio",
+      "group": "software",
+      "title": "Governed Authoring Studio",
+      "kind": "Prototype",
+      "url": "https://github.com/noblebrendon-cloud/governed-authoring-studio-prototype-v1a",
+      "description": "Explore a prototype for moving a draft through an editorial workflow with human review."
+    },
+    {
+      "id": "oil",
+      "group": "software",
+      "title": "Operational Intelligence Layer",
+      "kind": "OIL · Repository",
+      "url": "https://github.com/noblebrendon-cloud/OIL",
+      "description": "Turn records of a software incident into an anonymized report that another person can check."
+    },
+    {
+      "id": "kernel",
+      "group": "software",
+      "title": "Coherence Stability Kernel",
+      "kind": "Repository",
+      "url": "https://github.com/noblebrendon-cloud/coherence-stability-kernel",
+      "description": "See how limits on an AI agent’s actions can keep small errors from compounding as it runs."
+    },
+    {
+      "id": "evidence",
+      "group": "software",
+      "title": "Build Evidence Library",
+      "kind": "Template",
+      "url": "https://github.com/noblebrendon-cloud/build-evidence-library",
+      "description": "A reusable structure for recording what was built and what evidence supports the result."
+    },
+    {
+      "id": "publisher",
+      "group": "software",
+      "title": "Governed Site Publisher",
+      "kind": "Publishing tool",
+      "url": "https://github.com/noblebrendon-cloud/governed-site-publisher",
+      "description": "Stage web pages for review before publication."
+    },
+    {
+      "id": "deterministic",
+      "title": "Deterministic Static Publisher",
+      "kind": "Publishing tools",
+      "group": "software",
+      "url": "https://github.com/noblebrendon-cloud/deterministic-static-publisher",
+      "description": "Prepare several publication formats from one source."
+    },
+    {
+      "id": "content",
+      "group": "software",
+      "title": "Governed Signal-to-Content",
+      "kind": "Repository",
+      "url": "https://github.com/noblebrendon-cloud/governed-signal-to-content",
+      "description": "Prepare drafts that can be traced back to their source material."
+    },
+    {
+      "id": "guild",
+      "group": "software",
+      "title": "Build Guild video room",
+      "kind": "Open source contribution",
+      "url": "/external-evidence/build-guild-video-room/",
+      "description": "See how I added a copyable invitation link that brings a guest into the right meeting room."
+    },
+    {
+      "id": "release",
+      "group": "methods",
+      "title": "Research Release",
+      "kind": "Publication workflow",
+      "url": "/methods/research-release/",
+      "description": "Trace a release across GitHub, Zenodo and this site, then check the published files.",
+      "related": [
+        [
+          "Release files",
+          "https://github.com/noblebrendon-cloud/research-release"
+        ],
+        [
+          "All open methods",
+          "/methods/"
+        ]
+      ]
+    },
+    {
+      "id": "ebav",
+      "group": "methods",
+      "title": "Evidence-Bound Adversarial Verification",
+      "kind": "EBAV · Working paper",
+      "url": "/methods/ebav/",
+      "description": "Challenge a software claim, record what failed and identify who can approve the correction."
+    },
+    {
+      "id": "book-series",
+      "group": "methods",
+      "title": "Book-to-Series",
+      "kind": "Teaching workflow",
+      "url": "/methods/book-to-series/",
+      "description": "Plan lessons that point back to the chapter they came from and keep track of where to resume."
+    },
+    {
+      "id": "source",
+      "group": "methods",
+      "title": "From Signal to Source",
+      "kind": "Editorial workflow",
+      "url": "/methods/from-signal-to-source/",
+      "description": "Turn a question from a conversation into a researched article and test the argument before publishing."
+    },
+    {
+      "id": "packet",
+      "group": "methods",
+      "title": "Packet to Release",
+      "kind": "Campaign workflow",
+      "url": "/methods/packet-to-release/",
+      "description": "Compare an approved schedule with the posts that actually appeared on each account."
+    },
+    {
+      "id": "trend",
+      "group": "methods",
+      "title": "Trend Chaser",
+      "kind": "Apparel workflow",
+      "url": "/methods/trend-chaser/",
+      "description": "Follow one shirt from artwork to storefront and see how to resume after an interruption."
+    },
+    {
+      "id": "counterpoint",
+      "group": "methods",
+      "title": "Counterpoint Cadence",
+      "kind": "Publishing strategy",
+      "url": "/counterpoint-cadence/",
+      "description": "Plan how two accounts can tell different parts of one story without repeating each other."
+    },
+    {
+      "id": "lane",
+      "group": "methods",
+      "title": "Signal-to-Lane Protocol",
+      "kind": "Campaign testing",
+      "url": "https://github.com/noblebrendon-cloud/signal-to-lane-protocol",
+      "description": "Test an idea as a campaign and decide which parts are worth developing further."
+    },
+    {
+      "id": "services",
+      "group": "services",
+      "title": "Systems services",
+      "kind": "Consulting & diagnostics",
+      "url": "/services/",
+      "description": "Request a review of a recurring problem, a stalled workflow or a plan for recovery.",
+      "related": [
+        [
+          "Diagnostic review",
+          "/services/diagnostic/"
+        ],
+        [
+          "Consulting",
+          "/services/consulting/"
+        ]
+      ]
+    },
+    {
+      "id": "noble",
+      "group": "services",
+      "title": "Noble Home Essentials",
+      "kind": "Hands-on services",
+      "url": "/noble/",
+      "description": "Find practical help with maintenance, small repairs and troubleshooting.",
+      "related": [
+        [
+          "Handyman work",
+          "/services/handyman/"
+        ],
+        [
+          "Field work",
+          "/services/field/"
+        ]
+      ]
+    },
+    {
+      "id": "king",
+      "group": "services",
+      "title": "Jesus Is King apparel",
+      "kind": "Faithful King",
+      "url": "https://faithfulking.com/",
+      "description": "Faith-based shirts and designs from the Jesus Is King collection."
+    },
+    {
+      "id": "rev",
+      "group": "services",
+      "title": "REVOLUTION Clothing",
+      "kind": "Merchandise",
+      "url": "/merch/",
+      "description": "Browse my clothing, prints and accessories in the site catalog."
+    }
+  ],
+  "social": [
+    [
+      "YouTube",
+      "https://www.youtube.com/channel/UCZacy_61PeA3g2CDZWbwCBQ"
+    ],
+    [
+      "Facebook",
+      "https://www.facebook.com/brendon.coleman.524"
+    ],
+    [
+      "TikTok",
+      "https://www.tiktok.com/@brendon.coleman8"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/thewaywordgent/"
+    ],
+    [
+      "Substack",
+      "https://substack.com/@bcoleman93"
+    ],
+    [
+      "GitHub",
+      "https://github.com/noblebrendon-cloud"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/brendon-coleman-1b002488"
+    ],
+    [
+      "Threads",
+      "https://www.threads.com/@thewaywordgent"
+    ],
+    [
+      "X",
+      "https://x.com/BrendonRColeman"
+    ],
+    [
+      "YouTube Music",
+      "https://music.youtube.com/@BrendonRColeman"
+    ]
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101015">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<title>Signal Agent Teleprompter | Brendon R. Coleman</title>
+<meta name="description" content="A free browser teleprompter by Brendon R. Coleman. Paste your script, set your pace, rehearse or record with your front camera and save the take on your device.">
+<link rel="canonical" href="https://brendonrcoleman.com/teleprompter/">
+<link rel="icon" href="mark.svg">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="/teleprompter/"><img src="mark.svg" width="36" height="36" alt="">Signal Agent</a><a class="credit" href="/">Brendon R. Coleman ↗</a></header>
+<main>
+<section id="gate">
+  <div class="intro">
+    <div class="label">Free browser tool</div>
+    <h1>Teleprompter</h1>
+    <p class="lede">Paste your script, set your pace and record with your front camera. Your words stay near the lens and out of the video.</p>
+    <form name="signal-agent-access" id="access" method="post" action="/teleprompter/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="signal-agent-access">
+      <label hidden>Leave blank <input name="company" tabindex="-1" autocomplete="off"></label>
+      <label for="email">Email address</label>
+      <input type="email" autocomplete="email" id="email" name="email" placeholder="you@example.com" required maxlength="254" pattern=".+@.+[.].+" aria-describedby="purpose">
+      <p class="small" id="purpose">I use your email to give you free access and count signups. No newsletters or marketing. I count active browsers separately, without attaching your email. Scripts and recordings stay on your device.</p>
+      <button class="accent" id="enter" type="submit" disabled>Open teleprompter <span>→</span></button>
+      <div id="problem" role="alert"></div>
+    </form>
+    <noscript>Enable JavaScript to open the teleprompter.</noscript>
+  </div>
+  <div class="poster" aria-hidden="true">
+    <div class="mock">
+      <div class="between"><span class="label"><i></i> Rehearsal</span><span>01:24</span></div>
+      <div class="lines"><span>Take a breath.</span><strong>Imagine you’re talking to one person.</strong><span>What do you want them to remember?</span></div>
+      <div class="between"><span>130 wpm</span><b>Ⅱ</b><span>32 px</span></div>
+    </div>
+  </div>
+</section>
+<section id="editor" hidden>
+  <div class="between"><h1>Teleprompter</h1><button class="quiet" id="forget">Forget access</button></div>
+  <div class="desk">
+    <article>
+      <div class="row">
+        <button id="fresh">New</button><button id="paste">Paste</button><button id="importText">Import</button><input hidden type="file" accept=".txt,.md,text/plain,text/markdown" id="file">
+        <button id="exportText">Save .txt</button>
+      </div>
+      <input aria-label="Script title" id="title" maxlength="120" placeholder="Untitled script" autocomplete="off">
+      <textarea id="words" aria-label="Script" placeholder="Type or paste your script here…" spellcheck="false" autocomplete="off"></textarea>
+      <div class="between small"><span id="count"></span><span id="time"></span></div>
+    </article>
+    <aside>
+      <div id="controls">
+        <label for="speed">Pace <output id="pace"></output></label>
+        <input type="range" min="55" max="240" step="5" value="130" id="speed">
+        <label for="size">Text size <output id="font"></output></label>
+        <input type="range" min="18" max="64" value="32" id="size">
+      </div>
+      <div class="row actions"><button id="play">▷ Rehearse</button><button class="accent" id="camera">Open camera</button></div>
+      <p class="small">Save a text copy before leaving. This page keeps your draft in memory only. Rehearse without permissions, or allow camera and microphone to record.</p>
+      <details><summary>Camera help</summary><p class="small">Open this page directly in Chrome or Safari. Close floating bubbles, screen overlays and other camera apps. Allow camera and microphone for this site and for your browser in device settings. Try again.</p></details>
+      <p id="notice" role="status"></p>
+    </aside>
+  </div>
+</section>
+<section id="stage" hidden aria-label="Teleprompter">
+  <video id="preview" autoplay playsinline muted></video>
+  <div id="reader" tabindex="0" aria-label="Scrolling script"><div id="copy"></div></div>
+  <div class="top between">
+    <button id="back">Exit</button><span id="state" aria-live="polite"></span><span id="clock">0:00</span>
+    <button id="show">Hide text</button>
+  </div>
+  <div id="tick" role="status"></div>
+  <div class="bottom">
+    <div id="settings" hidden></div>
+    <div class="row"><button id="reset" aria-label="Restart text">↺</button><button id="scroll" class="accent">Scroll</button><button id="record">● Record</button><button id="adjust" aria-expanded="false">Aa</button></div>
+  </div>
+</section>
+<section id="review" hidden>
+  <div class="label">Review your take</div>
+  <video id="take" controls playsinline></video>
+  <p id="info"></p>
+  <div class="row"><a id="save" class="accent button">Save video</a><button id="share">Share</button><button id="discard">Back to script</button></div>
+  <p class="small">Save the video and check the file before leaving. The temporary copy disappears when you close this page.</p>
+  <p id="warning" role="status"></p>
+</section>
+</main>
+<footer class="between small"><span>© 2026 Brendon R. Coleman</span><a href="/privacy/#teleprompter" target="_blank" rel="noopener">Usage &amp; privacy ↗</a></footer>
+</body>
+</html>

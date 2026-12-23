@@ -1,0 +1,16 @@
+{
+  "name": "Signal Agent Teleprompter",
+  "short_name": "Prompter",
+  "start_url": "/teleprompter/",
+  "scope": "/teleprompter/",
+  "display": "standalone",
+  "theme_color": "#101015",
+  "background_color": "#101015",
+  "icons": [
+    {
+      "src": "mark.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

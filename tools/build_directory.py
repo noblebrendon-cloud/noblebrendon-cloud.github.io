@@ -1,5 +1,7 @@
 """Run python3 tools/build_directory.py after editing tools/directory.json.
 Commit both generated pages. No server, browser framework or build service needed.
+For /links/?utm_source=facebook, routes.facebook.first lists the entries
+to promote. Keep the default order in quick. Routes never specify URLs.
 """
 import json
 from html import escape as esc
@@ -29,6 +31,7 @@ icons = {
     "software": "M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18",
     "stand": "M5 22V3c5-5 9 5 16 0v11c-6 5-11-5-16 0",
     "clarity": "M3 5h18v14H3z M10 9l5 3-5 3z",
+    "teleprompter": "M4 10v4 M8 7v10 M12 3v18 M16 8v8 M20 10v4",
     "speak": "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1 M12 19v3 M8 22h8",
     "album": "M9 17V5l12-3v13 M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0 M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0",
     "plus": "M5 12h14 M12 5v14",
@@ -155,6 +158,7 @@ def row(p):
     return f'<div data-item class="entry" id="{p["id"]}" data-category="{p["group"]}" data-topic-name="{esc(groups[p["group"]])}">{link(p["url"],label,"row")}{small_links(p)}</div>'
 
 def links():
+    routes = esc(json.dumps(data["routes"], separators=(",", ":")))
     body = f"""
 <div class="mast">
   <img src="{portrait}" alt="" width="86" height="86">
@@ -162,9 +166,9 @@ def links():
   <p>Writer, speaker and software developer</p>
 </div>
 {search('Find a link')}
-<div class="quick" aria-label="Featured links">
+<section class="quick" aria-label="Featured links" data-routes="{routes}">
 {''.join(row(items[key]) for key in data['quick'])}
-</div>
+</section>
 <div class="index">
   {link('/projects/',icon('stack')+'Browse all projects','row all')}
 </div>
@@ -181,6 +185,15 @@ def links():
 def validate():
     assert len(set(data["featured"])) == len(data["featured"])
     assert len(set(data["quick"])) == len(data["quick"])
+    sources = set()
+    for name, route in data["routes"].items():
+        first = route["first"]
+        if not first or len(set(first)) != len(first) or not set(first) <= items.keys():
+            raise ValueError(f"Unknown, empty or repeated featured entry for {name}")
+        for source in [name, route["alias"], *route["hosts"]]:
+            if not source or source != source.strip().lower() or source in sources:
+                raise ValueError(f"Invalid or repeated referral source: {source}")
+            sources.add(source)
     for entry in items.values():
         for url in [entry["url"]] + [url for _, url in entry.get("related", [])]:
             if not url.startswith("/"):

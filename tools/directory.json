@@ -36,12 +36,40 @@
   ],
   "quick": [
     "stand",
+    "teleprompter",
     "clarity",
     "speak",
     "influence",
     "wtpu",
     "signal"
   ],
+  "routes": {
+    "linkedin": {
+      "alias": "li",
+      "hosts": ["linkedin.com", "lnkd.in"],
+      "first": ["research", "csg"]
+    },
+    "tiktok": {
+      "alias": "tt",
+      "hosts": ["tiktok.com"],
+      "first": ["clarity"]
+    },
+    "facebook": {
+      "alias": "fb",
+      "hosts": ["facebook.com", "fb.com", "fb.me"],
+      "first": ["wtpu"]
+    },
+    "youtube": {
+      "alias": "yt",
+      "hosts": ["youtube.com", "youtu.be"],
+      "first": ["influence", "letters"]
+    },
+    "github": {
+      "alias": "gh",
+      "hosts": ["github.com"],
+      "first": ["signal", "research"]
+    }
+  },
   "entries": [
     {
       "id": "stand",
@@ -162,9 +190,13 @@
       "group": "civic",
       "title": "We the People United",
       "kind": "Wells County, Indiana",
-      "url": "/flock/",
-      "description": "Follow the Flock camera debate through the ordinance, meeting minutes and questions residents brought to county officials.",
+      "url": "https://wtpu.org/",
+      "description": "Follow public decisions in Wells County, read the records behind them and find out how to get involved.",
       "related": [
+        [
+          "Wells County Flock coverage",
+          "/flock/"
+        ],
         [
           "Beyond Flock",
           "/essays/architecture-of-public-trust-beyond-flock/"
@@ -258,6 +290,14 @@
           "https://github.com/noblebrendon-cloud/signal_agent"
         ]
       ]
+    },
+    {
+      "id": "teleprompter",
+      "group": "software",
+      "title": "Signal Agent Teleprompter",
+      "kind": "Free script reader and video recorder",
+      "url": "/teleprompter/",
+      "description": "Paste your script, set the scrolling speed and record with your front camera. Your script and video stay on your device."
     },
     {
       "id": "lab",

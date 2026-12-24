@@ -1,8 +1,45 @@
 // Search and filters enhance the static HTML. All destinations work without JS.
 (() => {
+  // An explicit campaign tag wins, even if it selects the default order.
+  // Only configured entry IDs are returned. Never use a visitor-supplied URL.
+  function featuredIds(routes, search, referrer) {
+    const params = new URLSearchParams(search);
+    const source = (params.get('utm_source') || params.get('source') ||
+      params.get('ref') || '').trim().toLowerCase();
+    let host = '';
+    if (!source && referrer) {
+      try {
+        const url = new URL(referrer);
+        if (url.protocol === 'https:' || url.protocol === 'http:') {
+          host = url.hostname.replace(/\.$/, '');
+        }
+      } catch {
+        return [];
+      }
+    }
+    for (const [name, route] of Object.entries(routes)) {
+      const matches = source
+        ? source === name || source === route.alias || route.hosts.includes(source)
+        : route.hosts.some(domain => host === domain || host.endsWith('.' + domain));
+      if (matches) return route.first;
+    }
+    return [];
+  }
+
+  // Move the real rows before indexing them so search and keyboard order agree.
+  const featured = document.querySelector('.quick[data-routes]');
+  if (featured) {
+    const routes = JSON.parse(featured.dataset.routes);
+    const ids = featuredIds(routes, window.location.search, document.referrer);
+    const entries = ids.map(id => document.getElementById(id));
+    if (entries.length && entries.every(row => row?.matches('.entry[data-item]'))) {
+      featured.prepend(...entries);
+    }
+  }
+
   const input = document.querySelector('.search input');
   const topics = [...document.querySelectorAll('[data-topic]')];
-  const blocks = [...document.querySelectorAll('[data-group],details,.social')];
+  const blocks = [...document.querySelectorAll('[data-group],details,.social,.quick')];
   const details = [...document.querySelectorAll('details')];
   const status = document.querySelector('[role=status]');
   const empty = document.querySelector('.empty');

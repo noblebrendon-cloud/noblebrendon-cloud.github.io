@@ -375,4 +375,66 @@
     if (file || recorder || changed && words.value.trim()) { e.preventDefault(); e.returnValue = ''; }
   });
   edit('First rehearsal','Take a breath.\n\nImagine you’re talking to one person. What do you want them to remember?\n\nStart with a moment you can picture. Describe what happened, what you noticed, and what changed.\n\nPause here. Look into the lens and say the one thing you want them to take away.',false);
+  // The public recorder stays local. Only a manual owner shortcut opens the private studio.
+  function enableStudioLink() {
+    if (location.hash !== '#takebook' && read('takebookLink') !== '1') return;
+    if ($('privateStudio')) return;
+    const origin = 'https://recording-library-brc.mrcoleman1993.chatgpt.site';
+    const box = document.createElement('div');
+    box.id = 'privateStudio';
+    const note = document.createElement('p');
+    note.className = 'small';
+    note.textContent = 'Owner access only. Send this script, title and reading settings to Brendon’s private Takebook before recording. Takes made there save to a private review queue. Open camera here for local recording.';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'Record in Takebook';
+    const hide = document.createElement('button');
+    hide.type = 'button';
+    hide.className = 'quiet';
+    hide.textContent = 'Hide shortcut';
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    actions.append(open, hide);
+    box.append(note, actions);
+    $('notice').before(box);
+    let cancel = () => {};
+    hide.onclick = () => {
+      cancel();
+      write('takebookLink', null);
+      if (location.hash === '#takebook') history.replaceState(null, '', location.pathname + location.search);
+      box.remove();
+    };
+    open.onclick = () => {
+      cancel();
+      const snapshot = {type:'takebook:script', title:title.value, script:words.value, pace:speed.value, size:size.value};
+      const target = window.open(origin + '/studio.html#script','_blank');
+      if (!target) {
+        text('notice','Allow a new tab or open Takebook directly and paste the script. Your draft is still here.');
+        return;
+      }
+      let sent = false;
+      const receive = event => {
+        if (event.origin !== origin || event.source !== target) return;
+        if (event.data?.type === 'takebook:ready' && !sent) {
+          sent = true;
+          target.postMessage(snapshot,origin);
+        } else if (event.data?.type === 'takebook:received' && sent) {
+          write('takebookLink',1);
+          text('notice','Script copied into Takebook. Record in that tab for automatic review.');
+          cancel();
+        }
+      };
+      const deadline = setTimeout(() => {
+        cancel();
+        text('notice','No confirmation from Takebook. If the tabs stayed separate, paste the script in the private studio.');
+      },120000);
+      cancel = () => { clearTimeout(deadline); window.removeEventListener('message',receive); };
+      window.addEventListener('message',receive);
+      text('notice','Waiting for the private studio. Keep this tab open until your script appears.');
+    };
+    $('forget').addEventListener('click', () => { if (!$('gate').hidden) hide.click(); });
+  }
+  enableStudioLink();
+  window.addEventListener('hashchange',enableStudioLink);
+
 })();

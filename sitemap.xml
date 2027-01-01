@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://brendonrcoleman.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://brendonrcoleman.com/about/</loc>
@@ -36,7 +36,11 @@
   </url>
   <url>
     <loc>https://brendonrcoleman.com/articles/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://brendonrcoleman.com/articles/how-to-set-up-a-facebook-messenger-chatbot-with-meta/</loc>

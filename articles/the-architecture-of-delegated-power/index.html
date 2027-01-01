@@ -1,0 +1,1585 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Architecture of Delegated Power | Brendon R. Coleman</title><link rel="canonical" href="https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/">
+<meta name="description" content="A single investigation into the relationship between technological mediation and the consent of the governed."><meta name="author" content="Brendon R. Coleman">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Brendon R. Coleman">
+<meta property="og:url" content="https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/"><meta property="og:title" content="The Architecture of Delegated Power">
+<meta property="og:description" content="A single investigation into the relationship between technological mediation and the consent of the governed."><meta property="og:image" content="https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold civic dome connected to a circuit diagram. Eight essays by Brendon R. Coleman.">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/share.jpg">
+<meta name="twitter:title" content="The Architecture of Delegated Power"><meta name="twitter:description" content="A single investigation into the relationship between technological mediation and the consent of the governed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "The Architecture of Delegated Power", "description": "A single investigation into the relationship between technological mediation and the consent of the governed.", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/", "image": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/share.jpg", "datePublished": "2027-01-01", "author": {"@type": "Person", "name": "Brendon R. Coleman", "url": "https://brendonrcoleman.com/"}, "hasPart": [{"@type": "Article", "headline": "The Technological Republic", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-01", "position": 1, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "The Privatization of Governmental Perception", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-02", "position": 2, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "From Observation to Suspicion", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-03", "position": 3, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "The Political Philosophy of the Contractor", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-04", "position": 4, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "The Architecture of Consent", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-05", "position": 5, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "The Right to Correction", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-06", "position": 6, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "From Wells County to Washington", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-07", "position": 7, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}, {"@type": "Article", "headline": "Who Governs the Machinery of Government?", "url": "https://brendonrcoleman.com/articles/the-architecture-of-delegated-power/#part-08", "position": 8, "author": {"@type": "Person", "name": "Brendon R. Coleman"}}]}</script><link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    body.aum-page {
+      --aum-ink: #f2eadb;
+      --aum-muted: #b7ac99;
+      --aum-faint: #817765;
+      --aum-surface: #121311;
+      --aum-surface-raised: #191a17;
+      --aum-line: rgba(224, 203, 158, 0.18);
+      --aum-accent: #c89b4d;
+      --aum-accent-soft: rgba(200, 155, 77, 0.14);
+      --aum-nav-height: 94px;
+      background: #0a0b0a;
+      color: var(--aum-ink);
+    }
+
+    .aum-page .site-shell {
+      max-width: 1180px;
+      padding-inline: 24px;
+    }
+
+    .aum-page .site-header {
+      border-bottom-color: var(--aum-line);
+      margin-bottom: 0;
+    }
+
+    .aum-page .brand a,
+    .aum-page h1,
+    .aum-page h2,
+    .aum-page h3,
+    .aum-page h4,
+    .aum-page h5 {
+      color: var(--aum-ink);
+    }
+
+    .aum-page .brand .tag,
+    .aum-page .nav a,
+    .aum-page .site-footer {
+      color: var(--aum-muted);
+    }
+
+    .aum-page a:focus-visible {
+      outline: 2px solid #efd189;
+      outline-offset: 4px;
+    }
+
+    .aum-skip-link {
+      background: #efd189;
+      color: #11120f;
+      font-weight: 800;
+      left: 16px;
+      padding: 10px 14px;
+      position: fixed;
+      top: 12px;
+      transform: translateY(-180%);
+      z-index: 100;
+    }
+
+    .aum-skip-link:focus { transform: translateY(0); }
+
+    .aum-hero {
+      border-bottom: 1px solid var(--aum-line);
+      display: grid;
+      gap: clamp(30px, 5vw, 72px);
+      grid-template-columns: minmax(0, 0.92fr) minmax(380px, 1.08fr);
+      padding: clamp(54px, 8vw, 108px) 0 clamp(46px, 7vw, 88px);
+    }
+
+    .aum-eyebrow,
+    .aum-part-number,
+    .aum-domain {
+      color: var(--aum-accent);
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .aum-hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 6.6rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+      margin: 18px 0 24px;
+      max-width: 8ch;
+    }
+
+    .aum-deck {
+      color: var(--aum-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      line-height: 1.45;
+      margin-bottom: 26px;
+      max-width: 36ch;
+    }
+
+    .aum-meta {
+      color: var(--aum-muted);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      gap: 10px 22px;
+    }
+
+    .aum-meta > * { position: relative; }
+    .aum-meta > * + *::before {
+      color: var(--aum-faint);
+      content: "·";
+      left: -13px;
+      position: absolute;
+    }
+
+    .aum-cover {
+      align-self: center;
+      aspect-ratio: 40 / 21;
+      background: var(--aum-surface);
+      border: 1px solid var(--aum-line);
+      display: block;
+      width: 100%;
+    }
+
+    .aum-cover { height: auto; }
+
+    .aum-introduction {
+      display: grid;
+      gap: clamp(28px, 5vw, 70px);
+      grid-template-columns: minmax(230px, 0.58fr) minmax(0, 1.42fr);
+      padding: clamp(54px, 8vw, 100px) 0;
+    }
+
+    .aum-introduction h2,
+    .aum-afterword h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .aum-introduction__body {
+      font-size: 1.06rem;
+      max-width: 72ch;
+      min-width: 0;
+    }
+
+    .aum-introduction__body p { color: var(--aum-muted); }
+
+    .aum-introduction__body > p:first-child,
+    .aum-afterword__body > p:first-child {
+      color: var(--aum-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+      line-height: 1.55;
+    }
+
+    .aum-introduction__body strong,
+    .aum-afterword__body strong { color: var(--aum-ink); }
+
+    .aum-nav-wrap {
+      background: rgba(10, 11, 10, 0.96);
+      border-block: 1px solid var(--aum-line);
+      margin-inline: -24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .aum-part-nav {
+      display: grid;
+      grid-auto-columns: 118px;
+      grid-auto-flow: column;
+      grid-template-rows: var(--aum-nav-height);
+      margin: 0 auto;
+      max-width: 1180px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline proximity;
+      scrollbar-color: var(--aum-accent) var(--aum-surface);
+      scrollbar-width: thin;
+    }
+
+    .aum-part-nav a {
+      align-content: center;
+      border-right: 1px solid var(--aum-line);
+      color: var(--aum-muted);
+      display: grid;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 12px;
+      scroll-snap-align: center;
+      text-align: left;
+    }
+
+    .aum-part-nav a:first-child { border-left: 1px solid var(--aum-line); }
+
+    .aum-part-nav a strong {
+      color: var(--aum-accent);
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+    }
+
+    .aum-part-nav a:hover,
+    .aum-part-nav a:focus-visible,
+    .aum-part-nav a[aria-current="location"] {
+      background: var(--aum-accent-soft);
+      color: var(--aum-ink);
+    }
+
+    .aum-part-nav a[aria-current="location"] {
+      box-shadow: inset 0 -4px 0 var(--aum-accent);
+    }
+
+    .aum-part {
+      border-bottom: 1px solid var(--aum-line);
+      padding: clamp(64px, 9vw, 122px) 0;
+      scroll-margin-top: calc(var(--aum-nav-height) + 22px);
+    }
+
+    .aum-part-opener {
+      display: grid;
+      gap: clamp(30px, 5vw, 72px);
+      grid-template-columns: minmax(260px, 0.64fr) minmax(0, 1.36fr);
+      margin-bottom: clamp(48px, 7vw, 84px);
+    }
+
+    .aum-part-opener > * { min-width: 0; }
+
+    .aum-part-heading h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+      margin: 18px 0 24px;
+    }
+
+    .aum-part-question {
+      border-left: 3px solid var(--aum-accent);
+      color: var(--aum-muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      line-height: 1.5;
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .aum-part-figure {
+      align-self: start;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .aum-part-figure img {
+      background: #e8dec9;
+      border: 1px solid var(--aum-line);
+      display: block;
+      height: auto;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .aum-part-figure--portrait {
+      justify-self: center;
+      max-width: 620px;
+    }
+
+    .aum-prose {
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
+      line-height: 1.82;
+      margin: 0 auto;
+      max-width: 72ch;
+      min-width: 0;
+    }
+
+    .aum-prose p,
+    .aum-prose li {
+      color: #c8bead;
+      overflow-wrap: anywhere;
+    }
+
+    .aum-prose a {
+      color: #e2bd74;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .aum-prose h3,
+    .aum-prose h4,
+    .aum-prose h5 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      line-height: 1.2;
+      scroll-margin-top: calc(var(--aum-nav-height) + 22px);
+    }
+
+    .aum-prose h3 {
+      border-top: 1px solid var(--aum-line);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      margin: 3.1em 0 0.8em;
+      padding-top: 1.15em;
+    }
+
+    .aum-prose h4 {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      margin: 2.3em 0 0.7em;
+    }
+
+    .aum-prose h5 {
+      font-size: 1.15rem;
+      margin: 2em 0 0.6em;
+    }
+
+    .aum-prose blockquote {
+      border-left: 3px solid var(--aum-accent);
+      margin: 2rem 0;
+      padding: 0.15rem 0 0.15rem 1.35rem;
+    }
+
+    .aum-prose blockquote p {
+      color: var(--aum-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08em;
+    }
+
+    .aum-prose ul,
+    .aum-prose ol { padding-left: 1.35rem; }
+    .aum-prose li { margin-bottom: 0.55rem; }
+    .aum-prose hr { border: 0; border-top: 1px solid var(--aum-line); margin: 3rem 0; }
+    .aum-prose strong { color: var(--aum-ink); }
+
+    .aum-prose pre,
+    .aum-prose table {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .aum-prose math[display="block"] {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.35rem;
+    }
+
+    .aum-prose pre {
+      background: var(--aum-surface-raised);
+      border: 1px solid var(--aum-line);
+      color: var(--aum-ink);
+      padding: 18px;
+    }
+
+    .aum-prose code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    .aum-prose table {
+      border-collapse: collapse;
+      display: block;
+      margin: 2rem 0;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .aum-prose th,
+    .aum-prose td {
+      border: 1px solid var(--aum-line);
+      color: var(--aum-muted);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .aum-prose th { color: var(--aum-ink); }
+
+    .aum-afterword {
+      display: grid;
+      gap: clamp(28px, 5vw, 70px);
+      grid-template-columns: minmax(230px, 0.58fr) minmax(0, 1.42fr);
+      padding: clamp(64px, 9vw, 118px) 0;
+    }
+
+    .aum-afterword__body { max-width: 72ch; min-width: 0; }
+    .aum-afterword__body > p { color: var(--aum-muted); font-size: 1.06rem; }
+
+    .aum-page .site-footer { border-top-color: var(--aum-line); }
+
+    @media (max-width: 820px) {
+      .aum-hero,
+      .aum-introduction,
+      .aum-part-opener,
+      .aum-afterword { grid-template-columns: 1fr; }
+
+      .aum-hero h1 { max-width: 10ch; }
+      .aum-cover { max-width: 720px; }
+      .aum-part-opener { gap: 32px; }
+      .aum-part,
+      .aum-prose h3,
+      .aum-prose h4,
+      .aum-prose h5 { scroll-margin-top: calc(var(--aum-nav-height) + 28px); }
+    }
+
+    @media (max-width: 640px) {
+      body.aum-page { --aum-nav-height: 94px; }
+      .aum-page .site-shell { padding-inline: 16px; }
+      .aum-hero { padding-top: 42px; }
+      .aum-hero h1 { font-size: clamp(2.9rem, 15vw, 4.6rem); }
+      .aum-meta { display: grid; gap: 4px; }
+      .aum-meta > * + *::before { content: none; }
+      .aum-nav-wrap { margin-inline: -16px; }
+      .aum-part-nav { grid-auto-columns: 132px; }
+      .aum-part-nav a { padding-inline: 14px; }
+      .aum-part-heading h2 { font-size: clamp(2.35rem, 12.5vw, 3.9rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .aum-page * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      body.aum-page { background: #fff; color: #111; }
+      .aum-skip-link,
+      .aum-page .site-header,
+      .aum-nav-wrap,
+      .aum-page .site-footer { display: none; }
+      .aum-page .site-shell { max-width: none; padding: 0; }
+      .aum-hero,
+      .aum-introduction,
+      .aum-part-opener,
+      .aum-afterword { display: block; }
+      .aum-part { break-before: page; }
+      .aum-page h1,
+      .aum-page h2,
+      .aum-page h3,
+      .aum-page h4,
+      .aum-page h5,
+      .aum-page p,
+      .aum-page li,
+      .aum-page strong { color: #111 !important; }
+    }
+  
+.aum-hero h1{max-width:none;font-size:clamp(3rem,6.1vw,5.3rem);line-height:1;text-wrap:balance}
+.aum-hero{grid-template-columns:1.12fr 1fr;align-items:center}
+.aum-cover{aspect-ratio:990/945;height:auto}
+.aum-page .aum-part-opener{display:block;max-width:72ch;margin:0 auto 3rem;font-size:clamp(1rem,1.3vw,1.08rem)}
+.aum-page .aum-part-heading h2{font-size:clamp(2.5rem,5.3vw,4.65rem);text-wrap:balance;overflow-wrap:anywhere}
+.aum-page .aum-part{padding:clamp(42px,6vw,75px) 0;scroll-margin-top:calc(var(--aum-nav-height) + 6px)}
+.aum-page .aum-part-nav{grid-auto-columns:minmax(110px,1fr)}
+.aum-part-nav a:nth-child(n+9){background-color:#19302d}
+.aum-page .aum-prose a{overflow-wrap:anywhere}
+.aum-page .aum-prose strong{color:#f3e6cc}
+.aum-page .links{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.aum-page .links a,.aum-page .jump a{color:#edcb8c;font-weight:600;font-size:.94rem;text-underline-offset:4px}
+.aum-page a.primary{background:#e4bd78;color:#171610;border-radius:4px;padding:12px 18px;text-decoration:none}
+.aum-page .jump{border-top:1px solid var(--aum-line);padding-top:22px;margin-top:50px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.aum-page .aum-prose table{display:table;width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:.95rem}
+.aum-page .aum-prose :is(td,th){white-space:normal;overflow-wrap:anywhere;vertical-align:top;border:1px solid #554d40;padding:10px;color:var(--aum-ink);text-align:left}
+.aum-page .aum-prose th{background:#1d2b27;color:#ebc587}
+.aum-page .aum-prose blockquote{border-left:2px solid #d4aa60;padding-left:20px;margin:28px 0}
+.aum-page .aum-prose .tablebox{overflow-x:auto}
+#resident-guide table{min-width:590px}
+#part-07 table{min-width:535px}
+.aum-page .aum-prose h3{overflow-wrap:anywhere}
+.aum-page .credit{color:var(--aum-muted);font-size:.92rem;line-height:1.6;margin:20px 0}
+.aum-page .endnote{padding:48px 0}
+.aum-page .endnote a{color:#edcb8c}
+@media(max-width:820px){.aum-hero{grid-template-columns:1fr}.aum-cover{max-height:300px;object-fit:cover;object-position:center 35%}.aum-hero h1{font-size:clamp(2.55rem,11vw,4rem)}}
+@media(max-width:640px){body.aum-page{--aum-nav-height:74px}.aum-page .aum-part-nav{grid-auto-columns:106px}.aum-page .aum-part-nav a{padding:9px}.aum-page .aum-prose :is(td,th){padding:7px}.aum-cover{max-height:none}}
+@media print{.jump,.links,.aum-cover,.aum-nav-wrap{display:none!important}.aum-page .aum-prose :is(td,th,a,strong){color:black}.aum-part{break-before:page}.aum-page .aum-prose table{min-width:0!important}.aum-page .aum-prose .tablebox{overflow:visible}}
+</style>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YY69T9F3G3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YY69T9F3G3');
+  </script>
+  <script defer src="/assets/js/metricool.js"></script>
+</head>
+
+<body class="aum-page">
+  <a class="aum-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand">
+        <a href="/">Brendon R. Coleman</a>
+        <span class="tag">article series</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/articles/">Articles</a>
+        <a href="/essays/">Essays</a>
+        <a href="/letters/">Letters</a>
+        <a href="/research/">Research</a>
+        <a href="/methods/">Methods</a>
+        <a href="/books/">Books</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="aum-hero" id="series"><div>
+<span class="aum-eyebrow">Civic technology &nbsp; / &nbsp; Eight essays</span>
+<h1>The Architecture of Delegated Power</h1><p class="aum-deck">A single investigation into the relationship between technological mediation and the consent of the governed.</p>
+<div class="aum-meta"><span>By Brendon R. Coleman</span><time datetime="2027-01-01">January 1, 2027</time></div>
+<div class="links"><a class="primary" href="#part-01">Start reading ↓</a><a href="#resident-guide">Resident’s guide</a><a href="#accountability-worksheet">Worksheet</a></div>
+</div><img class="aum-cover" src="facade.webp" width="990" height="945" alt="A civic dome drawn in gold, its columns and ribs joined to a network of circuits."></section>
+<section class="aum-introduction"><div><span class="aum-eyebrow">Series introduction</span><h2>Who told you what I did?</h2></div>
+<div class="aum-introduction__body"><p>If I’m standing right in front of you telling you one thing and the government’s computer is telling you another, which one of us is going to have to go home and come back with proof?</p>
+<p>I started with twenty-two points Palantir put out about the obligations of the people who build our technology. I ended up here in Wells County, Indiana, trying to find out when we’d have another opportunity to discuss six cameras.</p>
+<p>In between, I kept coming back to three questions. What happened? What account of it got to the person in authority? What did he do on the strength of that account?</p>
+<p>Somewhere along the way I realized I’d left somebody out. What became of the fellow standing there trying to tell us we had it wrong?</p>
+<p class="credit">Research for We the People United (WTPU) · Civic Technology Observatory. Source documents are linked throughout the essays.</p></div></section>
+<div class="aum-nav-wrap"><nav class="aum-part-nav" aria-label="Series and resident resources"><a href="#part-01"><strong>Part 01</strong>The Republic</a><a href="#part-02"><strong>Part 02</strong>Perception</a><a href="#part-03"><strong>Part 03</strong>Suspicion</a><a href="#part-04"><strong>Part 04</strong>The Contractor</a><a href="#part-05"><strong>Part 05</strong>Consent</a><a href="#part-06"><strong>Part 06</strong>Correction</a><a href="#part-07"><strong>Part 07</strong>Wells County</a><a href="#part-08"><strong>Part 08</strong>Who Governs?</a><a href="#resident-guide"><strong>Resource</strong>Resident’s guide</a><a href="#accountability-worksheet"><strong>Resource</strong>Worksheet</a></nav></div><article class="aum-part" id="part-01" aria-labelledby="part-01-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 01 / 08</span><h2 id="part-01-title">The Technological Republic</h2><p class="aum-part-question">What does the technology industry owe the people its customers govern?</p></div></header><div class="aum-prose"><p>I wonder how many of us would be comfortable with somebody pulling up a record of the worst thing we’ve ever done and introducing us to everybody we’ll ever meet with it.</p>
+<p>Now suppose the record is accurate.</p>
+<p>Did that settle your objection?</p>
+<p>I ask because, of all the things I expected to find when I sat down to read Palantir’s twenty-two points, I really didn’t expect to find myself dwelling on the ninth one.</p>
+<p>They want us to extend a little more grace to people in public life. They’re concerned that if we lose the ability to deal with the complexities and contradictions of an actual human being, we may end up regretting the kind of people we put in authority.</p>
+<p>I agree.</p>
+<p>I’d like to follow that thought back down through the institutions those people are in charge of and see how far it makes it.</p>
+<h3>Before I tell you what they meant</h3>
+<p>On April 18, 2026, Palantir <a href="https://x.com/PalantirTech/status/2045574398573453312">posted a summary</a> of <em>The Technological Republic</em>, a book its CEO, Alexander Karp, wrote with Nicholas Zamiska. You can read <a href="https://www.aol.com/articles/palantirs-summary-ceo-alexander-karps-143732000.html">all twenty-two points together here</a>.</p>
+<p>I came to it through <a href="https://deanblundell.substack.com/p/peter-thiels-palantir-the-company">Dean Blundell’s commentary</a>. He’s concerned about how much influence a private company can accumulate by getting involved in the machinery of government. So am I. And he gave me a pretty good example of why I’ve been concerned about the way information gets from one person to another.</p>
+<p>In <strong>point 15</strong>, Palantir calls the postwar weakening of Germany an overcorrection and argues that continued Japanese pacifism threatens the balance of power in Asia. Blundell reads that passage as a repudiation of Germany’s denazification.</p>
+<p>Well, hold on a minute. I can believe Germany ought to be capable of defending itself today and be perfectly content to see Nazism removed from its institutions. Where did the second proposition come from?</p>
+<p>If there’s another passage that establishes it, I’d like to read it. I couldn’t get there from point 15.</p>
+<p>And if I’m going to spend eight articles examining what happens when somebody stands between you and the people forming an opinion about you, I probably ought to be willing to extend that same consideration to Palantir.</p>
+<h3>What do we owe one another?</h3>
+<p>The most interesting argument I found in the <a href="https://www.everand.com/book/821364238/The-Technological-Republic-Hard-Power-Soft-Belief-and-the-Future-of-the-West">preface to the book</a> was the authors’ criticism of a way of thinking that reduces individual human beings to little pieces of a system somebody else has to manage.</p>
+<p>That’s a pretty substantial objection. I hope they’re willing to follow it as far as I am.</p>
+<p><strong>Points 1 and 2</strong> ask what the people who benefited from growing up and building companies in this country owe the rest of us. The authors put national defense high on the list. They’re frustrated that so much ingenuity goes into finding another use for the phone in your pocket.</p>
+<p>I build software in the time I can find around a twelve-hour shift. I understand the frustration of looking at something a machine could make easier for a human being and wondering why in the world we’re still doing it this way.</p>
+<p>I also know what it would mean to a man working that shift if he could pull out that same phone on his break and find out what his county commissioners voted on, what it cost him and when he still had an opportunity to say something about it.</p>
+<p>Would that qualify as an ambitious use of technology? How many people would have to download it before we thought it was worth somebody’s time to build?</p>
+<p>In <strong>point 16</strong>, they make room for people like Elon Musk to pursue things the market hasn’t taken care of. Good. There’s a whole lot of work involved in maintaining a free republic that I doubt is ever going to be particularly profitable.</p>
+<p><strong>Point 3</strong> gives me pause. As I read it, Palantir thinks the public will forgive the excesses of a society and its ruling class only if that society delivers growth and security.</p>
+<p>I wonder how they’d go about measuring the forgiveness.</p>
+<p>But if I keep quiet about something my employer does because I’ve got children to feed, how would you go about determining from my silence whether I approved of it?</p>
+<p>Now apply that difficulty to a government trying to measure the consent of its people.</p>
+<h3>Whose children are we volunteering?</h3>
+<p>In <strong>points 4 and 5</strong>, Palantir argues that free societies need the means to defend themselves, that software will supply much of that power and that our adversaries will build weapons incorporating artificial intelligence regardless of how long we deliberate.</p>
+<p>There’s a reasonable concern in there. If somebody intends to do my children harm, I’d prefer to have some means of stopping them.</p>
+<p>Those same children come to mind when I get to <strong>point 6</strong>.</p>
+<p>Palantir wants everybody to share in national service and asks us to reconsider relying exclusively on volunteers for our military. There’s a moral argument here that deserves a better hearing than I suspect it’s going to get. How eager would some of us be to go to war if we knew the cost was coming home to our own household?</p>
+<p>But I have a question for the people making that argument. If the injustice begins with one man having the ability to commit another man’s son to a war he can keep his own son out of, how much of that injustice have we corrected by giving him the authority to commit both?</p>
+<p>I’d like to spend considerably more time on what justified sending either one.</p>
+<p><strong>Point 7</strong> says we can argue about the war while still giving the Marine we’ve sent to fight it the equipment he needs. I agree with that, too. Part of what I owe that Marine is the willingness to keep asking the question after he leaves, when somebody’s liable to accuse me of being unsupportive of him for asking it.</p>
+<p>By <strong>point 12</strong>, the authors are anticipating a transition from nuclear deterrence to deterrence built around artificial intelligence. I’d like to know what they expect the other side to understand about the system. If the object is to keep somebody from attacking because they understand what will happen if they do, what happens when neither side is quite sure how the other’s software will interpret a mistake?</p>
+<p>The <a href="https://www.army.mil/article/287506/">Army’s agreement with Palantir</a> gives this discussion some practical significance. It allows purchases up to $10 billion over as many as ten years. That tells us how much purchasing authority the agreement makes available. You’d still have to show me the orders to tell me what we bought.</p>
+<h3>What do we mean by peace?</h3>
+<p>In <strong>point 13</strong>, they put the United States ahead of every other country in advancing progressive values and giving people born outside the ruling class an opportunity to get ahead. In <strong>point 14</strong>, they credit American power with keeping the great powers at peace with one another for nearly a century.</p>
+<p>I’m grateful my children haven’t had to live through a world war. But if we’re going to count the years since the last one, I’d like to know where we put the Americans and Chinese who <a href="https://www.history.navy.mil/content/history/nhhc/browse-by-topic/wars-conflicts-and-operations/korean-war/korea-operations/chosin-reservoir.html">fought one another in Korea</a>.</p>
+<p>There’s a difference between keeping a war from becoming a world war and keeping two great powers from fighting. And before I rank every country in history on the opportunity it afforded a man, I’d like to know which man we’re talking about.</p>
+<p>Consider one piece of our own record. The <a href="https://www.archives.gov/milestone-documents/executive-order-9066">National Archives</a> reports that nearly 70,000 of the people removed under the wartime exclusion program targeting Japanese Americans were American citizens. No charges were brought against them.</p>
+<p>What interests me about that history in light of <strong>point 15</strong> is the difference between asking what military capacity Japan should possess and asking what you know about an American citizen because his grandparents came from Japan.</p>
+<p>A country may have very good reason to concern itself with the first question and do a tremendous injustice to its own people in the way it answers the second.</p>
+<h3>How much of a man can you see from an address?</h3>
+<p><strong>Point 17</strong> brings Silicon Valley home to help deal with violent crime.</p>
+<p>Here in Wells County, I’ve spent quite a bit of time asking questions about license plate readers. Let me give you a hypothetical example of why.</p>
+<p>Suppose I loan you my vehicle. You drive through an intersection. A camera gets a perfectly clear picture of my plate. Somebody looks up the registration and finds my name.</p>
+<p>Where was I?</p>
+<p>It’s a pretty simple question. Go back through every piece of information I just gave you and see if you can answer it.</p>
+<p>Now imagine somebody puts my name at the top of a report, the location underneath it and the time right beside it. Every entry could be accurate. How many people reading it tomorrow are going to remember to ask who was driving?</p>
+<p>That’s what I’ve been trying to get at with <strong>A → B → C</strong>.</p>
+<p>At A, you drove through town. At B, somebody decided which pieces of that event could be recorded and how to arrange them. At C, another human being has to make a judgment about what happened. You were the only one of the two of us who went through that intersection. I’m the only one of the two of us whose name made it into the report.</p>
+<p>Nobody had to lie to accomplish that.</p>
+<p>Now consider a different system. In <a href="https://blog.palantir.com/correcting-the-record-response-to-the-eff-january-15-2026-report-on-palantir-4b3a12536cd2">its own explanation of a tool called ELITE</a>, Palantir says it helps immigration officers find likely addresses for specific people who meet enforcement criteria. The company disputes the characterization that officers use it to find concentrations of people they might detain.</p>
+<p>That distinction deserves to be preserved. So does the word <em>likely</em>.</p>
+<p>How likely? As of when? What happens if I moved out six months ago and you moved in? When an officer establishes that I’m gone, who makes sure the next officer knows it?</p>
+<p>An immigration inquiry and a Wells County plate search are different activities. I have no evidence here that these systems exchange information. What I’m asking in both cases is how long the uncertainty stays attached to the information as it travels toward somebody with the authority to act on it.</p>
+<h3>What became of the grace we started with?</h3>
+<p><strong>Point 8</strong> criticizes federal pay. I’d like to know which jobs we’re having trouble filling. <strong>Point 18</strong> asks how many good people look at what we do with the private lives of public figures and decide to stay home. <strong>Point 19</strong> asks what kind of public conversation we can expect if everybody who participates is afraid to say anything of substance.</p>
+<p>I think we ought to pay people fairly for the work we ask them to do. I don’t need to know everything that went wrong in a county official’s marriage. I do want to know if he has a financial interest in a contract he’s asking the county to approve.</p>
+<p>And I’d like the employee who discovers a problem with that contract to feel just as free to speak plainly as the man who signed it.</p>
+<p>Which brings me back to <strong>point 9</strong>. What would it look like to put some of that grace into the software?</p>
+<p>For starters, if a man has been cleared, put that information where the next person looking him up is at least as likely to see it as the accusation. If an address is uncertain, keep the uncertainty visible. If he tells you you’ve got the wrong man, give somebody the responsibility and the authority to find out before the mistake gets repeated.</p>
+<p>Some of that strikes me as elementary justice. It’s interesting how much more readily we recognize the need for it when we imagine ourselves on the receiving end.</p>
+<h3>Who are we asking people to become?</h3>
+<p><strong>Point 10</strong> questions how much of our identity we’ve invested in people we may never meet. <strong>Point 11</strong> asks us to pause before celebrating the downfall of an opponent. <strong>Point 20</strong> takes issue with the contempt some people have for religious belief.</p>
+<p>As a Christian, I’m particularly interested in how those three thoughts hold up in the same room.</p>
+<p>“Rejoice not when thine enemy falleth, and let not thine heart be glad when he stumbleth.” — Proverbs 24:17, KJV</p>
+<p>I can get pretty aggravated watching somebody ridicule my faith. Then somebody I’ve been arguing with gets publicly humiliated and I find out how much regard I have for what I just asked everybody else to respect.</p>
+<p>I’d like to see us leave enough room in this republic for a man to tell me he thinks I’m wrong about God. I’ve got considerably more reason to fear what becomes of my faith when I find it politically advantageous to disregard it.</p>
+<p>In <strong>point 21</strong>, Palantir argues that we ought to be able to judge what different cultures have produced, including the harm they’ve done. I’ve just done that with my own country. The difficulty comes when I take a judgment about a practice, attach it to a population and then hand it to the next man as though I’ve told him something he knows about the individual standing in front of him.</p>
+<p>There’s A → B → C again.</p>
+<p><strong>Point 22</strong> asks a question I think we ought to answer. When we tell people we want to include them, what exactly are we inviting them into?</p>
+<p>My answer would be a share in the responsibility of governing ourselves.</p>
+<p>And that answer obligates me to make room for the possibility that the fellow I just invited in will look at what we’ve built, ask who gave us the authority to build it and make a perfectly reasonable case for taking some of it apart.</p>
+<h3>A better use for the phone in my pocket</h3>
+<p>The <a href="https://www.archives.gov/founding-docs/declaration-transcript">Declaration of Independence</a> says governments derive their just powers from the consent of the governed.</p>
+<p>I keep thinking about that fellow on his break.</p>
+<p>Suppose we put as much ingenuity into helping him find out who authorized a search of his records as we put into helping somebody search them. Suppose he could find out where a mistake originated, who else received it and whether anybody ever went back and corrected it.</p>
+<p>I’d be interested in building that.</p>
+<p>And if we can agree that the people who build our technology owe something to the country that made their success possible, I’ve got one question left for them.</p>
+<p><strong>How much of what you owe this country do you intend to pay directly to the people your customer governs?</strong></p>
+<p><em>Source note. I compared Brent D. Griffiths’s April 20 reproduction with a <a href="https://twitter-thread.com/t/2045574398573453312">second copy bearing the original post number</a>. I couldn’t retrieve the post directly from X. I used the book’s available preface and contents. The plate and address examples are hypothetical.</em></p>
+<nav class="jump" aria-label="Navigation after The Technological Republic"><a href="#series">↑ Back to the beginning</a><a href="#part-02">Next · The Privatization of Governmental Perception →</a></nav></div></article><article class="aum-part" id="part-02" aria-labelledby="part-02-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 02 / 08</span><h2 id="part-02-title">The Privatization of Governmental Perception</h2><p class="aum-part-question">Who decided which return the examiner would see?</p></div></header><div class="aum-prose"><p>I’d like to know how many times a man ought to have to tell the same government the same thing before the government can reasonably be expected to know it.</p>
+<p>Let’s say you get home from work, open the mail and find out the IRS has a question about some income you reported. You go through your records, find the mistake and tell your wife, “I already took care of that.”</p>
+<p>She asks you when.</p>
+<p>You find the date. You’ve got a copy of the amended return. You’ve even got something showing they received it.</p>
+<p>Now what do you suppose the fellow on the other end of the phone means when he tells you he doesn’t see it?</p>
+<p>I made up the conversation. There’s a provision in the Internal Revenue Manual that got me thinking about it.</p>
+<h3>Where is the rest of the file?</h3>
+<p>In the <a href="https://www.irs.gov/irm/part4/irm_04-019-003r">instructions for the IRS Automated Underreporter Program</a>, you can find a peculiar little problem somebody had the good sense to anticipate.</p>
+<p>Under certain conditions, the employee reviewing a case can have an indication that a duplicate or amended return was filed and still be missing the return itself.</p>
+<p>You’ve got a receipt. They’ve got an entry saying you filed something. Between the two of you, you can establish just about everything except what you went to the trouble of telling them.</p>
+<p>Take items 15 and 16 in the manual’s instructions on duplicate and amended returns. In the first example the account shows an adjustment, a notice is under consideration and the return is missing from the case file. The employee is to check two other systems. Subject to the exceptions in the instructions, he’s to order the document if he still can’t find it and close the case if it’s unavailable.</p>
+<p>In the next example the return posted recently and there’s no adjustment showing. The employee monitors the case for 45 days from the date of the specified entry. If the adjustment never posts, processing continues. I wouldn’t count on a missing piece of paper to settle a disagreement with the IRS.</p>
+<p>I’m going to give the IRS some credit here. Somebody recognized there was a difference between a document being absent from the file an employee was looking at and the taxpayer having failed to provide it.</p>
+<p>They went so far as to write down whose responsibility it was to go looking for it.</p>
+<p>I wonder how often we think about that particular responsibility when we talk about making government more efficient.</p>
+<h3>Who gets the benefit of a better connection?</h3>
+<p>In the first article I asked how much of what the technology industry owes this country it intends to pay directly to the people its government serves.</p>
+<p>Well, here’s an opportunity.</p>
+<p>If you can save a man half a day on the phone trying to convince one government employee to go find something he already sent another government employee, I’m all for it.</p>
+<p>On September 22, 2025, <a href="https://home.treasury.gov/news/press-releases/sb0260">the Treasury Department announced</a> that it had awarded Palantir a contract to help build a common way for software systems at the IRS to communicate. Treasury identified development tools, automated work and data analysis among the uses it had in mind.</p>
+<p>An application programming interface, or API, gives one program a defined way to ask another program for something. It matters what the first program is allowed to ask. It matters just as much what the second one sends back.</p>
+<p>Suppose I ask you whether a man reported $5,000 in income.</p>
+<p>You tell me he didn’t.</p>
+<p>I ask you which return you looked at.</p>
+<p>You tell me it’s the only one you’ve got.</p>
+<p>Well, we just went from a statement about what a man did to a statement about which records you had available to you. I’d have liked to have known that a little earlier in the conversation.</p>
+<p>A good connection between two systems could help resolve that problem. A poorly designed one could get me the first answer considerably faster and give me very little reason to ask the second question.</p>
+<h3>An important distinction concerning Palantir</h3>
+<p>The <a href="https://home.treasury.gov/system/files/266/FY-2027-Internal-Revenue-Service-Capital-Investment-Plan.pdf">IRS capital investment plan for fiscal year 2027</a> lists making data easier to find through integration with Databricks E2 and Palantir among its objectives for 2026 and 2027 on page 31 of the PDF.</p>
+<p>That gives us a public statement of what the agency wants to accomplish. It leaves some fairly important questions unanswered.</p>
+<p>I haven’t established that Palantir built the system that finds a discrepancy on your return, that it decides which amended return an examiner sees or that anybody employed by Palantir can pull up your tax records at will.</p>
+<p>If you came away from the first half of this article believing I’d shown you that Palantir was responsible for the missing document, go back and look at how little it took to give you that impression.</p>
+<p>I put two things that concern the same institution next to each other.</p>
+<p>You ought to expect me to establish the relationship between them. I think we ought to expect at least that much from a system that puts two things next to each other under your name.</p>
+<h3>What was the examiner asked to examine?</h3>
+<p>Here’s how the IRS <a href="https://www.irs.gov/taxtopics/tc652">describes the review</a>. Employers, banks and other parties send it information. The agency compares that information with what you reported. A potential discrepancy gets a closer look from a tax examiner. A CP2000 notice proposes a change. You have an opportunity to disagree and supply evidence.</p>
+<p>That last part matters. So does the part before the examiner gets involved.</p>
+<p>I’ve been working through this relationship as <strong>A → B → C</strong>.</p>
+<p>At <strong>A</strong>, you did the work, got paid and filed your return. If you caught a mistake and corrected it, that happened here too.</p>
+<p>At <strong>B</strong>, several different people and systems turned those events into records. Somebody determined which amounts to compare, how to connect a correction to an earlier filing and what circumstances deserved another look.</p>
+<p>At <strong>C</strong>, an examiner decides whether the discrepancy still calls for a proposed change.</p>
+<p>I think we’re accustomed to asking whether that employee has the authority to make a decision. I’m interested in who had the opportunity to frame the question.</p>
+<p>There’s a considerable difference between handing an examiner a file that asks, “Why didn’t this man report this income?” and one that asks, “Do we have all the returns this man filed?”</p>
+<p>Those are my examples. I don’t have a copy of the examiner’s screen. That’s precisely the piece of this investigation I’d like to see filled in with a demonstration using fictional records.</p>
+<h3>Who wrote the question?</h3>
+<p>Imagine I’m a county official and I hire you to build me a system. I tell you I want to know how many complaints against my office went unresolved last year.</p>
+<p>You ask me what I mean by resolved.</p>
+<p>I tell you we sent everybody a response.</p>
+<p>You go ahead and build it the way I asked. At the next public meeting I get up and tell everybody we resolved every complaint we received.</p>
+<p>A lady in the back stands up and says, “You sent me a letter telling me you received my complaint. I’m still waiting on somebody to come out here and fix it.”</p>
+<p>Who would you hold responsible for that report?</p>
+<p>I’d have a pretty hard time blaming the software company for following my instructions.</p>
+<p>Now suppose I never gave you a definition. Your program came with one already filled in. I liked the report it produced and never bothered to ask you how it came up with the number.</p>
+<p>Did anything change about my responsibility to that woman?</p>
+<p>Did anything change about your influence over what I told the public?</p>
+<p>That’s what I mean by the privatization of governmental perception. I can hire you to decide what counts as a resolved complaint without ever admitting, even to myself, that I hired you to make that decision.</p>
+<p>I still owe that woman an answer. And if I’m the one who told you a letter was good enough, I owe you the courtesy of admitting whose idea it was.</p>
+<h3>Let me see what happens when I correct it</h3>
+<p>If I were sitting in on a demonstration of a new government system, I’d like to bring two fictional records with me.</p>
+<p>I’d give them the original first. Let the system find the discrepancy. Show me what the employee sees and what happens next.</p>
+<p>Then I’d hand them the correction.</p>
+<p>I’d like to know whether the employee who already opened the case gets told anything changed. I’d like to see whether the old figure still appears on a report somebody saved yesterday. If two departments received the original, I’d like to know which one of them gets the correction.</p>
+<p>And somewhere along the way I’d like somebody to turn the screen around and show me what the man who supplied the correction gets to see.</p>
+<p>He’s got a shift to work tomorrow. He’s trying to figure out whether he needs to take time off to come down here again.</p>
+<p>We seem to understand pretty readily what an hour of a government employee’s time costs the taxpayer.</p>
+<p><strong>What does an hour of the taxpayer’s time cost the government?</strong></p>
+<p>I suspect the answer to that question has quite a bit to do with whose time we’ve been in such a hurry to save.</p>
+<nav class="jump" aria-label="Navigation after The Privatization of Governmental Perception"><a href="#series">↑ Back to the beginning</a><a href="#part-03">Next · From Observation to Suspicion →</a></nav></div></article><article class="aum-part" id="part-03" aria-labelledby="part-03-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 03 / 08</span><h2 id="part-03-title">From Observation to Suspicion</h2><p class="aum-part-question">What did they know about the woman in the van when they pulled her out?</p></div></header><div class="aum-prose"><p>I’ve worked third shift. I’ve also had jobs where, if I’d waited until daylight to leave the house, I’d have been late.</p>
+<p>So I had to stop for a minute when I got to the part of a federal court opinion where an immigration officer was explaining what he thought might be going on when a van stopped to pick people up that early in the morning.</p>
+<p>He was talking about human smuggling, trafficking or harboring people in the country illegally.</p>
+<p>I was wondering how many of them had to clock in at six. I’d just spent an article asking what an hour of a working man’s time was worth to his government. Here I was looking at what his government might make of the hour he left for work.</p>
+<p>I don’t know what time they had to be there. I do know that one of the women in that van was riding to work with her son and her nephew.</p>
+<p>And now that I’ve told you that, I’ve done something to your understanding of the situation that I’d like you to pay attention to.</p>
+<p><strong>Did the van do anything different the second time you pictured it?</strong></p>
+<h3>Where was the owner?</h3>
+<p>A couple of articles ago, I asked you to imagine borrowing my vehicle and driving past a license plate reader here in Wells County. I wanted to know how anybody could establish where I was from a picture of my plate while you were driving.</p>
+<p>Then I came across <a href="https://law.justia.com/cases/federal/district-courts/oregon/ordce/6%3A2025cv02011/190035/88/">the federal district court’s account of what happened in Woodburn, Oregon</a>, on October 30, 2025.</p>
+<p>There’s a white van in this one. There’s a license plate. There’s a man whose name comes back when somebody runs it.</p>
+<p>And there’s a woman who gets into the van farther down the road.</p>
+<p>I’d like to follow what the government knew about <strong>her</strong>.</p>
+<p>The distinction matters enough to me that I’m going to leave the names out. If you want to check my reading, start on page 6 of the February 27, 2026 opinion in <em>M-J-M-A- v. Wamsley</em>. The judge heard testimony, examined records and watched video. These were findings explaining a preliminary injunction. The litigation continued.</p>
+<h3>How did anybody get to that parking lot?</h3>
+<p>ICE officers were working in an agricultural community before daylight. Information from the Portland field office directed them to an apartment complex. One officer described the location to the others as “target rich.”</p>
+<p>What makes an apartment complex target rich?</p>
+<p>According to the testimony the judge recounted, officers understood that several vehicles had registered owners with some connection to criminal or immigration records. In the parking lot, officers called out plate numbers at random for another officer to check.</p>
+<p>Now, I’m interested in that word <em>connection</em>.</p>
+<p>An officer explained that somebody who had dealt with an immigration agency could have what they called an “immigration nexus.” A person who came here, went through the process and became a United States citizen could have one.</p>
+<p>Well, I’d certainly hope the government had some record of having made him a citizen.</p>
+<p>It’s worth asking how much of that story survives the trip from the agency that dealt with him to the officer looking at a map.</p>
+<h3>What was the software confident about?</h3>
+<p>In <a href="https://iptp-production.s3.amazonaws.com/media/documents/2025.04.17_ICE_Limited_Sources_Justification_for_70CTD022FR0000170.pdf">a 2025 procurement document</a>, ICE described what it wanted Palantir to help it accomplish through a system called ImmigrationOS. Among other things, the agency wanted help selecting people for enforcement and apprehending them. Visa overstays were among the priorities it named.</p>
+<p>The Oregon testimony concerned a tool called ELITE. The procurement document gives us a picture of what ICE wanted. It doesn’t tell us what appeared on an officer’s screen in Woodburn.</p>
+<p><a href="https://blog.palantir.com/correcting-the-record-response-to-the-eff-january-15-2026-report-on-palantir-4b3a12536cd2">Palantir’s own explanation</a> deserves a hearing here. The company says ELITE helps officers locate particular people who meet enforcement criteria. It disputes the allegation that the purpose is to find neighborhoods full of people ICE might detain. Palantir also makes a point I think any honest examination ought to include. Having access to better information can help an officer discover that a person has a status or a court order that prevents removal.</p>
+<p>That’s a good reason to want the information available.</p>
+<p><a href="https://www.404media.co/here-is-the-user-guide-for-elite-the-tool-palantir-made-for-ice/">404 Media’s reporting on the user guide</a> describes a score associated with how confident the system is in a person’s address. <a href="https://www.theguardian.com/us-news/2026/mar/13/ice-agent-court-testimony-oregon">The Guardian’s account of the hearing</a> describes an officer explaining that even the highest indication could send them to a place where the person didn’t live. He said officers had to check the information. He also described using the tool to identify areas where they were more likely to encounter people.</p>
+<p>I can see how both a company describing an individual search and an officer describing a decision about where to spend the morning could be telling the truth. Give me a map with enough individual points on it and I can make a decision about a neighborhood without ever asking the program to rank neighborhoods.</p>
+<p>I can’t tell you how much ELITE influenced the selection of that particular complex. I haven’t seen a search log or an address score for the woman in the van. I don’t know whether she appeared on that map at all.</p>
+<p>But let me give the software every benefit of the doubt. Suppose it got the address exactly right.</p>
+<p>Who’s home?</p>
+<p>Who just left?</p>
+<p>Who’s driving the vehicle registered there?</p>
+<p>And what have you learned about the woman who’s going to get in farther down the road?</p>
+<p>You could improve the accuracy of that address until there wasn’t a thing left to improve about it and still have every one of those questions to answer.</p>
+<h3>Somewhere between the owner and the passenger</h3>
+<p>Around 5:30 that morning, an officer saw a man leave the complex and get into a white van. He asked another officer to run the plate. The registered owner’s name was on a target list. Officers suspected he was here unlawfully based on a prior voluntary return and the lack of a documented entry.</p>
+<p>That’s the strongest objection I’d raise to my own argument if I were reading this. Somebody’s going to say, “Brendon, they had a name. They had a vehicle. What would you expect them to do with that information?”</p>
+<p>Follow up on it.</p>
+<p>In fact, they followed the van. It stopped three more times to pick up passengers while the rest of the team caught up.</p>
+<p>Here’s where I had to go back and read pages 8 and 9 together. The judge recounts the match to the registered owner. He also records that when officers stopped the van, they had yet to identify anybody inside it and were pursuing no known target at that point.</p>
+<p>There’s another distinction on page 8. An officer couldn’t recall whether the owner might have had an assault charge or conviction. The judge gave that suggestion no weight. The officer had destroyed the record he was talking about along with other documents from that morning.</p>
+<p>The judge rejected the smuggling explanation. He found that the evidence showed officers had gone to the area because so many agricultural workers lived there.</p>
+<p>One officer testified that arresting the driver over his immigration status increased his suspicion about the passengers.</p>
+<p>How far does that travel?</p>
+<p>If I give a man a ride to work tomorrow, how much of what the government knows about me ought to follow him through the passenger door?</p>
+<h3>The order in which we learn things</h3>
+<p>Officers said they told the driver repeatedly to roll down his window. The judge watched the video. He found that only seconds passed before an officer broke the glass and that the driver had been given no meaningful opportunity to comply.</p>
+<p>The woman tried to call 911. According to her account, she thought the police might help her.</p>
+<p>I keep coming back to that.</p>
+<p>An officer testified that he identified himself as immigration. She said she didn’t hear the officers identify themselves. She saw masked people break a window and reached for the phone to get help from the very government that had sent them.</p>
+<p>Officers pulled her out and handcuffed her. During the detention, they used a separate facial recognition application called Mobile Fortify. At a later gathering point, one photograph brought up somebody an officer thought looked similar. Another photograph brought up somebody else.</p>
+<p>Eventually, at the ICE facility in Portland, they fingerprinted her. The record showed she had entered the United States on a visa and stayed beyond the authorized period.</p>
+<p>I want that in this article just as plainly as I wanted the broken window in it.</p>
+<p>Now move your finger back up the page and put it on the moment they took her out of the van.</p>
+<p><strong>How much of what you know about her now did they know about her then?</strong></p>
+<p>There’s a reason I’m asking about the order.</p>
+<p>For the kind of warrantless civil immigration arrest at issue here, <a href="https://www.law.cornell.edu/uscode/text/8/1357">Congress included two conditions in the law</a>. The Oregon court explained that officers needed probable cause concerning the person’s unlawful presence and an individualized basis amounting to probable cause that the person was likely to escape before they could get a warrant.</p>
+<p>An officer said her failure to give her name made him think they might never locate her again. The judge found no contemporaneous documentation of that assessment, questioned whether it had been made before her arrest and found the explanation lacking in credibility. Other passengers who provided identification had been arrested too.</p>
+<p>The judge also found no evidence that she tried to flee.</p>
+<p>The question of whether she had overstayed her visa deserves an answer. So does the question of whether the government met the conditions Congress placed on its authority to arrest her without a warrant.</p>
+<p>How did we get to where an answer to the first question is supposed to relieve us of the responsibility of asking the second?</p>
+<h3>Then somebody had to write down what happened</h3>
+<p>This is the part of the investigation that bothers me the most.</p>
+<p>A supervisor who arrived after the stop wrote the account of the encounter used in the woman’s immigration record. She got information from officers who had been there. She testified there had been little time to talk it over.</p>
+<p>The written account described a “consensual encounter.”</p>
+<p>Go back to the window.</p>
+<p>The supervisor acknowledged the stop was involuntary and said she would have corrected the error had she known. She also testified that she used the same account for everybody detained under those circumstances.</p>
+<p>Elsewhere in the woman’s paperwork, standard language indicated unlawful entry. The same form contained the information showing she had entered with a visa. The officer who prepared it acknowledged mistakes and described the rush he was working under.</p>
+<p>I’ve got some sympathy for a man trying to get his paperwork done at the end of a long shift. I’ve also got some sympathy for the woman who may have to spend considerably longer than that shift explaining why the paperwork is wrong.</p>
+<p>Now imagine I ask for three records of the stop. I open them up and find three accounts that agree with one another.</p>
+<p>How many witnesses have I got?</p>
+<p>Before I answer that, I need to know who wrote the first one.</p>
+<p>The supervisor testified that she reused the narrative. I haven’t established that anybody counted those copies as independent corroboration or that the account found its way back into ELITE. I’d have to show you who received it and what they did with it.</p>
+<p>We’ve already got a problem worth addressing without supplying either one.</p>
+<h3>A → B → C, twice</h3>
+<p>The first time through, <strong>A</strong> is a man walking out of an apartment and getting into a van. <strong>B</strong> includes the registration search, the target list and the experience an officer brings to what he sees. At <strong>C</strong>, somebody decides the circumstances warrant stopping the vehicle.</p>
+<p>Then C becomes the next A.</p>
+<p>There’s an actual encounter now. Glass breaks. People get pulled out of a vehicle. A woman tries to call for help.</p>
+<p>At the next <strong>B</strong>, somebody gathers information from the officers, selects language and puts it into a government record.</p>
+<p>At the next <strong>C</strong>, a person who never saw the van can sit down at a desk and read that the encounter was consensual.</p>
+<p>The first decision changed what happened to the woman. The second changed what somebody else might believe happened to her.</p>
+<p>If you’ve followed my work here in Wells County, this is why I keep asking what happens after a camera gets a plate right. The Oregon opinion describes officers calling out plate numbers. I’ve seen no evidence that Flock supplied those results. We’re perfectly capable of making the same mistake with a radio, a pencil and a man on the other end of the line.</p>
+<h3>What I’d like to see on the form</h3>
+<p>On November 2, 2026, the same judge <a href="https://law.justia.com/cases/federal/district-courts/oregon/ordce/6%3A2025cv02011/190035/170/">issued a further order concerning compliance</a>. He found that the defendants had repeatedly failed to follow the preliminary injunction. The order recorded that the earlier injunction was on appeal at the time. A <a href="https://law.justia.com/cases/federal/district-courts/oregon/ordce/6%3A2025cv02011/190035/181/">December 18 order</a> dealt with what the government had to include in the record before the court. I’m describing the district judge’s findings at those stages.</p>
+<p>One detail from the court’s description of its earlier requirements struck me as an awfully practical place to begin. Record when the arrest happened. Record when the paperwork was completed.</p>
+<p>I’d like to see us carry that thought a little further.</p>
+<p>What did you know about this particular person when you acted?</p>
+<p>Who supplied it, and what did you check for yourself?</p>
+<p>What did you learn afterward?</p>
+<p>If the account changes, who gets the correction?</p>
+<p>I’d ask the same questions if the woman had turned out to be a citizen. I deliberately chose to spend this much time on a case where the government eventually established an overstay.</p>
+<p>Because if I have to establish that she did everything right before I’m willing to ask whether my government did, I’ve got a pretty peculiar understanding of who’s supposed to hold my government accountable.</p>
+<p>When I started reading about that morning, I wondered what time she was supposed to clock in. By the time I got to the paperwork, I had another question.</p>
+<p>If the woman had written down that somebody broke the window and pulled her out of the van, and the government had written down that the encounter was consensual, which one would I have expected to come up with a video before I’d believe them?</p>
+<p><em>Reading the record · In the February opinion, see pages 6–10 for the lead and stop, 11–18 for identification and paperwork, and 37–39 for the grounds for arrest. The questions for the form are mine.</em></p>
+<nav class="jump" aria-label="Navigation after From Observation to Suspicion"><a href="#series">↑ Back to the beginning</a><a href="#part-04">Next · The Political Philosophy of the Contractor →</a></nav></div></article><article class="aum-part" id="part-04" aria-labelledby="part-04-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 04 / 08</span><h2 id="part-04-title">The Political Philosophy of the Contractor</h2><p class="aum-part-question">How do you tell when a belief becomes a decision in a piece of software?</p></div></header><div class="aum-prose"><p>If I came to a Wells County commissioners meeting and told everybody in the room that I no longer believed freedom and democracy were compatible, I’d imagine a few of you would have some questions for me.</p>
+<p>Now suppose I came back two weeks later and told you I’d been working on some software I thought the county ought to use.</p>
+<p>How many of you would remember what I said at the last meeting?</p>
+<p>I’d remember.</p>
+<p>As a matter of fact, I’d probably be sitting there aggravating somebody trying to get a copy of the agreement before they voted on it.</p>
+<p>But suppose you got ahold of the agreement, went through the whole thing, sat through a demonstration and found out the software I’d built would allow any resident of Wells County to look up every vote his elected representatives had taken, see what they’d agreed to spend and find out whether they’d done what they said they were going to do.</p>
+<p>What would you do with the information you had about me then?</p>
+<p>Would you still want to know what I meant two weeks ago?</p>
+<p>I would.</p>
+<p>I’d also like to know why a man who’d apparently lost that much faith in democracy went home and built something that might make it work a little better.</p>
+<h3>The sentence I went looking for</h3>
+<p>On April 13, 2009, Peter Thiel wrote <a href="https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/">an essay for Cato Unbound</a> that included this sentence.</p>
+<p>“I no longer believe that freedom and democracy are compatible.”</p>
+<p>There it is. He said it.</p>
+<p>Thiel is a co-founder of Palantir. In its <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm">2026 proxy statement</a>, the company identifies him as chairman of its board. Given the kind of work Palantir does for our government, I think the sentence deserves every bit of the attention it’s received.</p>
+<p>I’m considerably more interested in what he proposed to do about it.</p>
+<p>Thiel was writing about his frustration with libertarian politics. He singled out the expansion of public assistance and the extension of voting rights to women as developments that made him pessimistic about the electoral prospects of the kind of capitalism he favored.</p>
+<p>I’ve got a problem with the way he reasoned through that.</p>
+<p>If I go out and try to convince the people in my community that what I’m proposing is in their best interest, and a considerable portion of them disagree with me, I’ve learned something about the prospects of getting my proposal passed.</p>
+<p>What have I learned about their capacity to govern themselves?</p>
+<p>He came back to the subject in a response appended to the essay. He expressly opposed taking the vote away from any class of people. He also had very little confidence that voting was going to improve things. Among the grievances he raised were imprisonment for relatively mild drug use, torture by our own government and forcing the public to bail out financial institutions.</p>
+<p>Well, now we’ve got a conversation.</p>
+<p>How many times have I asked what business the government had making a criminal out of somebody in the first place?</p>
+<p>If enough of my neighbors get together and vote to do an injustice to one of the families down the road, I don’t believe we’ve made it just by getting a good turnout.</p>
+<p>In <a href="https://www.hoover.org/research/make-ticker-tape-parades-great-again-conversation-peter-thiel-0">a conversation at the Hoover Institution</a>, Thiel explored a related difficulty. At what point does widespread agreement give us reason to suspect that something has gone terribly wrong with the way agreement was obtained?</p>
+<p>I think that’s a perfectly legitimate question. I’d like to ask it of a room full of men who agree with Peter Thiel just as readily as I’d ask it of a crowd that despises him.</p>
+<h3>Where do you go to get away from politics?</h3>
+<p>Thiel’s 2009 answer was to look for places where people could build arrangements outside the political fights they kept losing. He considered the internet, settlements at sea and eventually outer space. He was particularly interested in how much difference one person building something could still make.</p>
+<p>I understand the appeal.</p>
+<p>I’ve spent a considerable amount of my own time building things because I got tired of waiting on somebody else to see the value in doing them. I don’t recall taking a vote in Bluffton to determine whether I ought to be allowed to sit down at my computer and do that.</p>
+<p>There’s a point along the way, though, where I think we ought to stop and reconsider who all is involved in my little exercise of freedom.</p>
+<p>I build a program to help me keep track of what my government is doing.</p>
+<p>My government hires me to help it keep track of what you’re doing.</p>
+<p>Same programmer. Same political beliefs. I might even use some of the same code.</p>
+<p><strong>Which one of us got to make a decision about participating the second time around?</strong></p>
+<p>I can defend Peter Thiel’s freedom to build something and still want to know what becomes of yours when the government buys it.</p>
+<h3>The other fellow who helped start the company</h3>
+<p>There’s a letter I wish everybody who’s read that sentence from Peter Thiel would read alongside it.</p>
+<p>In 2020, when Palantir was preparing to become a publicly traded company, Alex Karp, its co-founder and chief executive, <a href="https://www.sec.gov/Archives/edgar/data/1321655/000119312520258493/d904406d424b4.htm">wrote to prospective shareholders</a> about the difficulties involved in building software for surveillance and warfare.</p>
+<p>He asked whether, having turned so much of the work of building our software over to a relatively small group of engineers, we intended to turn some of our most consequential moral decisions over to them as well.</p>
+<p>His assessment of their qualifications is worth reading.</p>
+<p>“But they do not know more about how society should be organized or what justice requires.”</p>
+<p>I could’ve used that sentence in the first three articles.</p>
+<p>By the time Karp gets to the end of his letter, he’s arguing that the survival of democratic government may depend on our institutions having the right technology.</p>
+<p>So I’ve got one founder looking to technology for a way out of a political process he’d lost faith in. I’ve got another telling investors that technology may help preserve democratic government.</p>
+<p>Eleven years separate those statements. The men were addressing different audiences and answering different questions. I can’t tell you from those two documents what either one said to the other across a conference table.</p>
+<p>What I can tell you is that I’d have to leave a considerable amount of Alex Karp out of this article to make him fit neatly inside a sentence Peter Thiel wrote in 2009.</p>
+<p>And then Karp gave me a question of my own.</p>
+<p>In the <a href="https://www.everand.com/book/821364238/The-Technological-Republic-Hard-Power-Soft-Belief-and-the-Future-of-the-West">preface to <em>The Technological Republic</em></a>, Karp and his co-author, Nicholas Zamiska, argue that the engineering community has a duty to help defend the country and participate in defining what we stand for as a nation.</p>
+<p>I’d like them to participate. I’m participating right now. I work as a loader. I’d have a pretty difficult time explaining why a man who writes software for a living ought to keep his opinions to himself.</p>
+<p>I’m interested in what happens when the public is still debating a question and one of the participants goes back to work Monday morning with the ability to put his answer into operation.</p>
+<h3>Can we find a decision they actually made?</h3>
+<p>Yes.</p>
+<p>In its <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm">quarterly filing for September 2026</a>, Palantir tells investors that its leadership considers doing business with the Chinese Communist Party inconsistent with the company’s mission and culture. It says it won’t entertain those sales opportunities. It also describes its decision against hosting its platforms in China and restrictions on access there, citing intellectual property, civil liberties and data security.</p>
+<p>The company warns investors that those choices could cost it business.</p>
+<p>That’s about as straightforward an example as I could ask for. Here’s what the people running the company say they believe. Here’s an opportunity they say they’ll turn down on account of it. Here’s what they tell the people who own stock in the company it could cost them.</p>
+<p>I respect a man’s willingness to forgo money over something he believes.</p>
+<p>I’d also like to know what he’d be willing to turn down here.</p>
+<p>Suppose an American agency asks for a capability that concerns the people at Palantir. Who can refuse the work? If the company agrees to build it subject to certain protections, who can remove those protections later? Would the public body that approved the purchase have to meet again?</p>
+<p>We can ask those questions of a contractor whose political judgments we agree with. In fact, that’s probably the best time to get the answers written down.</p>
+<h3>What does a political belief look like in a piece of software?</h3>
+<p>Let me use one of my own.</p>
+<p>In some of the software I’ve been working on, I want the system to be able to read a message and prepare a response for me to consider. I want to retain the decision about whether that response goes out under my name.</p>
+<p>I can write you a twenty-page explanation of why I believe that distinction matters.</p>
+<p>Or you can sit down beside me, let the system finish writing and watch what happens when I get up and walk away.</p>
+<p>Does the message go out?</p>
+<p>There’s quite a bit of what I believe in the answer to that question.</p>
+<p>So I went looking for places where somebody could sit down beside Palantir and ask a question like that.</p>
+<p>The company publishes <a href="https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview">an explanation of how it approaches privacy and civil liberties in Foundry</a>. It describes its work with the people responsible for deciding how an organization ought to use information. Its <a href="https://www.palantir.com/docs/foundry/approvals/overview">documentation for reviewing requests</a> describes a reviewer being able to reject a request or send it back for changes and further justification.</p>
+<p>Read a little further. If the request is still open, an eligible reviewer can go back to a rejected task and approve it. If the reviewer rejects and closes the request, that request can’t be reopened.</p>
+<p>I can think of a perfectly good reason to send a man back for more information and approve his request when he brings it in. But if I’m told a request was denied, I’d like to know which button somebody pushed.</p>
+<p>Was the request closed? If the answer changed, who changed it and why? And could the fellow get to the information through a group he already belonged to without ever making a request?</p>
+<p>For an example of who gets to decide, I went looking outside the company’s own instructions. On page 21 of its <a href="https://www.england.nhs.uk/london/wp-content/uploads/2024/08/PRN01442ii-overarching-dpia-for-the-federated-data-platform.pdf#page=21">assessment of the Federated Data Platform</a>, NHS England describes access tied to a person’s role and the purpose for which information is being used. The participating health organization retains responsibility for approving access and can examine when, how and why approval was given.</p>
+<p>That’s a more useful answer than I had when I started. I know whose door I’d go knock on to ask for an accounting of an approval.</p>
+<p>I’d still want to see a sample of the decisions before I told you how well it worked. And I certainly wouldn’t take a document about health care in England and use it to assure you of what happened in an immigration office in Oregon.</p>
+<h3>Who wrote “consensual”?</h3>
+<p>In <a href="https://law.justia.com/cases/federal/district-courts/oregon/ordce/6%3A2025cv02011/190035/88/">the case we examined in Part 3</a>, a supervisor who arrived after the stop prepared an account that described the encounter as consensual. The court heard testimony about how the account was assembled and how the same narrative was used for multiple people.</p>
+<p>I haven’t found a record that Peter Thiel chose that language. I haven’t found one that Alex Karp did. I haven’t even established that the field where somebody entered those words was part of a Palantir product.</p>
+<p>If I took Thiel’s essay, put it beside a photograph of that broken window and let you walk away believing I’d established how one produced the other, what would I have done?</p>
+<p>At <strong>A</strong>, a man sat down and wrote what he believed.</p>
+<p>At <strong>B</strong>, I selected one sentence, decided what to put beside it and determined how much of the intervening years I felt like explaining to you.</p>
+<p>At <strong>C</strong>, you came away with an understanding of what that man was responsible for.</p>
+<p>I’m the intermediary in that arrangement.</p>
+<p>It would be awfully convenient for me to spend an entire series explaining how much influence comes with occupying that position and then claim I was just passing along information.</p>
+<h3>Who gets to ask for an accounting?</h3>
+<p>There’s one more public record I think belongs here.</p>
+<p>Palantir’s quarterly filing identifies three founders in its discussion of concentrated voting power. Stephen Cohen belongs in that discussion alongside Karp and Thiel. Under specified conditions, the company’s special class of founder stock works with other covered holdings to give them control of up to 49.999999 percent of the voting power on the matters described in the filing. The calculation varies with the vote.</p>
+<p>There’s a reason to pay attention to what those men believe. There’s also a limit to what I can tell you about a particular vote from the power they had to influence it.</p>
+<p>In 2026, shareholders had an opportunity to vote on <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm">two proposals concerning independent review and human rights</a>. One sought an independent report on how the company checks whether customers’ use of its defense-related work contributes to human rights harms. The other asked for a report on the actual and potential human rights consequences of the use of its products and services, allowing proprietary information to be left out.</p>
+<p>The board opposed both. Among its objections, Palantir argued that obligations to protect customers’ information and restrictions on disclosure would limit what an outside party could examine and what the company could meaningfully report.</p>
+<p>Neither proposal asked for anybody’s personal file. To see why the distinction matters, go back to the example of the English health service. I think there’s a good argument for keeping my medical records out of a report prepared for a bunch of stockholders.</p>
+<p>I’m less certain why you’d need to know anything about my medical condition to find out how many requests to see patient records were denied, how many improper searches an audit uncovered or what somebody did about them.</p>
+<p>Whether those particular figures can safely be released in a given setting is a question I’d expect the responsible agency to answer. I’d be perfectly willing to hear the reasons for withholding one of them. I’d like to hear the reasons one at a time.</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000033/pltr-20260603.htm">Both proposals failed at the June 3 annual meeting</a>. The totals tell us the outcome. I can’t tell you from those totals how any particular founder voted.</p>
+<p>Now suppose both proposals had passed.</p>
+<p>Would that have settled your concerns about how your government was using the software?</p>
+<p>It wouldn’t have settled mine.</p>
+<p>I don’t own a vote in that meeting by virtue of being an American citizen. I shouldn’t have to acquire one to get an accounting of what an agency of my own government has done in my name.</p>
+<h3>Back to the commissioners meeting</h3>
+<p>I’ve been thinking about that fellow I asked you to imagine at the beginning of this article. The one who built something that allowed you to go back through every vote your commissioners had taken.</p>
+<p>There’s a vote I’d like you to look up.</p>
+<p>The one where they hired him.</p>
+<p>Did they vote on what information he could get to? Did they decide what he could do with it? If somebody comes along next year and asks him to add a feature that changes the purpose of the whole arrangement, where would you go to find out who said yes?</p>
+<p>Because I can quite easily imagine sitting in the audience, hearing a motion to approve an expenditure, watching three hands go up and going home with a perfectly accurate record of how much money we agreed to spend.</p>
+<p>Then six months later I find out what the software can do. I go back and ask when we agreed to let anybody do that.</p>
+<p>And somebody hands me a copy of the very vote I sat there and watched.</p>
+<p><strong>How much authority did we give away in a meeting where the only question anybody remembers being asked was how much it was going to cost?</strong></p>
+<nav class="jump" aria-label="Navigation after The Political Philosophy of the Contractor"><a href="#series">↑ Back to the beginning</a><a href="#part-05">Next · The Architecture of Consent →</a></nav></div></article><article class="aum-part" id="part-05" aria-labelledby="part-05-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 05 / 08</span><h2 id="part-05-title">The Architecture of Consent</h2><p class="aum-part-question">What did the vote authorize somebody to do?</p></div></header><div class="aum-prose"><p>I think I could get a pretty good argument going here in Wells County over whether we ought to spend a million dollars on cameras.</p>
+<p>I’m curious how many people I could get to show up at the same meeting if the only thing on the agenda was whether another department ought to be able to search the cameras we already have.</p>
+<p>Especially if it wasn’t going to cost us anything.</p>
+<p>Now suppose you showed up for the first meeting. You spoke in favor of the cameras. You had a pretty good reason for wanting them, too. Somebody had stolen your truck out of your driveway and you figured if there was a way to help the sheriff find it, you’d just as soon he had it.</p>
+<p>Six months later you find out about the second meeting.</p>
+<p>You go down there and tell them you’ve got some concerns about who all is going to be able to look up where you’ve been.</p>
+<p>And somebody who remembers you from the first meeting says, “I thought you were for the cameras.”</p>
+<p>Well, which one of those two positions would you have to give up to be consistent?</p>
+<p>I made up both meetings. I’d like you to keep the second one in mind while we go through some real ones.</p>
+<h3>What did we say yes to?</h3>
+<p>At the end of the last article I asked how much authority we might give away at a meeting where the only question anybody remembered being asked was how much something was going to cost.</p>
+<p>I went looking for a place where I could actually go back through the record and separate those decisions. I wanted the proposal, the money, the agreement, the instructions given to the people using the equipment and, if I could find it, some account of what they did with it afterward.</p>
+<p>I ended up in Oakland, California.</p>
+<p>Before anybody gets too excited about me bringing California politics to Indiana, there’s something I appreciate about the way they handled this particular question.</p>
+<p>They left enough of a record for a fellow in Bluffton to sit down and disagree with them in considerable detail.</p>
+<p>I think we ought to be able to expect at least that much of one another here at home.</p>
+<h3>The meeting before the meeting</h3>
+<p>On May 15, 2018, the Oakland City Council <a href="https://www.oaklandca.gov/Government/Codes-Ordinances/PAC-Surveillance-Technology-Ordinance">approved an ordinance</a> establishing a public process for reviewing surveillance technology. Five years later, when the police department wanted to revise its license plate reader policy, there was already a place on the calendar where somebody could ask what they intended to do with the information.</p>
+<p>Oakland still has the <a href="https://www.oaklandca.gov/Public-Meetings/Privacy-Advisory-Commission/2023/10-05-23-PAC">October 5, 2023, meeting notice</a> for its Privacy Advisory Commission. In the <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2023/privacy-advisory-commission-agenda-packet-for-11-2-23.pdf#page=8">minutes included in the following month’s packet</a>, under item 4, there’s a discussion about how long the police ought to keep a record of where a vehicle had been seen.</p>
+<p>The change they described was from six months to thirty days.</p>
+<p>Think about what you could piece together about somebody with six months of observations that you might have considerable difficulty establishing with thirty days. Then think about a family trying to find somebody who’s been missing for thirty-one.</p>
+<p>I can see a reason to argue over the length of time. I can also see why we’d want a way to preserve information connected to a particular investigation without keeping everybody else’s indefinitely.</p>
+<p>Somebody had to make that distinction. There isn’t a camera in the world that can look at a license plate and tell you how many days a free people ought to allow their government to remember where they saw it.</p>
+<p>The minutes record public comment. A commissioner asked about access through wider networks. A representative of Flock answered questions. The commission recommended a policy.</p>
+<p>Twelve days later, the council voted.</p>
+<h3>How many decisions fit inside one resolution?</h3>
+<p>On October 17, 2023, Oakland adopted <a href="https://www.oaklandca.gov/files/assets/city/v/1/boards-amp-commissions/documents/pac/89952-cms.pdf#page=1">Resolution 89952</a>.</p>
+<p>If all I told you was that the council authorized a three-year agreement with Flock for up to $2,877,500, I could put a link underneath that sentence, send you to the resolution and you’d find the figure right there.</p>
+<p>You’d also find that the council authorized the city administrator to accept and appropriate $1.2 million in state loan funding. It approved a revised use policy. It waived certain competitive purchasing requirements. It made a finding that the benefits outweighed the costs and that a less expensive or less intrusive alternative wouldn’t be as effective.</p>
+<p>I’d like to hear the discussion on that last one all by itself.</p>
+<p>Which alternatives did we look at? What did we ask them to accomplish? How did we measure the difference?</p>
+<p>And then there’s a provision toward the end of the resolution that I suspect I’d have read right past a few years ago.</p>
+<p>The administrator or a designee could handle negotiations, extensions and related business consistent with the purposes of the resolution without coming back to the council, with an exception for increasing the dollar amount.</p>
+<p>I understand why you’d do that. I don’t want to sit through another public meeting every time somebody needs to work out an installation date.</p>
+<p>But now the word I’m interested in is <em>purposes</em>.</p>
+<p>If the price goes up, I can put two figures beside each other and show you the difference. If the purpose changes, somebody has to remember what we agreed the purpose was in the first place.</p>
+<h3>The state changed the arrangement</h3>
+<p>The next part is why I’m glad I kept looking after I found the vote.</p>
+<p>The <a href="https://oakland.legistar.com/ViewReport.ashx?G=undefined&amp;GID=134&amp;GUID=8CF55E16-43ED-4393-B28D-0879D4552CF9&amp;ID=6773048&amp;M=R&amp;N=Master&amp;Title=Legislation+Details#page=1">July 2024 council file</a> describes a different arrangement. This time the California Highway Patrol had the contract with Flock. Oakland would reimburse the state and get access to the system.</p>
+<p><a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2024/privacy-advisory-commission-agenda-packet-for-7-9-2024.pdf">The July 9 advisory packet</a> laid out the proposed arrangements. On July 16, the council approved the revised plan in Resolution 90357.</p>
+<p>The new authorization allowed up to $993,800 to reimburse the highway patrol. That included $23,200 for repairs. The city administrator also had authority to enter into an agreement with Flock covering installation and access.</p>
+<p>If you’re keeping a running total, hold on a minute. We’ve got an earlier financing plan, a contract limit and a later reimbursement authorization. Adding all three together won’t tell you what Oakland paid. I’d want the payment records for that.</p>
+<p>Here’s the part I’d have come to the second meeting for.</p>
+<p>The council authorized an agreement allowing the Oakland Police Department and the California Highway Patrol to share license plate reader data with one another for ongoing criminal or administrative investigations.</p>
+<p>There’s the question about the other department.</p>
+<p>And in this instance I can show you where the elected representatives addressed it. Whatever I think about their answer, I owe them that acknowledgment.</p>
+<h3>Somebody wrote down how to get out</h3>
+<p>Section III of the <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2024/privacy-advisory-commission-agenda-packet-for-7-9-2024.pdf#page=25">proposed agreement in the July packet</a> calls for the two agencies to review the objectives of the arrangement and the need to continue it every twelve months.</p>
+<p>Either agency could withdraw by giving written notice, ordinarily at least thirty days in advance. An emergency or legal obligation could allow immediate cancellation.</p>
+<p>I’d want the signed copy and any subsequent amendments before I put a particular deadline on somebody’s calendar. I’d also want to know what happens to information the other agency has already received. Ending an agreement to share information and retrieving everything you’ve shared are two considerably different undertakings.</p>
+<p>But there’s something else in there I’d like you to notice.</p>
+<p><em>Either agency</em> can withdraw.</p>
+<p>Where does a resident go if he thinks one of them ought to?</p>
+<p>Oakland’s <a href="https://library.municode.com/ca/oakland/codes/code_of_ordinances?nodeId=TIT9PUPEMOWE_CH9.64REACUSSUTE">municipal code, section 9.64.040</a>, calls for an annual report and review. The advisory commission can recommend that use continue, that the policy change or that use cease. The matter goes back to the council.</p>
+<p>That gives a resident somewhere to take an objection and somebody to hold responsible for the answer. It also gives him a reason to keep an eye on the calendar after the equipment’s been installed.</p>
+<p>I’d like to know whether the two agencies’ annual review and the public’s annual review take place in an order that allows one to influence the other.</p>
+<h3>What did we get for our trouble?</h3>
+<p>The <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2024/privacy-advisory-commission-agenda-packet-for-7-9-2024.pdf#page=16">policy in that July packet</a> distinguishes an alert on a vehicle in front of an officer from a search through records of vehicles seen in the past.</p>
+<p>For an alert, it describes checking the plate and the identifying characteristics of the vehicle. For historical searches, it lists permitted purposes, including locating missing people and investigating certain crimes. It sets a threshold of reasonable suspicion or greater. It also provides for ordinary deletion after thirty days with exceptions, including active criminal investigations and searches for missing or at-risk people.</p>
+<p>In an <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2025/09-04-25-privacy-advisory-commission-agenda-packet.pdf#page=24">annual report dated April 24, 2025</a>, Oakland police said installation began in July 2024 and searches began in August as training got underway. The department described how officers could search a location to try to identify a vehicle connected to a crime even when nobody had supplied a plate number.</p>
+<p>Then I got to the audit.</p>
+<p>The department drew 400 records, set aside a test search and one record it couldn’t extract, and <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2025/09-04-25-privacy-advisory-commission-agenda-packet.pdf#page=31">reviewed the remaining 398</a>. Police reported that 99 percent included a report or incident number and 97 percent gave the type of crime. They sent reminders about incomplete entries. All 25 users in a separate training check drawn from that group had completed training.</p>
+<p>Good. I’d much rather have those figures than somebody’s assurance that everybody knows what they’re supposed to be doing.</p>
+<p>Now let me give you a hypothetical.</p>
+<p>Somebody breaks into my garage. The officer investigating it has a perfectly legitimate report number. He enters that number, puts down burglary and searches for a vehicle he has good reason to believe was involved.</p>
+<p>Tomorrow he uses the same number, puts down burglary and looks up his ex-wife’s car out of curiosity.</p>
+<p>Which of those two entries is missing a report number?</p>
+<p>Which one is missing the type of crime?</p>
+<p>That’s the difference between asking whether an officer gave a reason and asking whether the reason he gave had anything to do with the person he looked up.</p>
+<p>I have no evidence that either search in my example took place. I’m asking what the two percentages in the report are capable of telling us. There’s no more justification for calling every incomplete entry an abuse than there is for calling every complete entry a legitimate search.</p>
+<p>If I were sitting on that commission, I’d ask for one more sample. Have somebody who’s authorized to see the case files pull the underlying reports and explain how often they could establish a connection between the investigation and the search.</p>
+<p>I don’t need the victim’s name or the officer’s ex-wife’s license plate to hear the answer.</p>
+<p>Oakland took up <a href="https://oakland.legistar.com/LegislationDetail.aspx?GUID=BC9ADFD5-2714-4303-BEA4-70DF1AD489D1&amp;ID=7778357">another camera agreement in December 2025</a> and adopted it with amendments. I’m following the earlier decisions through their first reported audit here. Anybody evaluating the program today ought to start with the latest signed terms and check what changed.</p>
+<h3>I owe Palantir the same arithmetic</h3>
+<p>It’s easy to see how somebody could walk away with the wrong figure in Oakland. Now consider how often you’ve heard that the Army gave Palantir ten billion dollars.</p>
+<p>On July 31, 2025, <a href="https://www.army.mil/article/287506/">the Army announced</a> that it was consolidating 75 contracts under an agreement allowing purchases over as many as ten years. Ten billion dollars was the upper limit.</p>
+<p>I wanted to know what happened underneath that number.</p>
+<p>According to public contract trackers, one <a href="https://www.highergov.com/contract/W519TC25D0039-W519TC26F0012/">Army Vantage order</a> shows about $145 million obligated. A <a href="https://govtribe.com/award/federal-contract-award/delivery-order-w519tc25d0039-w56kgy26fa012">different order</a> shows a potential value of nearly $271 million if all its options are exercised. Look at the <a href="https://fedops.com/contract-actions/CONT_AWD_W56KGY26FA012_9700_W519TC25D0039_9700">transactions for September 2026</a> on that second order and you’ll find about $15.16 million obligated on September 2 and another $2.5 million on September 23.</p>
+<p>That’s roughly $17.66 million committed in those two actions. <a href="https://www.usaspending.gov/federal-spending-guide">The government distinguishes an obligation from an outlay</a>. If I want to tell you how much money actually went out the door, I’ve still got work to do.</p>
+<p>I also found <a href="https://govaward.opennash.com/vehicles/W519TC25D0039/">OpenNash</a> and <a href="https://www.highergov.com/idv/W519TC25D0039/">HigherGov</a> reporting substantially different totals for the overall agreement. I couldn’t reconcile their reporting periods and which transactions each included. I’m leaving the running total open.</p>
+<p>Somebody may be wondering why I’m spending so much time making sure I don’t overstate a figure for a company I’ve spent five articles questioning.</p>
+<p>Because if I tell you they’ve already spent the whole ten billion dollars, what reason have I given you to ask what they intend to order next?</p>
+<p>That may be the decision you’ve still got time to influence.</p>
+<h3>Where I fit in</h3>
+<p>I keep coming back to those words in the <a href="https://www.archives.gov/founding-docs/declaration-transcript">Declaration of Independence</a> about governments deriving “their just powers from the consent of the governed.”</p>
+<p>I don’t understand that to mean I get a personal veto over everything the people of Wells County decide to do. I’ve been on the losing end of enough disagreements to know how inconvenient it would be for everybody else if I did.</p>
+<p>I do think we ought to be able to follow what becomes of a request we make of our representatives.</p>
+<p>At <strong>A</strong>, I tell you somebody stole my truck and I’d like some help finding it.</p>
+<p>At <strong>B</strong>, somebody translates that request into a proposal, a funding arrangement, a contract and a set of instructions about who can look up what.</p>
+<p>At <strong>C</strong>, an officer in another jurisdiction may be able to search a record of where my neighbor’s truck was last Tuesday.</p>
+<p>There may be a good reason for every step along the way. I’d like to see where we considered my neighbor.</p>
+<p>He didn’t come to the first meeting. His truck was sitting right where he left it.</p>
+<p>By the time he finds out he had an interest in the discussion, we may be telling him he should’ve been there if he had something to say.</p>
+<p>I’ve worked twelve-hour shifts. I know what a man has to rearrange sometimes to get to a meeting. Before I criticize him for staying home, I’d like to be able to hand him the agenda we published and ask him to show me where he was supposed to recognize that we were going to be discussing him.</p>
+<h3>The question I’d put on the agenda</h3>
+<p>If I could add one line to every proposal of this kind that comes before a public body, I think I’d start here.</p>
+<p><strong>What will somebody be able to do to, for or with another human being after we vote tonight that they couldn’t do yesterday?</strong></p>
+<p>Give the fellow whose truck was stolen a chance to explain why he needs the help. Give his neighbor a chance to ask where the help ends. Put the answer in writing while both of them are still in the room.</p>
+<p>And if we find out a year later that somebody went beyond what we agreed to, I’d like to know who’s responsible for going back to that neighbor.</p>
+<p>Suppose everybody agrees with him. We cancel the contract and take every camera in the county down tomorrow morning.</p>
+<p>What did we do for the man we were wrong about yesterday?</p>
+<nav class="jump" aria-label="Navigation after The Architecture of Consent"><a href="#series">↑ Back to the beginning</a><a href="#part-06">Next · The Right to Correction →</a></nav></div></article><article class="aum-part" id="part-06" aria-labelledby="part-06-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 06 / 08</span><h2 id="part-06-title">The Right to Correction</h2><p class="aum-part-question">Who goes back to the man we were wrong about yesterday?</p></div></header><div class="aum-prose"><p>I’d like to know how fast a man can get himself unarrested.</p>
+<p>I know how ridiculous that sounds. Try coming up with a better word. I had a much easier time of it as long as I was talking about the paperwork.</p>
+<p>We can amend it. We can withdraw it. We can correct it. We can put something else in the file explaining what happened.</p>
+<p>What’s the word for what we do with the man?</p>
+<p>At the end of the last article I asked what we’d accomplished for the person we were wrong about yesterday if we took every camera in the county down today.</p>
+<p>I went looking for an instance where I could follow a correction all the way back to the officer who acted on the wrong information.</p>
+<p>I found one where it got there in about the time some of us get for a break at work.</p>
+<h3>The fellow who went to get something out of his truck</h3>
+<p>On July 7, 2004, a man named Bennie Dean Herring went to the Coffee County Sheriff’s Department in Alabama to get something out of his impounded truck.</p>
+<p>According to <a href="https://www.law.cornell.edu/supct/html/07-513.ZO.html">the United States Supreme Court’s account</a>, an investigator who knew of Herring asked the warrant clerk to see if there was anything outstanding on him.</p>
+<p>She checked. Nothing in Coffee County.</p>
+<p>He asked her to check with the next county over.</p>
+<p>The clerk in Dale County looked him up on her computer. It showed an active warrant for failing to appear on a felony charge. She relayed that information to Coffee County. The clerk there passed it along to the investigator and asked Dale County to fax her a copy of the warrant to confirm it.</p>
+<p>I’m glad she asked for the copy.</p>
+<p>When the woman in Dale County went to get it, she couldn’t find it. She called the court clerk.</p>
+<p><strong>The court had recalled the warrant five months earlier.</strong></p>
+<p>Ordinarily, somebody from the court clerk’s office or the judge’s chambers would call the warrant clerk. She’d update the sheriff’s database and dispose of the paper copy. Somewhere along the way, the recall failed to make it into the computer. The opinion doesn’t tell us whose hand it stopped in.</p>
+<p>Once she found out, the Dale County warrant clerk immediately called Coffee County. The warrant clerk there got on the radio.</p>
+<p>The Supreme Court puts the whole exchange at ten to fifteen minutes.</p>
+<p>They’d already arrested him a few hundred yards from the sheriff’s office.</p>
+<h3>I left something out</h3>
+<p>When they searched him, they found methamphetamine in his pocket. They found a pistol in his vehicle. He had a felony conviction that prohibited him from possessing it.</p>
+<p>I’d like you to pay attention to whether finding that out changed how you felt about the first part of the story.</p>
+<p>It changed how I expected some people to respond to it. It also gave me a question I think I’m going to be asking for a long time.</p>
+<p>Suppose they’d turned both his pockets inside out, gone through the vehicle he was driving and come up with absolutely nothing.</p>
+<p><strong>How far do you suppose the story would’ve made it out of Coffee County?</strong></p>
+<p>The reason I can sit here in Indiana and tell you what happened between those two clerks is that the government found something it wanted to use against him and he went to court to keep it out.</p>
+<p>A man they found nothing on could have just as much interest in finding out how he came to be arrested. He’d have considerably less use for a hearing on whether the government could introduce the contents of his empty pockets into evidence.</p>
+<p>Where would we go to count those men?</p>
+<h3>What the Supreme Court decided</h3>
+<p>Herring argued that the evidence obtained as a result of the arrest ought to be excluded from his criminal case.</p>
+<p>In January 2009, the Supreme Court <a href="https://tile.loc.gov/storage-services/service/ll/usrep/usrep555/usrep555135/usrep555135.pdf">ruled against him</a>. The majority proceeded on the assumption that a Fourth Amendment violation had occurred and addressed what to do about the evidence. It treated the failure to update the record as isolated negligence sufficiently removed from the arrest. In those circumstances, the majority concluded that whatever future mistakes might be prevented by excluding the evidence didn’t justify the cost of doing so.</p>
+<p>The Court left room for a different result where the conduct was reckless or the errors recurring or systemic.</p>
+<p>Justice Ruth Bader Ginsburg, in dissent, was considerably less willing to discount what a different ruling might do to encourage better recordkeeping. She pointed out that the record before the Court showed no routine check of the database for accuracy.</p>
+<p>That’s where I’d like to sit down with the people who agreed with the majority.</p>
+<p>How would you go about establishing that a mistake was recurring if the ordinary course of business gave you very little reason to go back and look for it?</p>
+<p>I’m asking that as somebody who’s spent quite a bit of time working around machinery.</p>
+<p>If I tell you we’ve only caught one bad part in five months, you’re probably going to want to know how many parts I checked.</p>
+<p>If I tell you I checked one because a customer called and asked me to go get it, how much confidence have I given you in the rest of the shipment?</p>
+<p>I don’t know how many other mistakes were in that county’s records. I don’t have to assume there was a second one to see the difficulty in establishing there wasn’t.</p>
+<h3>Somebody in Indiana had an answer to part of that question</h3>
+<p>I found a one-page <a href="https://www.in.gov/isp/files/Validation-of-All-Active-Warrants.pdf">Indiana State Police procedure called <em>Validation of All Active Warrants</em></a>, effective September 5, 2018.</p>
+<p>It tells the districts to check the warrants they maintain every thirty days. The district investigative commander is to contact the issuing court, record when the check was made and whom they spoke with, and see to it that an inactive wanted entry comes out of the state and national systems. The procedure also assigns responsibility for updating the case.</p>
+<p>That’s an awfully interesting little piece of paper to me.</p>
+<p>The woman in Dale County called the court when she couldn’t find the warrant. Under the procedure I just described, somebody has the responsibility to call the court even if nobody has come looking for the warrant.</p>
+<p>Think about the difference that makes to the fellow driving down the road.</p>
+<p>In one arrangement, a question about him caused somebody to check the government’s work. In the other, the government has a standing responsibility to check its own work while he goes on about his business.</p>
+<p>I’m describing the instructions I found for Indiana State Police districts. I haven’t established how often the Wells County Sheriff’s Office performs the same check. And I’d still want to know what happens the day a court recalls a warrant. Thirty days is an awfully long time to wait for the next routine check if the first message gets lost this afternoon.</p>
+<h3>Two words I wouldn’t want to overlook</h3>
+<p>I went looking for what an individual in Indiana could do about a mistake in his own criminal history. That’s a separate record from an active warrant. Fixing one doesn’t establish what happened to the other.</p>
+<p><a href="https://openindianalaw.org/code/10-13-3-31">Indiana law</a> gives a person a way to obtain and challenge his criminal history data. The <a href="https://secure.in.gov/isp/criminal-history-services/challenge-my-record">Indiana State Police</a> explain how to get a fingerprint-based review and whom to contact when the information is wrong.</p>
+<p>Then I came across two words in the <a href="https://www.law.cornell.edu/regulations/indiana/240-IAC-6-1.1-5">administrative rule governing review of the state’s central records</a>.</p>
+<p>“Upon request.”</p>
+<p>If the department’s audit turns up an error or omission, the rule directs the department to make the appropriate changes. It also provides, upon request, for notice of those changes to reach the people involved and other departments that previously received the information, including departments in other jurisdictions.</p>
+<p>You can also request a list of the noncriminal justice agencies that received it.</p>
+<p>I’m going to tell you right now, if I called somebody about a mistake on my record and they called me back a week later and said, “Brendon, we found it. You were right. We fixed it,” there’s a pretty good chance I’d have thanked them and hung up the phone.</p>
+<p>How many of us would think to ask who’d already received it? That list of noncriminal justice agencies would give me a place to start. I’d still have questions about the police departments.</p>
+<p>There’s another provision worth keeping beside that one. When the review process ends in an order to change the record, <a href="https://www.law.cornell.edu/regulations/indiana/240-IAC-6-1.1-7">the rule concerning those orders</a> requires the department to promptly send the terms to criminal justice agencies in Indiana that previously received the information.</p>
+<p>The same rule treats a challenged record as valid while the challenge is pending unless the committee or a court determines otherwise.</p>
+<p>I understand the difficulty of letting anybody make a record disappear simply by disputing it. I’d like to know what the next person who looks him up gets told in the meantime.</p>
+<p>Can he see that the entry is being challenged?</p>
+<p>Can he see that the courthouse has already supplied a document that contradicts it?</p>
+<p>Or is the only person who knows there’s a problem the one we’re asking to prove it?</p>
+<h3>What day did you need the job?</h3>
+<p>Suppose I apply for a job on Monday. On Wednesday the employer gets a report from a background screening company. It shows a charge against somebody else under my name.</p>
+<p>The company needs somebody to start the following Monday.</p>
+<p>That’s a hypothetical. The calendars involved in getting it straightened out are real.</p>
+<p>For an ordinary employment check covered by the Fair Credit Reporting Act, <a href="https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights">the Federal Trade Commission explains</a> that before an employer makes an unfavorable decision based on the report, I’m supposed to get a copy and a summary of my rights.</p>
+<p>That gives me a chance to say, “You’ve got the wrong man.”</p>
+<p>Under <a href="https://www.law.cornell.edu/uscode/text/15/1681i">the federal dispute procedure</a>, the screening company generally has thirty days from receipt to reinvestigate. If I supply relevant information during those thirty days, the company can sometimes take up to fifteen more. That extension doesn’t apply if it’s already found the entry inaccurate, incomplete or unverifiable during the original period.</p>
+<p>They may get it straightened out that same afternoon. I hope they do.</p>
+<p>Suppose it takes three weeks to correct the report. By then the employer may have another fellow two weeks into his training.</p>
+<p>Whose job am I going to go down there and ask for?</p>
+<p>He didn’t do anything to me. He probably needed the work too.</p>
+<p>That’s one of the difficulties I have with waiting until after a decision to get serious about the accuracy of the information we used to make it. We can get ourselves into a position where the most obvious way to give one man back what he lost is to take it away from another man who had absolutely nothing to do with it.</p>
+<p>And somewhere in the records of the company that made the mistake, my dispute can quite accurately be listed as resolved.</p>
+<h3>The return trip</h3>
+<p>I’ve been using <strong>A → B → C</strong> throughout this series to describe what can happen between an event and the person asked to make a judgment about it.</p>
+<p>Go back to Alabama.</p>
+<p>At <strong>A</strong>, the court recalled the warrant.</p>
+<p>At <strong>B</strong>, the sheriff’s computer continued to represent it as active.</p>
+<p>At <strong>C</strong>, an investigator acted on the answer he received.</p>
+<p>There’s something easy to miss if we draw those three letters and leave them there.</p>
+<p>The court had already done the very thing a man might have been told to go back to court and get done.</p>
+<p>How many times do we send somebody back to A because we haven’t figured out what happened between A and B?</p>
+<p>And once we get B straightened out, how often do we bother to go all the way back to C?</p>
+<p>In Herring’s case, somebody did get on the radio. The corrected information reached the investigator. The trouble was that by then the arrest had produced an entirely new set of facts. Correcting the warrant information didn’t make the gun and drugs disappear. The next decision belonged to somebody else.</p>
+<p>That’s why I think the right to correction ought to include an accounting of what happened while we were wrong.</p>
+<h3>What I’d like to be able to ask for</h3>
+<p>If an agency of my government determines that it circulated materially incorrect information about me, I’d like it to be able to give me four answers in writing, subject to legitimate limits on what it can disclose.</p>
+<p>What did you change?</p>
+<p>Who received the original?</p>
+<p>Which of them have confirmed they corrected their copy?</p>
+<p>Who has the authority to reconsider what was done to me while the information was wrong?</p>
+<p>That’s a standard I’m proposing. The procedures I found answer different portions of it. I haven’t found a single process that guarantees all four answers across a courthouse, a sheriff’s office, a federal database and a private employer.</p>
+<p>I put together <a href="#resident-guide">a separate guide</a> for people here in Wells County because it seemed a little ridiculous to spend this much time talking about the burden of finding the right office and then leave everybody to look up the phone numbers themselves.</p>
+<p>There’s one more question I’d like to leave with the people responsible for building these systems.</p>
+<p>If a clerk can get on the radio and reach an investigator a few hundred yards down the road, what kept the court’s decision from reaching the woman sitting in the next county’s warrant office?</p>
+<p>I’m grateful those two women could get the answer back to him in ten or fifteen minutes. I’d like an accounting of the five months.</p>
+<nav class="jump" aria-label="Navigation after The Right to Correction"><a href="#series">↑ Back to the beginning</a><a href="#part-07">Next · From Wells County to Washington →</a></nav></div></article><article class="aum-part" id="part-07" aria-labelledby="part-07-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 07 / 08</span><h2 id="part-07-title">From Wells County to Washington</h2><p class="aum-part-question">What can we establish from a picture of a license plate?</p></div></header><div class="aum-prose"><p>I’ve got two white vans I’d like to talk to you about.</p>
+<p>In one instance, a little girl from Zanesville was missing. Police were looking for a white Dodge Caravan. In the other, a woman was riding to work with her son and her nephew in Oregon.</p>
+<p>If you’ve been following this series, you already know quite a bit about the second van.</p>
+<p>If you’ve been following my aggravation with the way we’ve handled the Flock cameras here in Wells County, you might be wondering why in the world I’d want to bring up the first one.</p>
+<p>I’ve got children.</p>
+<p>How long do you suppose I’d want a deputy to sit on a piece of information that might help him find one of them?</p>
+<p>I think I owe the people who’ve been trying to explain the value of these cameras to me a little better than to leave their strongest argument out of an article I’m writing about them.</p>
+<p>So let’s start in Zanesville.</p>
+<h3>What the sheriff actually said</h3>
+<p>In <a href="https://www.21alivenews.com/2024/02/29/its-great-tool-wells-county-sheriff-discusses-license-plate-reading-cameras-how-they-helped-find-missing-girl/?outputType=amp">an interview with 21Alive on February 29, 2024</a>, Sheriff Scott Holliday described the search for a missing girl the previous December. A Silver Alert had gone out. Agencies in several states were looking for her. She was found safe in Wisconsin in less than seven hours.</p>
+<p>Holliday credited Flock with helping them get a lead on the vehicle in our area.</p>
+<p>There’s a detail in his explanation I think both sides of our local argument ought to be interested in.</p>
+<p>Wells County was still getting its cameras installed. He said they got the hit through neighboring agencies.</p>
+<p>Now, if I’m making the argument for cooperation between police departments, I’m probably going to bring that example up fairly early in the conversation. It’d be a peculiar arrangement if a deputy trying to find a missing child had to quit asking questions when he got to the county line.</p>
+<p>If I’m trying to decide whether to renew an agreement for six cameras here in Wells County, I’ve got a little more work to do.</p>
+<p>Which part of that assistance came from having access to somebody else’s information? What additional help have we been able to give other communities since we put ours up? What have we been able to do for people here that we couldn’t do before?</p>
+<p>I’d like to see us get credit for the help we’ve given somebody else’s child, too.</p>
+<p>I haven’t seen the log. I can’t tell you who typed in what, whether an automatic alert came through or who made the call that put somebody in a position to find her. I can tell you what the sheriff credited with helping.</p>
+<p>And I’m glad she was found safe.</p>
+<h3>We’ve got a better question than whether they work</h3>
+<p>In August of 2024, <a href="https://news-banner.com/wp-content/uploads/2024/08/08-15-2024.pdf">the News-Banner reported</a> that the county’s cameras had assisted in twenty arrests, the recovery of three stolen vehicles and the location of a missing person. The paper put the software subscription at $18,900 at the time.</p>
+<p>I have no basis for telling you the missing person in that tally was the girl from Zanesville. I’m keeping those accounts separate.</p>
+<p>I’d like to take one of those three stolen vehicles and follow it through the records.</p>
+<p>When did the owner report it missing? When did the plate get entered? Was the vehicle still missing when the camera picked it up? Did the officer who recovered it get there because of the alert? When the owner got it back, who took the plate off the list?</p>
+<p>That last question probably wouldn’t have been the first thing I thought of when I started writing about Flock.</p>
+<p>After those five months in Alabama, I’m interested in the first time the owner drives his own truck past the camera on his way home.</p>
+<p>I don’t need to know his name. I don’t need his plate number. I’d like somebody who can see the whole file to go through it and tell the rest of us what they found.</p>
+<p>That’s the difference between a success story I’m willing to listen to and a result I’m in a position to evaluate.</p>
+<h3>The question was already here before I got around to writing about it</h3>
+<p>I went back through the <a href="https://wellscounty.org/wp-content/uploads/2024/10/COUNCIL-Minutes-01092024-Special-Session.pdf#page=2">January 9, 2024, special session of the Wells County Council</a>.</p>
+<p>Brandon Harnish raised the question of commissary money being used to purchase Flock cameras. He thought a purchase of that nature ought to have come before the council for discussion. Council President Seth Whicker anticipated the board would hear about it through the budget process in future years.</p>
+<p>I want you to think about the difference between those two opportunities.</p>
+<p>Before an installation, I can ask the sheriff what he expects to accomplish.</p>
+<p>By the time it comes back around, he can bring examples of people his department believes it has helped. Deputies may have come to depend on it. Another agency may be counting on the county’s participation. Somebody can quite reasonably ask you what you intend to put in its place if you take it away.</p>
+<p>Suppose we’re in a position to vote either way both times.</p>
+<p>Are you being asked the same question?</p>
+<p>I think a considerable amount of what we call public consent gets settled in the distance between <em>Should we start doing this?</em> and <em>Are you willing to be responsible for stopping it?</em></p>
+<p>The sheriff had a reasonable concern of his own. As the News-Banner reported, he wanted to find out whether the department needed the equipment before asking taxpayers to pick up the expense.</p>
+<p>I can appreciate a man wanting to try something before he commits the county to paying for it year after year.</p>
+<p>I’d like the people who are going to be part of the trial to have some say in what would constitute a successful one.</p>
+<h3>Who authorized the cameras?</h3>
+<p>That was the title of <a href="https://brendonrcoleman.com/articles/wells-county-flock-authority/">my earlier article</a>. I want to give credit to the woman who put the question to the people in a position to answer it.</p>
+<p>On page four of the <a href="https://wellscounty.org/wp-content/uploads/2026/10/Commissioners-Minutes-10052026.pdf#page=4">October 5, 2026, commissioners’ minutes</a>, Vonnetta Zalac asked who authorized the cameras and when. County Attorney Ted Storer identified the sheriff and the commissary fund. Asked about Ordinance 2022-04, he said the matter hadn’t come before the commissioners.</p>
+<p>Then she asked who had final legal authority over the installation, funding and continued operation.</p>
+<p>The minutes record that Storer couldn’t comment on who held that final authority.</p>
+<p>I think she did the county a service by sticking around for the next question.</p>
+<p><a href="https://openindianalaw.org/code/36-8-10-21">Indiana’s commissary statute</a> gives a sheriff discretion to make certain purchases without an appropriation by the county fiscal body. Cameras and computer software are among the equipment it identifies for official use. It says the spending must supplement regular appropriations for the listed purposes instead of replacing them and requires records of receipts and disbursements.</p>
+<p>Anybody trying to establish that the sheriff spent the money improperly has to deal honestly with that language.</p>
+<p>Anybody trying to establish that the sheriff had the authority to install every camera where he did still has to deal with <a href="https://wellscounty.org/wp-content/uploads/2024/10/Wells-Co-Ordinance-2022-04.pdf#page=2">section 4 of Ordinance 2022-04</a>.</p>
+<p>The commissioners required future public camera installations within their jurisdiction to be authorized by ordinance. The words <em>within their jurisdiction</em> matter. The newspaper reported cameras on state routes. Commissioner Jeff Stringer’s answer about future public input referred to county roads.</p>
+<p>I’d like somebody to take the actual installation records, identify whose authority applied at each location and put the document they relied on beside it. Where the sheriff and commissioners disagree about the reach of their respective offices, let each of them explain how he got there.</p>
+<p>I haven’t found a ruling that settles that dispute. I haven’t obtained the signed Flock agreement, its amendments or the itemized payments necessary to reconcile the subscription figure with what we actually spent.</p>
+<p>That’s where my investigation stands. I’m not going to fill in the missing parts with whichever answer happens to aggravate me the most.</p>
+<h3>What I can see from my side of the camera</h3>
+<p>The <a href="https://wellscounty.org/sheriffs-office-public-information/">Sheriff’s Office public information page</a> links to a <a href="https://transparency.flocksafety.com/wells-county-in-so">transparency portal</a>. I think making that available was a good decision. Let me show you what I can do with it.</p>
+<p>The January 1, 2027, update showed six cameras listed across camera types and a retention period of seven days. For the preceding thirty days, the page reported five user search sessions and 2,343 hotlist hits.</p>
+<p>If I went on Facebook and told everybody the sheriff’s department had looked people up 2,343 times, how long do you suppose it would take somebody to point out that I’d read the wrong line?</p>
+<p>I hope it wouldn’t take very long.</p>
+<p>Now suppose I told you the system had only been used five times.</p>
+<p>I’d have read the other line and done about as good a job explaining it to you.</p>
+<p>A system can check passing vehicles against a list and generate alerts while nobody is sitting there conducting a historical search. A search session can involve more than one question. Neither figure tells me how many different people were involved, how many alerts checked out or how often a deputy did something as a result.</p>
+<p>There was another figure on the page, 99,521. The heading said vehicles detected in seven days. The description said unique plate reads in thirty. Before I divide that number by anything, I’d like to know what we counted and for how long.</p>
+<p>The portal gives seven days for data retention. Under access policy, it says, “All system access requires a valid reason and is stored indefinitely.” I take that to mean they keep a record of the access. I’d like the sheriff’s office to tell us exactly what survives.</p>
+<p>There’s a good reason to keep a record of who looked something up after the original picture is gone. Otherwise, by the time a complaint makes it to somebody’s desk, we may have disposed of the very information we need to investigate it.</p>
+<p>Does the record include a deputy’s name? A case number? The plate he searched for? A copy of the result? Who can open it?</p>
+<p>I can’t answer those questions from the retention figure. I can’t verify from a public setting that a particular image was deleted on the eighth day or tell you where a copy saved as evidence went.</p>
+<p>That’s what I meant when I wrote <a href="https://brendonrcoleman.com/essays/architecture-of-public-trust-beyond-flock/"><em>The Architecture of Public Trust: Beyond Flock</em></a>. A system can change considerably without anybody having to go outside and put another camera on a pole.</p>
+<h3>Now go back to the other white van</h3>
+<p>Why bring Washington into a story about Zanesville and a parking lot in Oregon?</p>
+<p>Because a federal agency can decide what it wants a contractor to help it accomplish in Washington, and the first time an individual encounters the consequences of that decision may be on his way to work a couple thousand miles away.</p>
+<p>In its <a href="https://iptp-production.s3.amazonaws.com/media/documents/2025.04.17_ICE_Limited_Sources_Justification_for_70CTD022FR0000170.pdf">procurement justification for ImmigrationOS</a>, ICE described the help it wanted in selecting and apprehending people for enforcement. <a href="https://blog.palantir.com/correcting-the-record-response-to-the-eff-january-15-2026-report-on-palantir-4b3a12536cd2">Palantir describes ELITE</a> as a tool for finding likely addresses for particular people. In the <a href="https://law.justia.com/cases/federal/district-courts/oregon/ordce/6%3A2025cv02011/190035/88/">Oregon case we examined in Part 3</a>, officers described receiving information from their field office. <a href="https://www.theguardian.com/us-news/2026/mar/13/ice-agent-court-testimony-oregon">Reporting on the hearing</a> also describes testimony about ELITE. The record leaves open precisely how much the application influenced the choice of that apartment complex.</p>
+<p>Once they got there, officers called out plate numbers for another officer to run. The owner of a white van appeared on a target list. The judge found the officers didn’t know the identities of the people inside when they pulled it over.</p>
+<p>Here’s where I think the two stories are worth laying beside one another.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Zanesville search</th>
+<th>Woodburn operation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What did they have to begin with?</td>
+<td>A specific child was missing. Police had a vehicle description.</td>
+<td>Field intelligence directed officers to a complex. They checked vehicles to find a connection to a target.</td>
+</tr>
+<tr class="even">
+<td>Who supplied the lead?</td>
+<td>Holliday credited a Flock hit through neighboring agencies. The originating search record is missing from my review.</td>
+<td>An officer ran plates relayed by others and linked a registered owner to a list.</td>
+</tr>
+<tr class="odd">
+<td>What authority was involved?</td>
+<td>A multiagency missing-child search. I haven’t verified the terms governing that particular exchange.</td>
+<td>Federal immigration enforcement. The court examined the grounds required for each warrantless arrest.</td>
+</tr>
+<tr class="even">
+<td>What could the vehicle information establish?</td>
+<td>A place to look for the vehicle. Finding the child still required further work.</td>
+<td>A connection to a registered owner. The passengers’ identities and circumstances remained separate questions.</td>
+</tr>
+<tr class="odd">
+<td>Where could an error be challenged?</td>
+<td>I’d start with the agency that entered the alert and the one that acted on it. I haven’t verified a single local correction process covering both.</td>
+<td>A federal court compared the written account with testimony and video after the encounter.</td>
+</tr>
+</tbody>
+</table></div>
+<p>I have no evidence that Wells County supplied information to that operation, that Flock performed the Oregon plate check or that Palantir receives our county’s camera records. The <a href="https://transparency.flocksafety.com/wells-county-in-so#policy-and-trust">Wells County Sheriff’s published policy</a> lists immigration enforcement as a prohibited use of this system. It also calls for a valid reason for access and human verification of hits.</p>
+<p>Those distinctions belong in the article just as prominently as the comparison does.</p>
+<p>What interests me is the direction the question traveled.</p>
+<p><strong>In the first case, they had a particular person they needed to find and went looking for a vehicle. In the second, they found a vehicle and suspicion traveled to people they had yet to identify.</strong></p>
+<p>In the language I’ve been using throughout this series, the observation at A can be perfectly accurate. At B, somebody decides what relationship the observation has to a question. By the time we get to C, a human being may be getting help or getting pulled out of a van.</p>
+<p>If all we ever ask about B is how well it reads a license plate, we’ve left out the part of the process that concerns me the most.</p>
+<h3>What I’d like Wells County to do before we renew</h3>
+<p>At the <a href="https://wellscounty.org/wp-content/uploads/2026/11/Commissioners-Minutes-11022026.pdf">November 2, 2026, meeting</a>, residents spoke on both sides and Sheriff Holliday defended the program. According to the captions we reviewed for <a href="https://www.youtube.com/watch?v=j1Tti_WSqio&amp;t=2658s">his explanation of the safeguards</a>, he described checks on the reason for a search and officer verification. <a href="https://www.youtube.com/watch?v=j1Tti_WSqio&amp;t=2853s">Later in the meeting</a>, he described the agreement as extending into 2027, with renewal for the next sheriff to evaluate.</p>
+<p>One detail from <a href="https://wtpu.org/flock/">our WTPU investigation</a> is worth carrying forward. If you go back to <a href="https://www.youtube.com/watch?v=K8oISK9kNKs&amp;t=756s">the December 21, 2026, recording</a>, listen to what the commissioners were voting on immediately before they got to the surveillance ordinance. That vote concerned a Cemetery Board contract. The discussion that followed described a draft still under review. I haven’t verified an adopted replacement ordinance or a removal order as of January 1, 2027.</p>
+<p>If the next sheriff is going to consider renewal, when does he need to decide? An agreement can still be in effect long after the last day to give notice has come and gone.</p>
+<p>I’d like to put four things on the table while there’s still time to consider them.</p>
+<p><strong>The agreement.</strong> Show us the signed order, amendments, payments, renewal terms and the authority relied on for each installation. Give us the date by which action is needed.</p>
+<p><strong>The permissions.</strong> Tell us which departments can search our records, which ones we can search and who can change either list. Explain how a prohibited use gets detected when the person asking for information works somewhere else.</p>
+<p><strong>The results.</strong> Pick a completed reporting period. Count distinct cases where the system made a difference. Separate assistance we received from assistance we supplied. Include mistaken alerts and cases where an officer’s independent check prevented a mistake.</p>
+<p><strong>The correction.</strong> Take one closed case, remove the identifying details and walk us through what happened from the first alert to its removal. Show us what somebody in another county would see the following morning.</p>
+<p>I’d be willing to sit through a meeting where the sheriff demonstrated that his people caught a mistake before it hurt somebody. I think a deputy who takes the time to establish he’s got the wrong vehicle ought to get a little public credit for the stop he didn’t make.</p>
+<h3>Whose neighbor are we?</h3>
+<p>I live in Bluffton. When I talk about Washington, there’s a pretty good chance the people I’m questioning will never hear a word I say.</p>
+<p>When I talk about Wells County, I might run into somebody I’ve disagreed with on my way home from work.</p>
+<p>I think that ought to make me more careful about what I say about him. I don’t see how it relieves either one of us of the responsibility of having the conversation.</p>
+<p>Somewhere during that search for a little girl from Zanesville, the information somebody in our area needed was available through a neighboring agency.</p>
+<p>I’d like us to be that kind of neighbor.</p>
+<p>I’d also like to know that if somebody in another county puts the wrong man on a list tonight, there’s a deputy here willing to take a second look before he makes that man’s problem considerably worse.</p>
+<p>I want the information to travel fast enough to help find my child.</p>
+<p>I want every person who receives it to feel just as responsible for checking whether it’s right.</p>
+<p>And when the answer comes back that somebody made a mistake, I’d like to know who’s going to stay on the phone until the last county that heard the first story has heard the second one.</p>
+<nav class="jump" aria-label="Navigation after From Wells County to Washington"><a href="#series">↑ Back to the beginning</a><a href="#part-08">Next · Who Governs the Machinery of Government? →</a></nav></div></article><article class="aum-part" id="part-08" aria-labelledby="part-08-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Part 08 / 08</span><h2 id="part-08-title">Who Governs the Machinery of Government?</h2><p class="aum-part-question">Who puts the agreement back on the agenda while there’s still time to change it?</p></div></header><div class="aum-prose"><p>Suppose I get my way.</p>
+<p>We put the Flock cameras on the agenda here in Wells County. Somebody brings the agreement. We get the question concerning the ordinance settled. The sheriff gets up and explains what his department has been able to do with the cameras. I get up and ask about fifteen more questions than anybody was particularly interested in sitting there listening to me ask.</p>
+<p>And by the time the man gets done answering me, I agree with him.</p>
+<p>Now what?</p>
+<p>I think there’s a tendency to assume that when a fellow has spent as much time as I have aggravating people about something, the only satisfactory conclusion he could possibly come to would involve somebody going out there with a ladder and taking it down.</p>
+<p>I’d be considerably more aggravated to find out we’d had that whole conversation three days after the last day we could’ve done anything about it.</p>
+<p><strong>When does the agreement renew, and how far in advance does somebody have to tell the other party we’d like to change it?</strong></p>
+<p>I don’t have a signed renewal agreement in front of me that answers that question for Wells County. Those three days are hypothetical. I’d like to know the actual date.</p>
+<h3>Who’s going to put it back on the agenda?</h3>
+<p>At a <a href="https://wellscounty.org/wp-content/uploads/2024/10/COUNCIL-Minutes-01092024-Special-Session.pdf#page=2">special session of the Wells County Council in January of 2024</a>, Brandon Harnish questioned the use of jail commissary money to purchase the cameras. Council President Seth Whicker anticipated the council would hear about them through the budget process in subsequent years.</p>
+<p>I wonder how many of us, myself included, would’ve been satisfied at the time to hear we’d get another opportunity to discuss it.</p>
+<p>Which year? Which meeting? Who was supposed to bring what with them?</p>
+<p>On October 5, 2026, <a href="https://wellscounty.org/wp-content/uploads/2026/10/Commissioners-Minutes-10052026.pdf#page=4">Vonnetta Zalac asked the commissioners</a> who had authorized the cameras and when. County Attorney Ted Storer identified the sheriff and the commissary fund. When she asked about <a href="https://wellscounty.org/wp-content/uploads/2024/10/Wells-Co-Ordinance-2022-04.pdf#page=2">Ordinance 2022-04</a>, he said the matter hadn’t come before the commissioners.</p>
+<p>I’m glad she asked.</p>
+<p>I’d also like to know why the next discussion of a public expense ought to depend on a resident remembering to ask about it two and a half years later.</p>
+<p>A man can go to work twelve hours, come home, eat supper with his kids and go to bed without having relinquished his interest in the government of Wells County.</p>
+<p>I know he can. I’m liable to be that man.</p>
+<p>If we decide today that a particular exercise of public authority warrants another look in a year, I think we ought to be able to make that appointment before we leave the room. Give the responsibility to an office. Put the date in the minutes. Schedule it far enough ahead of the first deadline that whoever occupies that office next year can still do something with the answer.</p>
+<p>And if it takes three meetings to get the answer, allow for three meetings.</p>
+<h3>I’d like to borrow the computer for a minute</h3>
+<p>I spent about four years programming industrial robots. Consequently, when somebody tells me a piece of equipment will do something, I’m liable to be interested in seeing him do it.</p>
+<p>There’s a little detail buried in a <a href="https://information.auditor.ca.gov/reports/2019-118/auditresults.html">California State Auditor’s report from February of 2020</a> that I wish we’d spend about as much time discussing as we do the capabilities of license plate readers.</p>
+<p>The people administering the license plate reader system in Los Angeles had a dashboard they could use to look into what the users were doing. Software updates interfered with that ability. To get the information for an audit, they had to get an engineer who worked for the contractor to build and run a query.</p>
+<p>Now, I can think of all kinds of perfectly legitimate reasons to call an engineer. I’d hate to have somebody make a moral issue out of every occasion I’ve needed help getting a computer to do something.</p>
+<p>But suppose the question I’m trying to answer is whether the last change you made to my system allowed somebody to do something I’d specifically told the public he couldn’t do.</p>
+<p>How much of my ability to answer that question survived the change you made?</p>
+<p>That’s a question I’d like to have somebody demonstrate an answer to <em>after</em> an update. Let the person responsible for reviewing the searches pick one. Have him retrieve the record, establish who had access at the time and show how he knows what they did. If he needs the contractor, let’s find out how long it takes and what he can verify independently when the answer comes back.</p>
+<p>I don’t know that Wells County has ever had that particular problem. I learned enough from Los Angeles to know I’d like to ask the question here.</p>
+<p>The same audit found that in 66 percent of the Sacramento County Sheriff’s Department searches the auditors examined, the user had left both the case number and the reason for the search blank.</p>
+<p>How many of those people had a perfectly good reason?</p>
+<p>That’s an awfully important question to have made so difficult to answer.</p>
+<p>There’s a sequel. In October of 2021 the state auditor marked recommendations concerning <a href="https://information.auditor.ca.gov/reports/responses/2019-118/52">the search records</a> and <a href="https://information.auditor.ca.gov/reports/responses/2019-118/53">the audits</a> fully implemented. The sheriff’s department described who would do the work. The Security Operations Group in the Field Support Division would conduct audits at least annually. The division commander would review and approve them. The department would keep the audit documentation for two years.</p>
+<p>That gives me an office to ask and a record to ask for. I can also ask who examines a search made by a member of the group doing the examining.</p>
+<p>I think that’s progress.</p>
+<h3>When did he quit working for us?</h3>
+<p>In Part 5 we looked at what Oakland police checked when they sampled searches. I went back to see what they said about the people doing the searching.</p>
+<p>On <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2025/09-04-25-privacy-advisory-commission-agenda-packet.pdf#page=32">page 10 of the department’s report</a>, there’s a little explanation of what happens when somebody leaves the department.</p>
+<p>Oakland police said they didn’t go into Flock and turn off his account themselves. The city used a common sign-in. The information technology department was responsible for disabling his Microsoft Office 365 account. That was supposed to take care of his access to Flock, too.</p>
+<p>Now suppose Friday was his last day.</p>
+<p>When did the city tell the people responsible for shutting off his account?</p>
+<p>When did they do it?</p>
+<p><strong>When was the last time he could’ve looked up your car?</strong></p>
+<p>I’ve got no evidence a former Oakland employee kept access. I’m interested in how many people I’d have to ask to establish those three dates. For that matter, if he transferred to a job where he still needed his email and had no business looking up license plates, which one of those people would know to change just the one permission?</p>
+<p>Here’s what I’d ask an independent reviewer with lawful access to do. Pick a few departures and transfers. Compare the personnel dates with the actual changes in permissions. Tell us how many accounts stayed open too long and what the city did about it. I don’t need anybody’s personnel file to read that report.</p>
+<p><a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2024/privacy-advisory-commission-agenda-packet-for-7-9-2024.pdf#page=16">Oakland’s July 2024 policy text</a> also calls for visually checking the plate and vehicle before restricting somebody’s freedom solely on the strength of a hit. I’d like to know what we’d have available to examine when the officer looks up, realizes the computer’s wrong and lets the person go on about his business.</p>
+<p>If documenting a bad match requires us to start a file on another innocent motorist, I think we ought to reconsider what we’re documenting. A reason for rejecting the alert, the time and enough information for an authorized reviewer to test the equipment may be plenty. Give that record a disposal date, too.</p>
+<p>It’d be a peculiar accomplishment for We the People United to get the government to keep more information on everybody in Wells County in the interest of finding out whether they’re keeping too much information on everybody in Wells County.</p>
+<h3>The part I’d hate to have to explain to another father</h3>
+<p>If my child’s missing and you’ve got information that’ll help me find him, I want you on the phone with whoever can get to him the quickest.</p>
+<p>I’d like to have the argument about who can call whom while all our children are accounted for. <a href="https://www.21alivenews.com/2024/02/29/its-great-tool-wells-county-sheriff-discusses-license-plate-reading-cameras-how-they-helped-find-missing-girl/?outputType=amp">Sheriff Holliday credited a hit through neighboring agencies</a> with helping police look for the missing girl from Zanesville. She was found safe.</p>
+<p>What do I propose we do about the fact that some of these decisions have to be made in considerably less time than it takes me to read this article?</p>
+<p>For one thing, we could make the ones we’ve got time to make right now.</p>
+<p>Which circumstances justify emergency access? Who can use it? When does it expire? Who’s going to review it the next working day? How do we get word back to everybody who was looking for that vehicle that the child’s been found?</p>
+<p>I want the deputy free to make the call. I want the person responsible for deciding whether the emergency access ought to remain open to have to make a decision of his own.</p>
+<p>When we say we can get a warning to the next county in a hurry, I’d like to ask how fast we can get a correction there.</p>
+<p>A court recalls a warrant. Five months later, <a href="https://www.law.cornell.edu/supct/html/07-513.ZO.html">a man gets arrested on it</a>. By the time the clerk gets the right information back to the people who acted on the wrong information, he’s already been arrested.</p>
+<p><a href="https://www.in.gov/isp/files/Validation-of-All-Active-Warrants.pdf">Indiana State Police have a written procedure</a> for checking active warrants with the courts and updating the records. I’d like to borrow the principle for an entirely different application here at home.</p>
+<p>Pick a recovered stolen vehicle. Start at the time the owner got it back. Follow the correction out to the last agency that could still act on the old information. How long was that man liable to be mistaken for the fellow who stole his truck?</p>
+<p>Give one office responsibility for getting that answer back to him. If one of the recipients can’t be reached, tell him that, too.</p>
+<h3>What I’d recommend here in Wells County</h3>
+<p>Before the next renewal, I’d like to see the signed agreement and any amendments, the cost and source of payment, the authority relied on for each use, the sharing arrangements and the last day we can give notice. I’d like a public review while the people doing the reviewing can still change the terms.</p>
+<p>I’d hold off on expanding access until we can account for the access we’ve already given.</p>
+<p>I’d be willing to <strong>keep</strong> a particular use where the people responsible can establish their authority, demonstrate the help it’s giving somebody and show us how they catch and correct mistakes. I’d <strong>change</strong> the arrangement if we can accomplish the same thing with fewer people having access or information being kept for less time.</p>
+<p>If we discover that an agency we’ve given access to can’t account for its searches, I’d <strong>pause</strong> that agency’s access while we get an answer. If we can’t separate that agency from everybody else, I’d like somebody to explain why we agreed to that.</p>
+<p>And I’d <strong>retire</strong> a use we can’t lawfully justify or one that continues to cause serious harm we can’t remedy despite a fair opportunity to correct it. Tell the people who depended on it what they’re going to have available to them the following morning.</p>
+<p>Those are four different answers I could conceivably give you about the same six cameras.</p>
+<p>There’s a practical consideration involved in that last one. In the <a href="https://www.oaklandca.gov/files/assets/city/v/1/public-meetings/privacy-advisory-commission/2024/privacy-advisory-commission-agenda-packet-for-7-9-2024.pdf#page=25">agreement included in Oakland’s 2024 proceedings</a>, either agency ordinarily could terminate on thirty days’ written notice. If the agencies ended that arrangement during the first year of the Flock–highway patrol contract, Oakland would have to work directly with Flock to get equipment removed where applicable.</p>
+<p>That tells me considerably more about how to get a camera off a pole in Oakland than it tells me about how to get a bad piece of information out of somebody’s file.</p>
+<p>I’d want a written accounting of which records have to be preserved, which copies were destroyed and whose access was actually shut off. I’d want the administrator to verify that the old account can no longer get in.</p>
+<h3>Who governs the machinery of government?</h3>
+<p>We started with Palantir. We’ve wound up here in Bluffton trying to get an appointment on a calendar.</p>
+<p>I think they’ve got quite a bit to do with one another.</p>
+<p>Remember the fellow who sent the IRS his amended return? The <a href="https://www.irs.gov/irm/part4/irm_04-019-003r">instructions we read in Part 2</a> put the responsibility for looking for it on the employee. I’m glad they do. Now suppose two offices each tell him the other one has it. Who do you think is going to call both of them?</p>
+<p>I can tell you who’s liable to spend his lunch break looking for it.</p>
+<p>Somewhere between what I did and what you decided to do about it, somebody determined which part of what I did you’d be able to see. We can change the people in charge every election and keep right on showing the fellow at that desk the same thing.</p>
+<p>That’s why I keep coming back to A → B → C. What happened? What version of it reached the official? What did he decide? Then follow it back to the fellow on his lunch break. What happened to him on account of that decision?</p>
+<p>The people we authorize to make policy have to decide what may be done in our name and where that authority ends. The person exercising it has to answer for the judgment he made. Somebody with the independence and the means to examine both accounts has to be able to tell us where they came apart. Whoever has the authority to put a stop to it ought to be identified before we need him.</p>
+<p>And what responsibility does that leave you and me?</p>
+<p>I suppose I could give you the first three words of the Constitution and wrap this whole thing up pretty nicely.</p>
+<p>But suppose we’re back at that meeting I invited you to at the beginning. The sheriff’s a man I voted for. I’m satisfied with the answer he gave me. The woman behind me still has her hand up.</p>
+<p>She’d like to know why an officer in another county looked up her car during an investigation twenty years ago, and why it came up again last week.</p>
+<p>How much longer am I willing to sit there?</p>
+<p>The <a href="https://www.archives.gov/founding-docs/declaration-transcript">Declaration of Independence</a> locates the just powers of government in the consent of the governed. Read a little further and see who retained the right to alter the government they instituted. I have a hard time reconciling that much confidence in the judgment of the American people with the proposition that the terms of a software agreement are a little too complicated for us to bother ourselves with.</p>
+<p>When we started this series, I asked whether you’d want to be introduced to everybody you’ll ever meet by an accurate account of the worst thing you’ve ever done.</p>
+<p>I’m still interested in the grace the authors of Palantir’s ninth point wanted us to extend to people in public life.</p>
+<p>Suppose the woman behind me was involved in that investigation. Suppose the officer had every reason in the world to look her up twenty years ago. Suppose she did exactly what the record says she did.</p>
+<p>She walked in here tonight to ask a question about the government of her own community. Which one of us would’ve thought it necessary to get up and introduce her to the rest of the room by telling everybody what she did twenty years ago?</p>
+<p>I’d like to think I wouldn’t.</p>
+<p>I’d like to know whether I’ve paid somebody to do it for me.</p>
+<hr />
+<p><strong><a href="#accountability-worksheet">Resident’s Accountability Worksheet</a></strong> · Take one proposed use to a meeting. Write down what would change your mind before you hear the answer. Leave with the name of the office responsible, the record you’ll be able to check and the date you’re going to check it.</p>
+<nav class="jump" aria-label="Navigation after Who Governs the Machinery of Government?"><a href="#series">↑ Back to the beginning</a><a href="#resident-guide">Next · Resident’s guide →</a></nav></div></article><section class="aum-part" id="resident-guide" aria-labelledby="resident-guide-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Resident resource &nbsp; / &nbsp; 1</span><h2 id="resident-guide-title">A Wells County resident’s guide to correcting a record</h2></div></header><div class="aum-prose"><p><em>Wells County, Indiana · Companion to The Right to Correction · January 1, 2027</em></p>
+<p><strong>Start with the document that caused the problem.</strong> Keep the notice, date, agency, case or report number, entry you dispute and any response deadline. Ask the person who acted on it which record they used and when they obtained it. Save the original and send copies through an approved secure channel. Avoid emailing fingerprints, Social Security numbers or unredacted records.</p>
+<p><strong>If an arrest, active warrant, court deadline or immediate loss is possible, seek <a href="https://www.in.gov/courts/selfservice/legal-help">legal help</a> promptly.</strong> A dispute does not automatically suspend action or extend a deadline. This guide covers common routes, not the facts of any individual case.</p>
+<h3>1 · A court entry or a possible warrant</h3>
+<p><a href="https://secure.in.gov/courts/help/mycase/">MyCase</a> is a starting point. Obtain the relevant order or disposition from the court that maintains the official record. Ask whether a corrected entry requires a motion or a judge’s order. If a warrant was recalled, ask when the court sent the recall, where it went and which agency maintains the wanted entry.</p>
+<p><a href="https://wellscounty.org/clerk/">Wells County Clerk</a> · Circuit 260-824-6479 · Superior 260-824-6483 · <a href="mailto:clerk@wellscounty.org">clerk@wellscounty.org</a> · 102 W. Market Street, Suite 201, Bluffton, IN 46714. Ask which office holds the case, what copies cost and how to request them.</p>
+<p><a href="https://wellscounty.org/sheriffs-office/">Wells County Sheriff’s Office</a> · 260-824-3426. If that office is involved, ask for the unit responsible for the record and its written correction procedure. Ask counsel to coordinate a potential warrant issue. A website result or a message left with an office cannot establish that a warrant is clear.</p>
+<p><a href="https://www.in.gov/isp/files/Validation-of-All-Active-Warrants.pdf">ISP procedure CIS-003</a> describes 30-day checks for warrants maintained by ISP districts. It assigns the district investigative commander responsibility for removing inactive wanted entries from IDACS/NCIC and updating the case. This is a validation schedule. I could not verify an identical Wells County policy or a guaranteed correction time.</p>
+<h3>2 · An Indiana criminal history</h3>
+<p><a href="https://secure.in.gov/isp/criminal-history-services/challenge-my-record">Indiana State Police · Challenge My Record</a> lists the fingerprint-based Criminal Record Review Challenge. Schedule through the linked service or call 877-472-6917. Confirm the fee first. Expect a transcript or a no-record letter. This covers Indiana records reported to ISP. For questions or to challenge an entry, contact ISP Criminal Justice Information Services at 317-232-8262 or <a href="mailto:CriminalHistory@isp.IN.gov">CriminalHistory@isp.IN.gov</a>.</p>
+<p><a href="https://openindianalaw.org/code/10-13-3-31">Indiana Code 10-13-3-31</a> addresses access and challenges. <a href="https://openindianalaw.org/code/10-13-3-32">Section 32</a> excludes certain other records. Ask the originating criminal justice agency to correct or supplement the entry. Identify the specific field, explain the error and attach available court documentation. If the state copy is also wrong, ask ISP for its central repository exception form and a written result.</p>
+<p><a href="https://www.law.cornell.edu/regulations/indiana/240-IAC-6-1.1-5">240 IAC 6-1.1-5</a> provides for written results in the central repository procedure. If an audit finds errors or omissions, expressly request notice of changes to the people involved and prior recipient departments, including outside Indiana. Request the list of noncriminal justice agencies that received the information.</p>
+<p><strong>If unresolved</strong>, <a href="https://openindianalaw.org/code/10-13-3-33">section 33</a> addresses correction and a hearing on request. <a href="https://www.law.cornell.edu/regulations/indiana/240-IAC-6-1.1-6">Rule 6</a> describes committee review when ISP originated the entry and declined or failed to act, or the decision is otherwise unsatisfactory. Ask ISP promptly where to file and what time limits apply. The written request calls for a concise account of the defect, date and outcome of departmental review and signed sworn verification. The rule provides for a public hearing unless waived in writing. Ask about privacy and legal representation before filing.</p>
+<p><a href="https://www.law.cornell.edu/regulations/indiana/240-IAC-6-1.1-7">Rule 7</a> requires prompt transmission of a qualifying correction order to earlier in-state criminal justice recipients. Request the list of noncriminal justice recipients separately. A challenged record remains presumptively valid under that rule while contested. Seek timely legal advice on further court review. I found no single guaranteed response time for the entire Indiana process.</p>
+<h3>3 · An FBI Identity History Summary</h3>
+<p>Use the <a href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/identity-history-summary-checks/identity-history-summary-checks-faqs">FBI challenge instructions</a> or contact <a href="mailto:identity@fbi.gov">identity@fbi.gov</a> · 304-625-5590. Follow the identification and fingerprint requirements. Identify the exact entry and include available proof. The challenge itself is free. The FBI reports an average response within 45 days of receipt. Obtaining a summary is a separate process.</p>
+<p>Under <a href="https://www.law.cornell.edu/cfr/text/28/16.34">28 CFR 16.34</a>, you can contact the agency that supplied the entry or challenge through the FBI. The FBI refers the matter to the contributor and relies on official information returned by that agency. Ask for the new summary and compare it with the originating record.</p>
+<h3>4 · A commercial employment background report</h3>
+<p>For a typical third-party employment report covered by the Fair Credit Reporting Act, the <a href="https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights">FTC</a> explains what the employer must provide before an adverse decision based on the report, including the report and a summary of rights. If the decision has been made, use the notice to contact the screening company. Ask it for the additional free copy within 60 days of the decision. Dispute promptly and tell the employer why. Ask the employer to hold or reconsider the decision.</p>
+<p>Under <a href="https://www.law.cornell.edu/uscode/text/15/1681i">15 USC §1681i</a>, a standard reinvestigation generally runs 30 days from receipt. A limited extension of up to 15 days may apply if you supply relevant information during those 30 days. That extension is unavailable if the item was already found inaccurate, incomplete or unverifiable during those 30 days. Written results generally follow within five business days after completion. Check the revised report yourself.</p>
+<p>Ask the company to send a corrected report to the employer. Under subsection (d), after a qualifying deletion or dispute notation, specifically name any employment recipient you want notified who received the affected report within the prior two years. A notice of deletion or dispute is different from a fresh hiring decision.</p>
+<h3>5 · A camera alert, watch list or other shared record</h3>
+<p>Ask the agency that acted to identify the originating agency, the record type and the process for disputing an incorrect match. Distinguish a misread plate, a wrong owner association and an outdated alert. Ask whether the source entry, active alert, shared lists and saved case reports require separate action. Some information may be restricted. I could not verify a universal local process or deadline for those systems. An ISP criminal history challenge alone does not establish that a camera alert was cleared.</p>
+<h3>Written request for a correction and follow-up</h3>
+<p><em>Adapt this wording to the record. Use any required form, sworn statement or appeal process separately.</em></p>
+<blockquote>
+<p>I am requesting review of the entry identified in the attached material. I have marked the information I dispute, explained why and included the supporting records available to me. Please confirm receipt, identify the office responsible and tell me the next review date and any deadline I must meet.</p>
+</blockquote>
+<blockquote>
+<p>Please provide the result in writing. If the record changes, please notify previous recipients as applicable and provide the list of noncriminal justice agencies that received it where available. Please distinguish notices sent from updates confirmed. Identify any active alert or related record that still requires separate action.</p>
+</blockquote>
+<blockquote>
+<p>If you cannot make the requested change, please explain why and identify the procedure and deadline for further review.</p>
+</blockquote>
+<h3>Keep a record of the result</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Record or decision</th>
+<th>Office and reference</th>
+<th>Sent and received</th>
+<th>Next deadline</th>
+<th>Proof of change or open question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original entry</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Shared copy or alert</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Background report</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Decision made about me</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contact information comes from the linked public pages. No calls were made. Confirm the current instructions with the office before filing. Keep the date a correction was sent separate from the date a recipient confirmed the change.</p>
+<nav class="jump" aria-label="Navigation after A Wells County resident’s guide to correcting a record"><a href="#series">↑ Back to the beginning</a><a href="#accountability-worksheet">Next · Worksheet →</a></nav></div></section><section class="aum-part" id="accountability-worksheet" aria-labelledby="accountability-worksheet-title"><header class="aum-part-opener"><div class="aum-part-heading"><span class="aum-part-number">Resident resource &nbsp; / &nbsp; 2</span><h2 id="accountability-worksheet-title">Resident’s accountability worksheet</h2></div></header><div class="aum-prose"><div class="links"><a class="primary" download href="Resident-Accountability-Worksheet.pdf">Download fillable worksheet (PDF)</a><a href="Resident-Accountability-Worksheet.pdf">Open for printing</a></div><p>Two pages. Save your answers on your device. This page collects no worksheet responses.</p><p>Use one copy per proposed use. Save a private copy before writing. Keep names, plates, addresses and sensitive case details off public copies. Mark each answer documented, reported or unknown. Cite the record and page where possible.</p>
+<h3>Before the meeting</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Find the decision</th>
+<th>Answer and source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agency, system, meeting date, body and agenda item</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>What would someone be allowed to do tomorrow that they cannot do today?</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Who can authorize that use under which rule? Who can sign or renew?</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Cost, funding source, term and last day to give notice</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Who gains access, who receives copies and how long can they keep them?</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></div>
+<h3>At the microphone</h3>
+<blockquote>
+<p>Could you walk us through one closed case without identifying the people involved? What did you know before you acted, what did the system tell you, and what did somebody check? Who will bring the results of the next review back to us, and on what date?</p>
+</blockquote>
+<div class="tablebox" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Follow one decision</th>
+<th>Answer and source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A · What happened and what was known at the time?</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>B · What did the system show or omit? Who checked, rejected or overrode it?</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>C · Who acted and what changed for the person?</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Who independently compares logged reasons with case files? When?</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Where are rejected alerts and exceptions recorded?</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Who corrects the source and confirms receipt by others?</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Who can stop access and what happens to existing copies?</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></div>
+<h3>After the vote</h3>
+<div class="tablebox" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Record your judgment</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strongest benefit and supporting evidence</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Strongest harm or risk and supporting evidence</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Keep, change, pause, retire or undecided for this use</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>What evidence or narrower alternative would change my mind?</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>Vote, conditions and unanswered question</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Responsible official, promised action, public record and due date</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>What actually happened? If the test failed, who can reconsider and when?</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Follow-up wording</h3>
+<blockquote>
+<p>At the meeting on [date], [office] agreed to [action] by [date]. Where can I read the result? If it remains unresolved, when will [body] consider it again, and can the terms still be changed by then?</p>
+</blockquote>
+<nav class="jump" aria-label="Navigation after Resident’s accountability worksheet"><a href="#series">↑ Back to the beginning</a></nav></div></section><div class="endnote"><p>Found a mistake? <a href="mailto:noblebrendon150@gmail.com?subject=Delegated%20Power%20correction">Send a correction</a> with the part number, passage and supporting source. Please leave private records out of email.</p><a href="/articles/">All articles</a> &nbsp; · &nbsp; <a href="/articles/agency-under-mediation/">Agency Under Mediation</a></div></main>
+
+    <footer class="site-footer">
+      <div class="footer-nav">
+        <a href="/">Home</a>
+        <a href="/articles/">Articles</a>
+        <a href="/essays/">Essays</a>
+        <a href="/letters/">Letters</a>
+        <a href="/research/">Research</a>
+        <a href="/methods/">Methods</a>
+      </div>
+      <div class="footer-meta">&copy; <span id="y"></span> Brendon R. Coleman</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    (() => {
+      const nav = document.querySelector(".aum-part-nav");
+      const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+      const parts = links.map((link) => document.querySelector(link.hash));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeIndex = -1;
+      let framePending = false;
+
+      const centerLink = (link) => {
+        const desiredLeft = link.offsetLeft - ((nav.clientWidth - link.offsetWidth) / 2);
+        const maxLeft = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        nav.scrollTo({
+          left: Math.max(0, Math.min(maxLeft, desiredLeft)),
+          behavior: reducedMotion.matches ? "auto" : "smooth"
+        });
+      };
+
+      const setActive = (nextIndex) => {
+        if (nextIndex === activeIndex) return;
+        if (activeIndex >= 0) links[activeIndex].removeAttribute("aria-current");
+        activeIndex = nextIndex;
+        links[activeIndex].setAttribute("aria-current", "location");
+        centerLink(links[activeIndex]);
+      };
+
+      const synchronize = () => {
+        framePending = false;
+        const marker = nav.getBoundingClientRect().height + 12;
+        let nextIndex = 0;
+
+        parts.forEach((part, index) => {
+          if (part.getBoundingClientRect().top <= marker) nextIndex = index;
+        });
+
+        setActive(nextIndex);
+      };
+
+      const scheduleSynchronization = () => {
+        if (framePending) return;
+        framePending = true;
+        window.requestAnimationFrame(synchronize);
+      };
+
+      const synchronizeFromLocation = () => {
+        const hashIndex = links.findIndex((link) => link.hash === window.location.hash);
+        if (hashIndex >= 0) setActive(hashIndex);
+        scheduleSynchronization();
+      };
+
+      window.addEventListener("scroll", scheduleSynchronization, { passive: true });
+      window.addEventListener("resize", scheduleSynchronization, { passive: true });
+      window.addEventListener("hashchange", synchronizeFromLocation);
+      window.addEventListener("popstate", synchronizeFromLocation);
+      reducedMotion.addEventListener?.("change", scheduleSynchronization);
+
+      synchronizeFromLocation();
+      window.addEventListener("load", scheduleSynchronization, { once: true });
+    })();
+  </script>
+</body>
+</html>
